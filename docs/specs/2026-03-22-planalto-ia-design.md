@@ -28,6 +28,23 @@ Scraper escrito em Go. 24 erros (404s no site original). Downloads organizados p
 
 ## Arquitetura Geral
 
+Domínio unificado `planalto.ia.com.br` serve tudo:
+
+```
+planalto.ia.com.br
+├── /                              → Homepage (estático)
+├── /ccivil_03/...                 → HTMLs das leis (estático)
+├── /leis-ordinarias/              → Catálogo por categoria (estático)
+├── /codigos/                      → Catálogo de códigos (estático)
+├── /busca                         → Frontend busca IA (SvelteKit)
+├── /api/busca?q=aluguel           → Busca semântica (FastAPI)
+├── /api/lei/{id}                  → Dados estruturados JSON (FastAPI)
+├── /api/correlacoes/{id}          → Grafo de correlações (FastAPI)
+├── /robots.txt                    → Permissivo para IA
+├── /llms.txt                      → Descrição para LLMs
+└── /sitemap.xml                   → Mapa do site (~68k URLs)
+```
+
 ```
 ┌──────────────────────────────────────────────────────────┐
 │                    GitHub Repo (monorepo)                 │
@@ -38,12 +55,23 @@ Scraper escrito em Go. 24 erros (404s no site original). Downloads organizados p
 └─────┬─────┴─────┬─────┴──────┬─────┴──────────┬──────────┘
       │           │            │                │
       ▼           ▼            ▼                ▼
-┌──────────┐ ┌──────────┐ ┌──────────┐ ┌────────────────┐
-│Downloads │ │PostgreSQL│ │pgvector  │ │Cloudflare Pages│
-│HTML/JSON │ │metadados │ │embeddings│ │(site estático) │
-│          │ │correlação│ └──────────┘ └────────────────┘
-└──────────┘ └──────────┘
+┌──────────┐ ┌──────────────────────┐  ┌────────────────┐
+│Downloads │ │ VPS (Hetzner/DO)     │  │Cloudflare Pages│
+│HTML/JSON │ │ PostgreSQL + pgvector│  │(site estático) │
+│          │ │ FastAPI              │  └───────┬────────┘
+└──────────┘ └──────────┬───────────┘          │
+                        │    ┌─────────────────┘
+                        ▼    ▼
+                ┌─────────────────┐
+                │   Cloudflare    │
+                │   (proxy/DNS)   │
+                │ /*.htm → Pages  │
+                │ /api/* → VPS    │
+                │ /busca → VPS    │
+                └─────────────────┘
 ```
+
+Cloudflare roteia: conteúdo estático via Pages, `/api/*` e `/busca` via proxy para a VPS.
 
 ## Fases
 
