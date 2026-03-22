@@ -209,7 +209,7 @@ Cloudflare roteia: conteúdo estático via Pages, `/api/*` e `/busca` via proxy 
 |---|---|---|
 | Scraper | Go (existente) | Já funciona, performático |
 | Gerador estático | Go | Reusa ecossistema do scraper |
-| Hosting estático | Cloudflare Pages | Grátis, CDN global, edge |
+| Hosting | Hetzner CX22 VPS + Nginx | €4.35/mês, serves static + API |
 | Parser/NLP | Python | Ecossistema IA/NLP imbatível |
 | API | FastAPI (Python) | Async, rápido, tipado |
 | Banco relacional | PostgreSQL | Robusto, + pgvector nativo |
@@ -218,7 +218,7 @@ Cloudflare roteia: conteúdo estático via Pages, `/api/*` e `/busca` via proxy 
 | Frontend | SvelteKit | Leve, reativo, SSR |
 | Visualização grafos | D3.js | Flexível para grafos interativos |
 | CI/CD | GitHub Actions | Integrado ao repo |
-| Infra (DB/API) | VPS (Hetzner/DO) | Custo previsível, ~€10-20/mês |
+| DNS/CDN | Cloudflare | Proxy, caching, SSL |
 
 ## Ordem de Execução
 
@@ -242,3 +242,20 @@ Fases 3-6: pipeline de IA, sequencial por dependência de dados.
 - **Crawlers de IA**: conteúdo limpo, robots.txt permissivo, llms.txt, schema.org
 - **Juristas**: busca semântica com linguagem técnica, correlações entre leis, visualização de grafos
 - **Patrocinador (ProcStudio)**: visibilidade na estrutura do site sem poluir o conteúdo legislativo
+
+## Status (atualizado 2026-03-22)
+
+| Fase | Status | Notas |
+|------|--------|-------|
+| Scraper Go | DONE | 68k+ itens mapeados, 10 categorias |
+| Download HTMLs | DONE | 68,150 arquivos, 3.2 GB |
+| Fase 1: Sitegen | DONE | 68,161 páginas geradas, branding, robots, llms, sitemap, catálogo |
+| Fase 1.5: Deploy VPS | TODO | Precisa: criar conta Hetzner, provisionar VPS, configurar DNS |
+| Fase 2: Pipeline atualização | TODO | Scraper incremental + cron |
+| Fase 3: Parsing + DB | TODO | Python parser, PostgreSQL, referências cruzadas |
+| Fase 4: Vetorização | TODO | Chunking por artigo, embeddings, pgvector |
+| Fase 5: Correlações | TODO | Motor explícito + semântico, D3.js grafo |
+| Fase 6: Busca semântica | TODO | FastAPI + SvelteKit |
+
+**Próximo passo:** Fase 1.5 — provisionar Hetzner CX22, deploy do site estático.
+**Plano detalhado:** `docs/specs/plans/2026-03-22-remaining-phases.md`
