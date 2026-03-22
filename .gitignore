@@ -11,5 +11,11 @@ downloads/debug/
 # Manter os JSONs de mapeamento
 !downloads/*.json
 
+# Generated site (built by CI/locally)
+site/
+
+# Binaries
+sitegen-bin
+
 # OS
 .DS_Store

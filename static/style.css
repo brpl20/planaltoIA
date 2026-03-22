@@ -1,0 +1,13 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Georgia', serif; color: #1a1a1a; background: #fafafa; }
+.site-header { background: #1b3a5c; color: #fff; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; }
+.site-header a { color: #fff; text-decoration: none; font-size: 14px; }
+.site-header .brand { font-size: 18px; font-weight: bold; }
+.site-header .sponsor { font-size: 12px; opacity: 0.8; }
+.lei-content { max-width: 960px; margin: 24px auto; padding: 0 24px; }
+.lei-content h1 { margin-bottom: 16px; font-size: 24px; color: #1b3a5c; }
+.lei-content ul { margin: 12px 0 12px 24px; }
+.lei-content li { margin-bottom: 4px; }
+.lei-content a { color: #1b3a5c; }
+.site-footer { background: #f0f0f0; color: #666; text-align: center; padding: 16px; font-size: 12px; margin-top: 48px; border-top: 1px solid #ddd; }
+.site-footer a { color: #1b3a5c; }
