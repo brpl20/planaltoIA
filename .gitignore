@@ -1,0 +1,15 @@
+# Binários Go
+scraper
+download_leis
+download_all
+
+# Downloads (HTMLs pesados, não vão pro git)
+downloads/*_html/
+downloads/codigos/
+downloads/debug/
+
+# Manter os JSONs de mapeamento
+!downloads/*.json
+
+# OS
+.DS_Store

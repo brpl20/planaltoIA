@@ -1,0 +1,58 @@
+[
+  {
+    "nome": "Código Civil",
+    "url": "http://www.planalto.gov.br/ccivil_03/Leis/2002/L10406.htm"
+  },
+  {
+    "nome": "Código de Processo Civil (antigo)",
+    "url": "http://www.planalto.gov.br/ccivil_03/Leis/L5869.htm"
+  },
+  {
+    "nome": "Novo Código de Processo Civil",
+    "url": "http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/L13105.htm"
+  },
+  {
+    "nome": "Código Penal",
+    "url": "http://www.planalto.gov.br/CCIVIL_03/Decreto-Lei/Del2848.htm"
+  },
+  {
+    "nome": "Código de Processo Penal",
+    "url": "http://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del3689.htm"
+  },
+  {
+    "nome": "Código Tributário Nacional",
+    "url": "http://www.planalto.gov.br/ccivil_03/Leis/L5172.htm"
+  },
+  {
+    "nome": "CLT",
+    "url": "http://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452.htm"
+  },
+  {
+    "nome": "Código de Defesa do Consumidor",
+    "url": "http://www.planalto.gov.br/ccivil_03/Leis/L8078.htm"
+  },
+  {
+    "nome": "Código de Trânsito Brasileiro",
+    "url": "http://www.planalto.gov.br/ccivil_03/Leis/L9503.htm"
+  },
+  {
+    "nome": "Código Eleitoral",
+    "url": "http://www.planalto.gov.br/ccivil_03/Leis/L4737.htm"
+  },
+  {
+    "nome": "Código Florestal",
+    "url": "http://www.planalto.gov.br/ccivil_03/_Ato2011-2014/2012/Lei/L12651.htm"
+  },
+  {
+    "nome": "Código de Águas",
+    "url": "http://www.planalto.gov.br/ccivil_03/decreto/D24643.htm"
+  },
+  {
+    "nome": "Código de Minas",
+    "url": "http://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del0227.htm"
+  },
+  {
+    "nome": "Código Penal Militar",
+    "url": "http://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del1001.htm"
+  }
+]
