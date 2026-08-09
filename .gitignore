@@ -19,3 +19,6 @@ sitegen-bin
 
 # OS
 .DS_Store
+
+# Transcrições de sessão (o conteúdo relevante vira doc em plano/ ou docs/)
+20??-??-??-*.txt
