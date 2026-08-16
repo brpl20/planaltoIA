@@ -22,3 +22,4 @@ sitegen-bin
 
 # Transcrições de sessão (o conteúdo relevante vira doc em plano/ ou docs/)
 20??-??-??-*.txt
+.gstack/

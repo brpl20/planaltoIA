@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>PlanaltoIA — Cockpit de Triagem</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --papel:#f5f0e4; --papel-2:#efe8d6; --tinta:#211c14; --tinta-2:#5d5648;
+    --filete:#c9bda0; --federal:#1b3a5c; --selo:#7c2d12;
+    --a:#3d6b35; --b:#9a6b1f; --c:#6b6b66; --d:#a02c2c;
+    --mono:"SF Mono",Menlo,Consolas,monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--papel)}
+  body{
+    font-family:var(--serif);color:var(--tinta);
+    background:
+      repeating-linear-gradient(0deg,transparent 0 2px,rgba(33,28,20,.012) 2px 4px),
+      var(--papel);
+    min-height:100vh;
+  }
+  /* ── cabeçalho de gazeta ─────────────────────────────── */
+  header{
+    border-bottom:3px double var(--tinta);
+    padding:1.1rem 1.4rem .7rem;
+    display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;
+  }
+  header h1{
+    font-size:1.5rem;font-weight:700;letter-spacing:.02em;
+    font-variant:small-caps;
+  }
+  header h1 .ia{color:var(--selo)}
+  header .lema{
+    font-style:italic;color:var(--tinta-2);font-size:.85rem;
+  }
+  header .stats{
+    margin-left:auto;font-family:var(--mono);font-size:.72rem;
+    color:var(--tinta-2);display:flex;gap:1.1rem;align-items:baseline;
+  }
+  header .stats b{font-size:1rem;color:var(--tinta)}
+  /* ── barra de filtros ────────────────────────────────── */
+  #filtros{
+    padding:.7rem 1.4rem;border-bottom:1px solid var(--filete);
+    display:flex;gap:.9rem;flex-wrap:wrap;align-items:center;
+    background:var(--papel-2);
+    position:sticky;top:0;z-index:5;
+    box-shadow:0 1px 0 var(--filete),0 4px 10px rgba(33,28,20,.05);
+  }
+  .grupo{display:flex;gap:.35rem;align-items:center}
+  .grupo>label{
+    font-variant:small-caps;font-size:.72rem;color:var(--tinta-2);
+    letter-spacing:.05em;
+  }
+  input[type=text],input[type=date],select{
+    font-family:var(--mono);font-size:.75rem;color:var(--tinta);
+    background:var(--papel);border:1px solid var(--filete);
+    padding:.3rem .45rem;border-radius:2px;
+  }
+  input[type=text]{width:15rem}
+  input:focus,select:focus{outline:2px solid var(--federal);outline-offset:-1px}
+  /* chips de nível */
+  .niveis{display:flex;gap:.25rem}
+  .chip{
+    font-family:var(--mono);font-size:.75rem;font-weight:700;
+    border:1px solid var(--filete);background:var(--papel);
+    padding:.28rem .6rem;cursor:pointer;border-radius:2px;
+    color:var(--tinta-2);user-select:none;
+  }
+  .chip.on{color:#fff}
+  .chip[data-n=A].on{background:var(--a);border-color:var(--a)}
+  .chip[data-n=B].on{background:var(--b);border-color:var(--b)}
+  .chip[data-n=C].on{background:var(--c);border-color:var(--c)}
+  .chip[data-n=D].on{background:var(--d);border-color:var(--d)}
+  .chip[data-n="?"].on{background:var(--federal);border-color:var(--federal)}
+  .chip.mod{font-weight:400}
+  .chip.mod.on{background:var(--federal);border-color:var(--federal)}
+  button{
+    font-family:var(--serif);font-variant:small-caps;font-size:.8rem;
+    letter-spacing:.04em;color:var(--papel);background:var(--federal);
+    border:none;padding:.38rem .8rem;cursor:pointer;border-radius:2px;
+  }
+  button:hover{background:#254b73}
+  button.sec{background:transparent;color:var(--federal);
+    border:1px solid var(--federal)}
+  /* ── faixa de contagem ───────────────────────────────── */
+  #resumo{
+    padding:.45rem 1.4rem;font-family:var(--mono);font-size:.72rem;
+    color:var(--tinta-2);border-bottom:1px solid var(--filete);
+    display:flex;gap:1.4rem;flex-wrap:wrap;
+  }
+  #resumo .na{color:var(--a)} #resumo .nb{color:var(--b)}
+  #resumo .nc{color:var(--c)} #resumo .nd{color:var(--d)}
+  #resumo b{font-weight:700}
+  /* ── tabela ──────────────────────────────────────────── */
+  #wrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:.8rem}
+  thead th{
+    font-variant:small-caps;letter-spacing:.06em;font-size:.7rem;
+    text-align:left;color:var(--tinta-2);font-weight:700;
+    border-bottom:2px solid var(--tinta);padding:.45rem .6rem;
+    cursor:pointer;white-space:nowrap;background:var(--papel);
+  }
+  thead th:hover{color:var(--tinta)}
+  thead th .seta{color:var(--selo)}
+  tbody td{
+    border-bottom:1px solid var(--filete);padding:.34rem .6rem;
+    vertical-align:top;
+  }
+  tbody tr:hover{background:rgba(27,58,92,.045)}
+  td.data,td.num,td.kb{font-family:var(--mono);font-size:.7rem;white-space:nowrap}
+  td.titulo{font-size:.76rem;font-weight:700;color:var(--federal);max-width:14rem}
+  table.sem-ementa td.ementa,table.sem-ementa th.ementa .seta{display:none}
+  table.sem-ementa th.ementa{cursor:default}
+  thead .subord{cursor:pointer}
+  thead .subord:hover{color:var(--tinta)}
+  td.kb{text-align:right;color:var(--tinta-2)}
+  td.cat{font-size:.68rem;font-variant:small-caps;color:var(--tinta-2);white-space:nowrap}
+  td.ementa{max-width:46rem}
+  td.ementa a{color:inherit;text-decoration:none}
+  td.ementa a:hover{color:var(--federal);text-decoration:underline}
+  td.ementa .marc{
+    font-size:.65rem;font-family:var(--mono);color:var(--selo);
+    display:inline-block;margin-left:.3rem;
+  }
+  /* seletor de nível por linha */
+  td.nivel{white-space:nowrap}
+  .nv{
+    display:inline-block;width:1.5rem;text-align:center;
+    font-family:var(--mono);font-size:.72rem;font-weight:700;
+    border:1px solid transparent;cursor:pointer;padding:.12rem 0;
+    color:var(--filete);border-radius:2px;
+  }
+  .nv:hover{border-color:var(--tinta-2);color:var(--tinta-2)}
+  .nv.atual{color:#fff}
+  .nv.atual[data-n=A]{background:var(--a)} .nv.atual[data-n=B]{background:var(--b)}
+  .nv.atual[data-n=C]{background:var(--c)} .nv.atual[data-n=D]{background:var(--d)}
+  .nv.sug{border-style:dashed;border-color:currentColor}
+  .nv.sug[data-n=A]{color:var(--a)} .nv.sug[data-n=B]{color:var(--b)}
+  .nv.sug[data-n=C]{color:var(--c)} .nv.sug[data-n=D]{color:var(--d)}
+  tr.override td{background:rgba(124,45,18,.05)}
+  tr.override td.nivel::after{
+    content:"✎";color:var(--selo);margin-left:.3rem;font-size:.7rem;
+  }
+  td.regra{font-family:var(--mono);font-size:.62rem;color:var(--tinta-2);white-space:nowrap}
+  /* botões de ação por linha */
+  td.acoes{white-space:nowrap;padding-right:0}
+  .act{
+    display:inline-block;font-size:.72rem;line-height:1;cursor:pointer;
+    color:var(--tinta-2);border:1px solid var(--filete);border-radius:2px;
+    padding:.18rem .3rem;background:var(--papel);user-select:none;
+  }
+  .act:hover{color:var(--papel);background:var(--federal);border-color:var(--federal)}
+  /* ── drawer de visualização ──────────────────────────── */
+  #veu{position:fixed;inset:0;background:rgba(33,28,20,.35);z-index:20;display:none}
+  #drawer{
+    position:fixed;top:0;right:0;bottom:0;width:58%;min-width:22rem;
+    background:var(--papel);z-index:21;display:none;flex-direction:column;
+    border-left:3px double var(--tinta);
+    box-shadow:-8px 0 30px rgba(33,28,20,.25);
+  }
+  #drawer.aberto,#veu.aberto{display:flex}
+  #veu.aberto{display:block}
+  #drawer header{
+    border-bottom:1px solid var(--filete);padding:.55rem .9rem;
+    display:flex;align-items:center;gap:.7rem;
+  }
+  #drawer header .titulo{
+    font-family:var(--mono);font-size:.72rem;color:var(--tinta-2);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;
+  }
+  #drawer header .act{font-size:.78rem}
+  #drawer iframe{flex:1;border:0;background:#fff;width:100%}
+  #mais{margin:1rem auto 2.5rem;display:block}
+  footer{
+    padding:0 1.4rem 2rem;font-size:.72rem;color:var(--tinta-2);
+    font-style:italic;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Planalto<span class="ia">IA</span> · Cockpit de Triagem</h1>
+  <span class="lema">Fase 00 — separar norma de peso morto</span>
+  <div class="stats">
+    <span><b id="st-total">…</b> atos</span>
+    <span><b id="st-filtro">…</b> no filtro</span>
+    <span><b id="st-over">0</b> overrides</span>
+  </div>
+</header>
+
+<div id="filtros">
+  <div class="grupo">
+    <input type="text" id="f-busca" placeholder="busca: ementa, número, arquivo…">
+  </div>
+  <div class="grupo">
+    <label>categoria</label>
+    <select id="f-cat"><option value="">todas</option></select>
+  </div>
+  <div class="grupo niveis" id="f-niveis">
+    <label>nível</label>
+    <span class="chip on" data-n="A">A</span>
+    <span class="chip on" data-n="B">B</span>
+    <span class="chip on" data-n="C">C</span>
+    <span class="chip on" data-n="D">D</span>
+  </div>
+  <div class="grupo">
+    <label>de</label><input type="date" id="f-de">
+    <label>até</label><input type="date" id="f-ate">
+  </div>
+  <div class="grupo">
+    <label>regra</label>
+    <select id="f-regra"><option value="">todas</option></select>
+  </div>
+  <div class="grupo niveis" id="f-flags">
+    <span class="chip mod" data-f="1" title="marcação de revogação no cabeçalho">revogado</span>
+    <span class="chip mod" data-f="2" title="MP convertida em lei">convertida</span>
+    <span class="chip mod" data-f="16" title="duplicata não-canônica">duplicata</span>
+    <span class="chip mod" data-f="12" title="stub ou página de erro">lixo</span>
+    <span class="chip mod" data-f="-1" title="só linhas com override manual">✎ overrides</span>
+  </div>
+  <div class="grupo" style="margin-left:auto">
+    <button class="sec" id="btn-limpar">limpar</button>
+    <button id="btn-exportar">exportar overrides</button>
+  </div>
+</div>
+
+<div id="resumo"></div>
+<div id="wrap">
+  <table>
+    <thead><tr>
+      <th style="cursor:default"></th>
+      <th style="cursor:default;white-space:nowrap">
+        <span class="subord" data-k="100">nº <span class="seta"></span></span> /
+        <span class="subord" data-k="101">ano <span class="seta"></span></span>
+      </th>
+      <th data-k="2">data <span class="seta"></span></th>
+      <th data-k="1">categoria <span class="seta"></span></th>
+      <th data-k="9">título <span class="seta"></span></th>
+      <th class="ementa" data-k="4">ementa
+        <label style="font-variant:none;letter-spacing:0;cursor:pointer;margin-left:.4rem;font-weight:400">
+          <input type="checkbox" id="chk-ementa" checked> mostrar</label>
+        <span class="seta"></span></th>
+      <th data-k="5">nível <span class="seta"></span></th>
+      <th data-k="6">regra <span class="seta"></span></th>
+      <th data-k="8">kb <span class="seta"></span></th>
+    </tr></thead>
+    <tbody id="corpo"></tbody>
+  </table>
+</div>
+<button id="mais" class="sec">mostrar mais 300</button>
+<footer>
+  Clique numa letra da coluna <b>nível</b> para corrigir a classificação (fica salvo no navegador);
+  <i>exportar overrides</i> baixa um <span style="font-family:var(--mono)">overrides.jsonl</span> para versionar em
+  <span style="font-family:var(--mono)">triagem/</span>. A ementa clicável abre o HTML original em nova aba;
+  <b>▤</b> abre no drawer lateral (Esc fecha) e <b>↔</b> abre o comparador renderizado × HTML cru
+  (o comparador precisa do <span style="font-family:var(--mono)">servir.command</span>).
+  Nada é apagado do disco — decisão D-01.
+</footer>
+
+<div id="veu"></div>
+<aside id="drawer">
+  <header>
+    <span class="titulo" id="dw-titulo"></span>
+    <span class="act" id="dw-comparar" title="comparador renderizado × cru">↔ comparar</span>
+    <span class="act" id="dw-aba" title="abrir em nova aba">⧉ aba</span>
+    <span class="act" id="dw-fechar" title="fechar (Esc)">✕</span>
+  </header>
+  <iframe id="dw-frame"></iframe>
+</aside>
+
+<script src="dados.js"></script>
+<script>
+(() => {
+  const D = window.DADOS || [];
+  // colunas: 0 arquivo 1 categoria 2 data 3 numero 4 ementa 5 nivel 6 regra 7 flags 8 kb
+  const LS = "planaltoia.triagem.overrides";
+  let overrides = {};
+  try { overrides = JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) {}
+
+  const $ = s => document.querySelector(s);
+  const corpo = $("#corpo");
+  let filtrado = [], mostrando = 0, ordK = 2, ordAsc = true;
+  const PASSO = 300;
+
+  // colunas derivadas: 10 = número numérico, 11 = ano, 12 = número exibido.
+  // Prefixos ("Lei nº", "Decreto de") caem; "número" que na verdade é data
+  // pontuada (25.10.1996 — decretos não numerados) vira s/nº.
+  const RE_DATA_PONTO = /^\d{1,2}\.\d{1,2}\.(\d{2}|\d{4})$/;
+  for (const r of D) {
+    let n = (r[3] || "").replace(/^(Lei|Decreto|Del|MPv?|PEC|Emc|ECR?)[^\d]*/i, "").trim();
+    if (RE_DATA_PONTO.test(n) || !/\d/.test(n)) n = "";
+    r.push(parseInt(n.replace(/\D/g, "")) || 0,
+           parseInt((r[2] || "").slice(0, 4)) || 0,
+           n);
+  }
+  const IDX = k => k === 100 ? 10 : k === 101 ? 11 : k;
+
+  // popular selects
+  const cats = [...new Set(D.map(r => r[1]))].sort();
+  for (const c of cats) $("#f-cat").add(new Option(c, c));
+  const regras = [...new Set(D.map(r => r[6]))].filter(Boolean).sort();
+  for (const r of regras) $("#f-regra").add(new Option(r, r));
+  $("#st-total").textContent = D.length.toLocaleString("pt-BR");
+
+  const nivelDe = r => overrides[r[0]] || r[5];
+
+  function filtrar() {
+    const q = $("#f-busca").value.trim().toLowerCase();
+    const cat = $("#f-cat").value;
+    const regra = $("#f-regra").value;
+    const de = $("#f-de").value, ate = $("#f-ate").value;
+    const nvOn = new Set([...document.querySelectorAll("#f-niveis .chip.on")].map(c => c.dataset.n));
+    const flagsOn = [...document.querySelectorAll("#f-flags .chip.on")].map(c => +c.dataset.f);
+    filtrado = D.filter(r => {
+      const nv = nivelDe(r);
+      if (!nvOn.has(nv) && !(nv === "?" )) return false;
+      if (cat && r[1] !== cat) return false;
+      if (regra && r[6] !== regra) return false;
+      if (de && (!r[2] || r[2] < de)) return false;
+      if (ate && (!r[2] || r[2].slice(0, 10) > ate)) return false;
+      for (const f of flagsOn) {
+        if (f === -1) { if (!overrides[r[0]]) return false; }
+        else if (!(r[7] & f)) return false;
+      }
+      if (q && !(r[4].toLowerCase().includes(q) || r[0].toLowerCase().includes(q)
+                 || r[3].toLowerCase().includes(q)
+                 || (r[9] && r[9].toLowerCase().includes(q)))) return false;
+      return true;
+    });
+    ordenar();
+    resumo();
+    render(true);
+  }
+
+  function ordenar() {
+    const k = IDX(ordK), asc = ordAsc ? 1 : -1;
+    filtrado.sort((a, b) => {
+      const x = ordK === 5 ? nivelDe(a) : a[k], y = ordK === 5 ? nivelDe(b) : b[k];
+      return (x > y ? 1 : x < y ? -1 : 0) * asc;
+    });
+  }
+
+  function resumo() {
+    const c = { A: 0, B: 0, C: 0, D: 0 }; let kb = 0;
+    for (const r of filtrado) { c[nivelDe(r)] = (c[nivelDe(r)] || 0) + 1; kb += r[8]; }
+    $("#st-filtro").textContent = filtrado.length.toLocaleString("pt-BR");
+    $("#st-over").textContent = Object.keys(overrides).length;
+    $("#resumo").innerHTML =
+      `<span class="na"><b>${(c.A||0).toLocaleString("pt-BR")}</b> A vigente-geral</span>` +
+      `<span class="nb"><b>${(c.B||0).toLocaleString("pt-BR")}</b> B revogada</span>` +
+      `<span class="nc"><b>${(c.C||0).toLocaleString("pt-BR")}</b> C efeito concreto</span>` +
+      `<span class="nd"><b>${(c.D||0).toLocaleString("pt-BR")}</b> D lixo</span>` +
+      `<span><b>${(kb/1024).toFixed(0)}</b> MB no filtro</span>`;
+  }
+
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const MARCAS = [[8, "erro"], [4, "stub"], [16, "dup"], [1, "revogado"], [2, "→lei"]];
+
+  function render(reset) {
+    if (reset) { corpo.innerHTML = ""; mostrando = 0; }
+    const fim = Math.min(mostrando + PASSO, filtrado.length);
+    const frag = document.createDocumentFragment();
+    for (let i = mostrando; i < fim; i++) {
+      const r = filtrado[i], nv = nivelDe(r);
+      const tr = document.createElement("tr");
+      if (overrides[r[0]]) tr.className = "override";
+      const marcas = MARCAS.filter(([f]) => r[7] & f).map(([, t]) => t).join(" ");
+      tr.innerHTML =
+        `<td class="acoes"><span class="act dw" data-a="${esc(r[0])}" title="abrir no drawer">▤</span> ` +
+        `<span class="act cp" data-a="${esc(r[0])}" title="comparar renderizado × cru">↔</span></td>` +
+        `<td class="num">${r[12] ? esc(r[12]) : "s/nº"}/${r[11] || "—"}</td>` +
+        `<td class="data">${r[2] || "—"}</td>` +
+        `<td class="cat">${r[1].replace(/_/g, " ")}</td>` +
+        `<td class="titulo">${esc(r[9] || "")}</td>` +
+        `<td class="ementa"><a href="../../downloads/${r[0].split("/").map(encodeURIComponent).join("/")}" target="_blank">${esc(r[4]) || "<i>(sem ementa)</i>"}</a>` +
+        (marcas ? `<span class="marc">${marcas}</span>` : "") + `</td>` +
+        `<td class="nivel" data-a="${esc(r[0])}">` +
+          ["A", "B", "C", "D"].map(n =>
+            `<span class="nv ${n === nv ? "atual" : ""} ${n === r[5] && n !== nv ? "sug" : ""}" data-n="${n}">${n}</span>`
+          ).join("") + `</td>` +
+        `<td class="regra">${r[6]}</td>` +
+        `<td class="kb">${r[8].toLocaleString("pt-BR")}</td>`;
+      frag.appendChild(tr);
+    }
+    corpo.appendChild(frag);
+    mostrando = fim;
+    $("#mais").style.display = mostrando < filtrado.length ? "block" : "none";
+    $("#mais").textContent = `mostrar mais ${Math.min(PASSO, filtrado.length - mostrando)} (${(filtrado.length - mostrando).toLocaleString("pt-BR")} restantes)`;
+  }
+
+  // ── drawer e comparador ─────────────────────────────────
+  const urlDe = arq => "../../downloads/" + arq.split("/").map(encodeURIComponent).join("/")
+    + (location.protocol === "file:" ? "" : "?cb=" + Date.now());
+  const urlComparar = arq => "comparar.html?f=" + encodeURIComponent(arq);
+  let drawerArq = null;
+  function abrirDrawer(arq) {
+    drawerArq = arq;
+    $("#dw-titulo").textContent = arq;
+    $("#dw-frame").src = urlDe(arq);
+    $("#drawer").classList.add("aberto");
+    $("#veu").classList.add("aberto");
+  }
+  function fecharDrawer() {
+    $("#drawer").classList.remove("aberto");
+    $("#veu").classList.remove("aberto");
+    $("#dw-frame").src = "about:blank";
+    drawerArq = null;
+  }
+  $("#dw-fechar").addEventListener("click", fecharDrawer);
+  $("#veu").addEventListener("click", fecharDrawer);
+  $("#dw-aba").addEventListener("click", () => drawerArq && window.open(urlDe(drawerArq), "_blank"));
+  $("#dw-comparar").addEventListener("click", () => drawerArq && window.open(urlComparar(drawerArq), "_blank"));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") fecharDrawer();
+  });
+
+  // override por clique + ações por linha
+  corpo.addEventListener("click", e => {
+    const dw = e.target.closest(".act.dw");
+    if (dw) { abrirDrawer(dw.dataset.a); return; }
+    const cp = e.target.closest(".act.cp");
+    if (cp) { window.open(urlComparar(cp.dataset.a), "_blank"); return; }
+    const nv = e.target.closest(".nv");
+    if (!nv) return;
+    const td = nv.closest("td");
+    const arq = td.dataset.a;
+    const rec = D.find(r => r[0] === arq);
+    if (!rec) return;
+    const escolhido = nv.dataset.n;
+    if (escolhido === rec[5]) delete overrides[arq];
+    else overrides[arq] = escolhido;
+    localStorage.setItem(LS, JSON.stringify(overrides));
+    const nvAtual = overrides[arq] || rec[5];
+    td.parentElement.className = overrides[arq] ? "override" : "";
+    td.querySelectorAll(".nv").forEach(el => {
+      el.classList.toggle("atual", el.dataset.n === nvAtual);
+      el.classList.toggle("sug", el.dataset.n === rec[5] && el.dataset.n !== nvAtual);
+    });
+    resumo();
+  });
+
+  // ordenação por cabeçalho (th com data-k e os sub-botões nº/ano)
+  document.querySelectorAll("thead th[data-k], thead .subord").forEach(el =>
+    el.addEventListener("click", e => {
+      if (e.target.closest("label")) return;   // checkbox da ementa não ordena
+      const k = +el.dataset.k;
+      if (ordK === k) ordAsc = !ordAsc; else { ordK = k; ordAsc = true; }
+      document.querySelectorAll("thead .seta").forEach(s => s.textContent = "");
+      el.querySelector(".seta").textContent = ordAsc ? "▲" : "▼";
+      ordenar(); render(true);
+      e.stopPropagation();
+    }));
+
+  // esconder/mostrar coluna ementa
+  $("#chk-ementa").addEventListener("change", e => {
+    document.querySelector("table").classList.toggle("sem-ementa", !e.target.checked);
+    localStorage.setItem("planaltoia.triagem.ementa", e.target.checked ? "1" : "0");
+  });
+  if (localStorage.getItem("planaltoia.triagem.ementa") === "0") {
+    $("#chk-ementa").checked = false;
+    document.querySelector("table").classList.add("sem-ementa");
+  }
+
+  // filtros
+  for (const id of ["f-busca", "f-cat", "f-regra", "f-de", "f-ate"])
+    $("#" + id).addEventListener("input", debounce(filtrar, 220));
+  document.querySelectorAll("#f-niveis .chip, #f-flags .chip").forEach(c =>
+    c.addEventListener("click", () => { c.classList.toggle("on"); filtrar(); }));
+  $("#btn-limpar").addEventListener("click", () => {
+    $("#f-busca").value = ""; $("#f-cat").value = ""; $("#f-regra").value = "";
+    $("#f-de").value = ""; $("#f-ate").value = "";
+    document.querySelectorAll("#f-niveis .chip").forEach(c => c.classList.add("on"));
+    document.querySelectorAll("#f-flags .chip").forEach(c => c.classList.remove("on"));
+    filtrar();
+  });
+  $("#mais").addEventListener("click", () => render(false));
+
+  // exportar overrides como jsonl
+  $("#btn-exportar").addEventListener("click", () => {
+    const linhas = Object.entries(overrides).map(([arq, nv]) => {
+      const rec = D.find(r => r[0] === arq);
+      return JSON.stringify({ arquivo: arq, nivel: nv, nivel_sugerido: rec ? rec[5] : "?", em: new Date().toISOString().slice(0, 10) });
+    });
+    const blob = new Blob([linhas.join("\n") + "\n"], { type: "application/jsonl" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "overrides.jsonl";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  function debounce(fn, ms) { let t; return () => { clearTimeout(t); t = setTimeout(fn, ms); }; }
+
+  filtrar();
+})();
+</script>
+</body>
+</html>

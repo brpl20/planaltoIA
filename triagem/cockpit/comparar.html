@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>PlanaltoIA — Comparador</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --papel:#f5f0e4; --papel-2:#efe8d6; --tinta:#211c14; --tinta-2:#5d5648;
+    --filete:#c9bda0; --federal:#1b3a5c; --selo:#7c2d12;
+    --mono:"SF Mono",Menlo,Consolas,monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:var(--serif);color:var(--tinta);background:var(--papel);
+       display:flex;flex-direction:column}
+  header{
+    border-bottom:3px double var(--tinta);padding:.6rem 1.2rem;
+    display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--papel);
+  }
+  header h1{font-size:1.05rem;font-variant:small-caps;white-space:nowrap}
+  header h1 .ia{color:var(--selo)}
+  #arq{font-family:var(--mono);font-size:.72rem;color:var(--tinta-2);
+       overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:34rem}
+  #stats{margin-left:auto;font-family:var(--mono);font-size:.72rem;
+         color:var(--tinta-2);display:flex;gap:1rem;white-space:nowrap}
+  #stats b{color:var(--selo)}
+  .nav{display:flex;gap:.3rem;align-items:center}
+  .nav span{font-variant:small-caps;font-size:.7rem;color:var(--tinta-2)}
+  button{
+    font-family:var(--mono);font-size:.72rem;color:var(--federal);
+    background:transparent;border:1px solid var(--federal);
+    padding:.22rem .55rem;cursor:pointer;border-radius:2px;
+  }
+  button:hover{background:var(--federal);color:var(--papel)}
+  main{flex:1;display:flex;min-height:0}
+  .pane{flex:1;min-width:0;display:flex;flex-direction:column}
+  .pane+.pane{border-left:3px double var(--tinta)}
+  .pane h2{
+    font-variant:small-caps;font-size:.72rem;letter-spacing:.06em;
+    color:var(--tinta-2);padding:.35rem .9rem;background:var(--papel-2);
+    border-bottom:1px solid var(--filete);
+  }
+  #render{flex:1;border:0;background:#fff;width:100%}
+  #fonte{
+    flex:1;overflow:auto;font-family:var(--mono);font-size:.68rem;
+    line-height:1.5;padding:.8rem .9rem;white-space:pre-wrap;
+    word-break:break-all;background:#fbf8f0;
+  }
+  #fonte mark{
+    background:#f6d5c8;color:#7c2d12;border-radius:2px;
+    outline:1px solid #e0b19d;
+  }
+  #fonte mark.atual{background:#7c2d12;color:#fff}
+  #aviso{
+    margin:3rem auto;max-width:34rem;padding:1.4rem 1.6rem;
+    border:1px solid var(--filete);background:var(--papel-2);
+    font-size:.9rem;line-height:1.55;
+  }
+  #aviso code{font-family:var(--mono);font-size:.78rem;background:var(--papel);
+              padding:.1rem .3rem;border:1px solid var(--filete)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Planalto<span class="ia">IA</span> · Comparador</h1>
+  <span id="arq">…</span>
+  <div class="nav">
+    <span>strike</span>
+    <button id="ant">◀</button>
+    <span id="pos">0/0</span>
+    <button id="prox">▶</button>
+  </div>
+  <div id="stats"></div>
+</header>
+<main>
+  <div class="pane">
+    <h2>renderizado — riscados destacados</h2>
+    <iframe id="render"></iframe>
+  </div>
+  <div class="pane">
+    <h2>html cru — &lt;strike&gt;/&lt;s&gt;/&lt;del&gt; marcados</h2>
+    <div id="fonte">carregando…</div>
+  </div>
+</main>
+<script>
+(async () => {
+  const $ = s => document.querySelector(s);
+  const f = new URLSearchParams(location.search).get("f");
+  if (!f) { $("#fonte").textContent = "faltou o parâmetro ?f=<arquivo>"; return; }
+  $("#arq").textContent = f;
+  document.title = "Comparar — " + f.split("/").pop();
+  // cb= derrota cache antigo do navegador (o charset vem do servidor local)
+  const url = "../../downloads/" + f.split("/").map(encodeURIComponent).join("/")
+            + "?cb=" + Date.now();
+
+  if (location.protocol === "file:") {
+    $("#fonte").innerHTML = "";
+    const div = document.createElement("div");
+    div.id = "aviso";
+    div.innerHTML = "<b>O comparador precisa do servidor local.</b><br><br>" +
+      "Página aberta via <code>file://</code> não consegue ler o HTML cru " +
+      "(restrição do navegador). Dê dois cliques em " +
+      "<code>triagem/cockpit/servir.command</code> — ele sobe um servidor e " +
+      "reabre o cockpit em <code>http://localhost:8742</code>, onde tudo funciona.";
+    $("#fonte").appendChild(div);
+    $("#render").src = url;   // exibir ainda funciona
+    return;
+  }
+
+  // ── fonte crua ────────────────────────────────────────────
+  const buf = await (await fetch(url)).arrayBuffer();
+  let raw, enc;
+  try { raw = new TextDecoder("utf-8", { fatal: true }).decode(buf); enc = "utf-8"; }
+  catch { raw = new TextDecoder("iso-8859-1").decode(buf); enc = "iso-8859-1"; }
+
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const RX = /<(strike|s|del)\b[\s\S]*?<\/\1\s*>/gi;
+  let html = "", ultimo = 0, m, nStrike = 0;
+  while ((m = RX.exec(raw))) {
+    html += esc(raw.slice(ultimo, m.index));
+    html += "<mark>" + esc(m[0]) + "</mark>";
+    ultimo = m.index + m[0].length;
+    nStrike++;
+  }
+  html += esc(raw.slice(ultimo));
+  $("#fonte").innerHTML = html;
+
+  const nRedacao = (raw.match(/Reda[çc][ãa]o dada/gi) || []).length;
+  const nRevogado = (raw.match(/Revogad[oa]/gi) || []).length;
+  $("#stats").innerHTML =
+    `<span><b>${nStrike}</b> riscados</span>` +
+    `<span><b>${nRedacao}</b> “Redação dada”</span>` +
+    `<span><b>${nRevogado}</b> “Revogad—”</span>` +
+    `<span>${(buf.byteLength / 1024).toFixed(0)} KB · ${enc}</span>`;
+
+  // ── renderizado, com riscados destacados via CSS injetado ──
+  const render = $("#render");
+  render.src = url;
+  render.addEventListener("load", () => {
+    try {
+      const doc = render.contentDocument;
+      const st = doc.createElement("style");
+      st.textContent = "strike,s,del{background:#f6d5c8!important;" +
+        "outline:1px solid #cf8f74;text-decoration:line-through}";
+      doc.head.appendChild(st);
+    } catch (e) { /* cross-origin: segue sem destaque */ }
+  });
+
+  // ── navegação entre riscados (sincroniza os dois painéis) ──
+  const marcas = [...document.querySelectorAll("#fonte mark")];
+  let idx = -1;
+  function ir(delta) {
+    if (!marcas.length) return;
+    if (idx >= 0) marcas[idx].classList.remove("atual");
+    idx = (idx + delta + marcas.length) % marcas.length;
+    marcas[idx].classList.add("atual");
+    marcas[idx].scrollIntoView({ block: "center" });
+    $("#pos").textContent = `${idx + 1}/${marcas.length}`;
+    try {
+      const els = render.contentDocument.querySelectorAll("strike,s,del");
+      if (els[idx]) els[idx].scrollIntoView({ block: "center" });
+    } catch (e) {}
+  }
+  $("#pos").textContent = `0/${marcas.length}`;
+  $("#prox").addEventListener("click", () => ir(+1));
+  $("#ant").addEventListener("click", () => ir(-1));
+  document.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "n") ir(+1);
+    if (e.key === "ArrowLeft" || e.key === "p") ir(-1);
+  });
+})();
+</script>
+</body>
+</html>

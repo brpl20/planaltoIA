@@ -24,7 +24,7 @@ Isso leva a três decisões que atravessam todo o plano:
 | # | Fase | Arquivo | Status | Dias |
 |---|------|---------|--------|------|
 | — | Scraper e download | — | ✅ Feito | — |
-| 00 | Triagem do corpus | [FASE-00-triagem-corpus.md](FASE-00-triagem-corpus.md) | ⬜ | D1–D5 |
+| 00 | Triagem do corpus | [FASE-00-triagem-corpus.md](FASE-00-triagem-corpus.md) | 🔶 D1–D2 feitos (2026-08-11) — falta Validação #1 | D1–D5 |
 | 01 | Site estático | [FASE-01-site-estatico.md](FASE-01-site-estatico.md) | ✅ Feito | — |
 | 02 | Parser | [FASE-02-parser.md](FASE-02-parser.md) | ⬜ | D6–D20 |
 | 03 | Banco e ingestão | [FASE-03-banco-ingestao.md](FASE-03-banco-ingestao.md) | ⬜ | D21–D25 |
@@ -66,7 +66,13 @@ Levantado em 2026-08-09 sobre `downloads/`.
 | Leis Delegadas | 13 | 460 KB |
 | **Total** | **68.132** | **3,2 GB** |
 
-10 falhas de download registradas em `downloads/erros_download.json`, todas 404 na origem.
+Atualizações de 2026-08-11 (ver `triagem/README.md`):
+
+- **Constituição adicionada**: `constituicao_html/` — CF/1988 (base + compilada), 139 ECs, 6 ECRs (147 arquivos, 6,3 MB)
+- **Deduplicação**: 60 grupos / 82 arquivos não-canônicos em `triagem/duplicatas.jsonl` (nada apagado, D-01)
+- **Faltantes resolvidos**: dos 24 itens mapeados sem arquivo, 3 baixados, 10 já cobertos por variante em disco, 11 indisponíveis no Planalto (`triagem/faltantes_resolucao.jsonl`)
+- **19 páginas de erro** de MPs substituídas pelos PDFs/DOC reais, baixados ao lado
+- **Triagem D1–D2 executada**: A 48,2% · B 21,7% · C 30,0% · D 0,1% — dentro das faixas estimadas. Cockpit de validação em `triagem/cockpit/index.html`
 
 ---
 
