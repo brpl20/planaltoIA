@@ -132,3 +132,33 @@ Novas decisões vão no fim, com data.
 **Decisão:** o advogado consulta as obras ao validar (#3, #4, #5); nada de texto ou tabela de remissões é ingerido no corpus.
 
 **Consequência:** acelera a curadoria sem risco autoral. Fato jurídico não é protegido; expressão e compilação são. Detalhes em [FONTES-EXTERNAS.md](FONTES-EXTERNAS.md).
+
+---
+
+## D-14 — Triagem por uso nos tribunais, não por vigência
+
+**Contexto:** a triagem da Fase 00 por vigência e idade emperrou. Revogação não diz relevância: CPC/73, CC/1916 e Lei 8.666/93 são revogados e estão no núcleo do que o STJ aplica.
+
+**Decisão:** a prioridade de cada norma, artigo e dispositivo é o número de processos distintos que o citam em acórdão ou sentença desde 2022. Decisões monocráticas ficam fora. O histórico antigo fica para depois. Detalhes em [FASE-00b-relevancia-por-citacao.md](FASE-00b-relevancia-por-citacao.md).
+
+**Consequência:** 96 normas federais cobrem 95% das citações, e cerca de 5% dos arquivos do Planalto são citados. Nada é apagado (D-01); a faixa (núcleo, citada, rara, não citada) ordena parser, embedding e curadoria.
+
+---
+
+## D-15 — URN do LexML como chave de norma e id LexML como chave de dispositivo
+
+**Contexto:** cada fonte escreve a norma de um jeito (STJ: `LEG:FED LEI:013105 ANO:2015`; texto: "Lei 13.105/15"; Planalto: `L13105.htm`).
+
+**Decisão:** toda citação é resolvida para URN do LexML (via lista do Senado) e id de dispositivo do LexML (`art121_par2_inc4`). É o mesmo padrão da API normas.leg.br.
+
+**Consequência:** cruza tribunal, corpus e normas.leg.br sem tabela própria. Normas sem URN resolvida ficam marcadas e fora do ranking federal.
+
+---
+
+## D-16 — STJ como base; TJs só por amostra do DJEN
+
+**Contexto:** o STJ tem tudo estruturado no jur_crawler. Os TJs exigiriam crawler ou API paga.
+
+**Decisão:** ranking pelo STJ (espelho + íntegra pelo extrator), validado com amostra aleatória do DJEN em 56 tribunais. Sem API paga de TJ.
+
+**Consequência:** a amostra acrescentou ao núcleo cerca de 15 normas que o STJ não vê, como Juizados (9.099/95), EPD, LOAS, custas da Justiça Federal e EC 103, e não mudou o resto. Na Justiça do Trabalho, a CLT lidera, e as demais normas já estavam entre as citadas.

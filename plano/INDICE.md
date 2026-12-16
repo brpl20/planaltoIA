@@ -25,6 +25,7 @@ Isso leva a três decisões que atravessam todo o plano:
 |---|------|---------|--------|------|
 | — | Scraper e download | — | ✅ Feito | — |
 | 00 | Triagem do corpus | [FASE-00-triagem-corpus.md](FASE-00-triagem-corpus.md) | 🔶 D1–D2 feitos (2026-08-11) — falta Validação #1 | D1–D5 |
+| 00b | Relevância por citação | [FASE-00b-relevancia-por-citacao.md](FASE-00b-relevancia-por-citacao.md) | ✅ Feito (2026-12-16) | — |
 | 01 | Site estático | [FASE-01-site-estatico.md](FASE-01-site-estatico.md) | ✅ Feito | — |
 | 02 | Parser | [FASE-02-parser.md](FASE-02-parser.md) | ⬜ | D6–D20 |
 | 03 | Banco e ingestão | [FASE-03-banco-ingestao.md](FASE-03-banco-ingestao.md) | ⬜ | D21–D25 |

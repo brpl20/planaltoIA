@@ -23,3 +23,10 @@ sitegen-bin
 # Transcrições de sessão (o conteúdo relevante vira doc em plano/ ou docs/)
 20??-??-??-*.txt
 .gstack/
+
+# Relevância (pipeline/relevancia): bancos, textos baixados e caches ficam fora do git.
+# Os resultados versionados vão para triagem/relevancia_*.jsonl.
+dados/relevancia/
+
+# Python
+__pycache__/
