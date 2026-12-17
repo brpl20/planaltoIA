@@ -1,0 +1,1007 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-br" xml:lang="pt-br">
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="apple-itunes-app" content="app-id=1049343067" />
+    <meta name="google-play-app" content="app-id=br.leg.camara.infolegmovel" />
+    <script>
+      (function () {
+        let initialized = false;
+        let loading = false;
+
+        function ensureBody(callback) {
+          if (document.body) {
+            callback();
+          } else {
+            setTimeout(() => ensureBody(callback), 50);
+          }
+        }
+
+        function loadScript() {
+          if (loading || window.VLibras) return;
+          loading = true;
+
+          ensureBody(() => {
+            const s = document.createElement("script");
+            s.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+            s.onload = initVLibras;
+            document.body.appendChild(s);
+          });
+        }
+
+        function initVLibras() {
+          if (initialized || !window.VLibras) return;
+
+          ensureBody(() => {
+            if (!document.querySelector("[vw]")) {
+              const container = document.createElement("div");
+              container.innerHTML = `
+              <div vw class="enabled">
+                <div vw-access-button class="active"></div>
+                <div vw-plugin-wrapper>
+                  <div class="vw-plugin-top-wrapper"></div>
+                </div>
+              </div>
+            `;
+              document.body.appendChild(container);
+            }
+
+            (new window.VLibras.Widget(
+              "https://vlibras.gov.br/app",
+              "https://vlibras.gov.br/config/camara.json",
+            ),
+              $("body").append(
+                '<aside><div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div></aside>',
+              ));
+            initialized = true;
+
+            injectCSS();
+            if (!window.location.pathname.includes("/comissoes")) {
+              bindButton();
+            }
+          });
+        }
+
+        function injectCSS() {
+          if (document.getElementById("vlibras-style")) return;
+          const style = document.createElement("style");
+          style.id = "vlibras-style";
+          style.innerHTML = `
+          [vw-access-button] { display: none !important; }
+          div[vw] { z-index: 999999 !important; }
+        `;
+          document.head.appendChild(style);
+        }
+
+        function bindButton() {
+          const btn = document.getElementById("meu-botao-vlibras");
+          if (!btn) {
+            setTimeout(bindButton, 300);
+            return;
+          }
+
+          btn.onclick = function (e) {
+            e.preventDefault();
+            const original = document.querySelector("[vw-access-button]");
+            if (original) original.click();
+          };
+        }
+
+        // OBSERVA MUTA&#199;&#213;ES DO DOM (ESSENCIAL NO PLONE)
+        const observer = new MutationObserver(() => {
+          if (!document.querySelector("[vw]") && !initialized) {
+            loadScript();
+          }
+        });
+
+        observer.observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        });
+
+        window.addEventListener("load", loadScript);
+      })();
+    </script>
+
+    <title>Portal da Câmara dos Deputados</title>
+  <style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/member-cachekey-46bb2e0fc9968a457e63f356c0ff3900.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/portlets-cachekey-8a45f49b338591ae0c9c8a91f261dc78.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/deprecated-cachekey-32595b622b36f2eee9478f07796d4f67.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/resourceplone.app.discussion.stylesheetsdiscussion-cachekey-5b23f388acd88bdb65020b51a5a278fb.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/elements-cachekey-57e40a70bd8192a6f63782abff5c2748.css);</style><style type="text/css" media="all">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/ploneCustom-cachekey-7fb44e17264e070fccf4e31d9f2ada1c.css);</style><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/themecamara.leg.viradadigitalcsslibsbootstrap-datetimepicker.min-cachekey-ab2d257c1b49d2d194633e2ecb4564a2.css" /><link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" /><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/++theme++camara.leg.viradadigital/css/all.min.css" /><link rel="apple-touch-icon" sizes="180x180" href="https://www.camara.leg.br/tema/apple-touch-icon.png" /><link rel="icon" type="image/png" sizes="32x32" href="https://www.camara.leg.br/tema/favicon-32x32.png" /><link rel="icon" type="image/png" sizes="16x16" href="https://www.camara.leg.br/tema/favicon-16x16.png" /><link rel="manifest" href="https://www.camara.leg.br/tema/site.webmanifest" /><link rel="mask-icon" href="https://www.camara.leg.br/tema/safari-pinned-tab.svg" color="#009e49" /><link rel="search" href="http://www2.camara.leg.br/busca-geral" title="Buscar neste site" /><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/resourceplone.app.jquery-cachekey-3fa72abea58e1799bd3b0bc237335d45.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/styleswitcher-cachekey-9178d2d1bc80488214ac8d40a46c7bdf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/impressaoIframes-cachekey-7de901cf3c737563606c12fa53b7a321.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/GoogleAnalyticsTracker.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/kss-bbb-cachekey-df10a37e7aa4176c3b122c2e3b0ee128.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/inline_validation-cachekey-35d4d75a94cdb17b403a636871dd92cb.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsbootstrap.min-cachekey-c15df71e2ec454087fe4c4eab0ce9d3e.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment.min-cachekey-860514b918ea422f7e82fa48125015c4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment-pt-br-cachekey-0aafba4fb000126f1ed0f6701186de00.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsbootstrap-datetimepicker.min-cachekey-fac2884b384d9c99236b26d0746facc4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsjquery.maskedinput.min-cachekey-e2f8b2523378532cc132594675b6dc6f.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsacoes-tema-cachekey-a0084cf69f1785571a18f6a58a4986ac.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljscorrecoes-bootstrap-tema-cachekey-bd4c19550531506aa59d8b0aa7e8d6c5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitalvendorjquery.mmenu.all-cachekey-f0e297313e30d6b2b2c2588ef23b5ef2.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsvd_correcoes-cachekey-52a3614631388ad9e07bf35264bc73d5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsmmenu-correcoes-cachekey-8e45cc1e451978774afbfe2f5f1e95cf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsselecao-idioma-cachekey-998dbb210e1353a5d7f94011740ee16c.js"></script><meta name="msapplication-TileColor" content="#00a300" /><meta name="msapplication-TileImage" content="https://www.camara.leg.br/tema/mstile-144x144.png" /><meta name="theme-color" content="#009e49" /><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" /><link rel="canonical" href="" /><script type="text/javascript">
+          $("link[rel='canonical']").attr("href", window.location.href);
+        </script>
+
+
+
+
+
+
+
+<title>DECRETO Nº 20.465, DE 1º DE OUTUBRO DE 1931 - Publicação Original - Portal Câmara dos Deputados</title>
+
+<meta name="description" content="Publicação de Decreto: Reforma a legislação das Caixas de Aposentadoria e Pensões." />
+
+<!-- CSS do portal-tema: necessário para o botão de compartilhamento -->
+<link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" />
+
+<!-- Coloque aqui sua referência ao CSS local -->
+<link rel="stylesheet" type="text/css" href="../../../_css/legislacao-v1.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NRZN7V');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Coloque aqui seu javascript -->
+<!-- script type="text/javascript" src="caminho-e-nome-do-arquivo.js"></script -->
+
+</head>
+<body>
+    <header class="l-cabecalho-portal" role="banner" id="portal-header">
+        <ul aria-label="Acesso direto" class="acesso-direto">
+          <!-- Links para saltar diretamente para &#225;reas importantes da p&#225;gina accesskey 2 = conte&#250;do e 3 = navega&#231;&#227;o -->
+          <li>
+            <a class="acesso-direto__link" href="#main-content" accesskey="2">Ir ao conteúdo</a>
+          </li>
+          <li>
+            <a class="acesso-direto__link" href="#main-nav" accesskey="3">Ir à navegação principal</a>
+          </li>
+        </ul>
+
+        <!--[if lte IE 9]>
+          <p class="browserupgrade">
+            Voc&#234; est&#225; usando um navegador <strong>defasado</strong>. Por favor,
+            <a href="https://browsehappy.com/">atualize seu navegador</a> para
+            melhorar sua experi&#234;ncia e sua seguran&#231;a.
+          </p>
+        <![endif]-->
+
+        <div class="nav-top">
+          <div class="container nav-top--container">
+            <a href="https://www2.camara.leg.br" class="logo-camara" accesskey="1"><span class="sr-only">Página inicial</span></a>
+
+            <div class="nav-top__palacio"></div>
+
+            <div class="nav-top__menu-superior">
+              <ul aria-label="Ferramentas de apoio" class="links-apoio">
+                <li class="links-apoio__item links-apoio__item--vlibras">
+                  <a id="meu-botao-vlibras" href="javascript:void(0);">
+                    <span>
+                      <img src="https://www.camara.leg.br/tema/assets/images/ico-vlibras-branco.png" alt="Ativar VLibras" width="28px" height="30px" />
+                    </span>
+                  </a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--acessibilidade">
+                  <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--faleconosco">
+                  <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+                </li>
+              </ul>
+
+              <ul class="orgaos-parceiros" aria-label="Órgãos parceiros">
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--congresso">
+                  <a href="http://www.congressonacional.leg.br"><span>Congresso</span></a>
+                </li>
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--senado">
+                  <a href="http://www.senado.leg.br"><span>Senado</span></a>
+                </li>
+              </ul>
+
+              <div class="lista-idiomas">
+                <button class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                  <span class="botao-idioma-topo__sigla">PT</span>
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-right l-lista-idiomas" aria-label="Idioma">
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">English</span>
+                      <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                  </li>
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">Español</span>
+                      <span class="idioma-topo__sigla">ES</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="home-camara-menu">
+    <nav class="menu-global navbar navbar-expand-lg" role="navigation" aria-label="Navegação principal" id="menuglobal">
+      <div class="container menu-global--container">
+      
+
+        <a href="https://www.camara.leg.br" class="logo-camara" accesskey="1">
+          <span class="sr-only">Página inicial</span>
+        </a>
+
+      
+        
+        <!-- icone menu -->
+        <button class="menu-global--btnmenu navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarportal" aria-controls="navbarportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="menu-global--icon"></span>
+        </button>
+
+        <!-- icone busca -->
+        <button class="menu-global--btnsearch" type="button" data-toggle="collapse" data-target="#buscaportal" aria-controls="buscaportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="fa fa-search"></span>
+        </button>
+
+        <div class="navbar-collapse hidden-sm hidden-md hidden-xs" id="navbarportal">
+          <ul title="Navegação Principal" id="main-nav" class="navbar-nav">
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-temas nav-link dropdown-toggle" id="temas">Assuntos</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="temas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/agropecuaria">Agropecuária</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/cidades-e-transportes">Cidades e transportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/ciencia-tecnologia-e-comunicacoes">Ciência, tecnologia e comunicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/consumidor">Consumidor</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/direitos-humanos">Direitos humanos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/economia">Economia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/educacao-cultura-e-esportes">Educação, cultura e esportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/meio-ambiente-e-energia">Meio ambiente e energia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/politica-e-administracao-publica">Política e administração pública</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/relacoes-exteriores">Relações exteriores</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/saude">Saúde</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/seguranca">Segurança</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/trabalho-previdencia-e-assistencia">Trabalho, previdência e assistência</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-institucional nav-link dropdown-toggle" id="institucional">Institucional</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="institucional">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/agenda">Agenda</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/servicos-ao-cidadao">Serviços</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/estruturaadm/mesa/presidencia">Presidência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/biblioteca-e-publicacoes/">Biblioteca e publicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/escola-da-camara/">Escola da Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/papel-e-estrutura/">Papel e estrutura</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/historia-e-arquivo/">História e arquivo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/visiteacamara">Visite</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-deputados nav-link dropdown-toggle" id="deputados">Deputados</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="deputados">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/quem-sao">Quem são</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/liderancas-e-bancadas-partidarias">Lideranças e bancadas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/deputados/frentes-e-grupos-parlamentares">Frentes e grupos parlamentares</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-atvlegislativa nav-link dropdown-toggle" id="atvlegislativa">Atividade Legislativa</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="atvlegislativa">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/busca-portal/proposicoes/pesquisa-simplificada">Propostas legislativas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/plenario">Plenário</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comissoes">Comissões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/sessoesereunioes">Sessões e reuniões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/estudos-e-notas-tecnicas">Estudos legislativos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/orcamento-da-uniao">Orçamento da União</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/legislacao">Legislação</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/entenda-o-processo-legislativo/">Entenda o processo legislativo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/participe">Participe</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-comunicacao nav-link dropdown-toggle" id="comunicacao">Comunicação</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="comunicacao">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/noticias">Agência Câmara de Notícias</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/radio">Rádio Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/tv">TV Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/banco-imagens">Banco de Imagens</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assessoria-de-imprensa">Assessoria de Imprensa</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comprove">Comprove uma notícia</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-transprestcontas nav-link dropdown-toggle" id="transprestcontas">Transparência e prestação de contas</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="transprestcontas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/transparencia/">Transparência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/prestacao-de-contas">Prestação de contas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://dadosabertos.camara.leg.br/">Dados abertos</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+          </ul>
+          <div class="outras-opcoes-menu-usuario hidden-md hidden-lg">
+            <ul aria-label="Ferramentas de apoio" class="links-apoio links-apoio--menu-mobile">
+              <li class="links-apoio__item links-apoio__item--acessibilidade">
+                <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+              </li>
+              <li class="links-apoio__item links-apoio__item--faleconosco">
+                <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+              </li>
+            </ul>
+          </div>
+          <div class="lista-idiomas hidden-md hidden-lg">
+            <button id="botao-idioma-topo" class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                <span class="botao-idioma-topo__sigla">PT</span>
+            </button>
+        
+            <ul class="dropdown-menu-right l-lista-idiomas " aria-label="Idioma">
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">English</span>
+                        <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                </li>
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">Español</span>
+                        <span class="idioma-topo__sigla">ES</span>            
+                    </a>
+                </li>
+            </ul>
+        </div>
+        </div>
+
+
+        <div class="collapse box-search" id="buscaportal">
+          <form role="search" accesskey="4" class="box-search__busca form-inline" action="https://www.camara.leg.br/busca-geral">
+            <label for="termo" class="sr-only box-search__label">Pesquise no Portal da Câmara</label>
+            <input class="form-control box-search__campo" type="search" name="termo" id="termo" placeholder="Buscar" aria-label="Search" />
+          </form>
+        </div>
+      </div>
+    </nav>
+  </div>
+      </header>
+
+    <div class="breadcrumbs-marcacao">
+        <div class="container">
+            <nav aria-label="Onde estou">
+                <ol class="breadcrumb portal-breadcrumbs">
+                    <li class="breadcrumb-item"><a href="//www.camara.leg.br">Início</a></li>
+                    
+	<li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa'>Atividade Legislativa</a></li>
+    <li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa/legislacao'>Legislação</a></li>
+
+                    <li class="breadcrumb-item active" aria-current="page">Esta página</li>
+                </ol>
+            </nav>
+        </div>
+        
+        <div class="container-fluid p-0">
+            <div id="menu-secoes-internas" class="menu-secoes-internass">
+                <div id="portal-mainsection">
+                    <div class="l-identificacao-landing">
+                        <div class="container">
+                            <h1 class="titulo-landing">Legislação</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="marcacao-conteudo-portal" class="conteudo-portal container nopadding-right nopadding-left">
+        <div class="coluna-centro col-md-12">
+
+
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NRZN7V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div id="portal-column-content">
+	<div id="portal-content-wrapper">
+		<div class="documentContent">
+			<div id="content">
+	
+				<h2 class="documentFirstHeading">Legislação Informatizada - DECRETO Nº 20.465, DE 1º DE OUTUBRO DE 1931 - Publicação Original</h2>
+
+			<div class="g-contexto-compartilhamento g-contexto-compartilhamento--extendido g-impressao">
+				<!-- Elemento propositalmente vazio, preenchido pelo JS de compartilhamento do portal -->
+			</div>
+				<div class="vejaTambem">
+			    	<p>Veja também:</p>
+			    	<ul>
+                                            <li>  	
+                                                <a href="decreto-20465-1-outubro-1931-500674-retificacao-83852-pe.html">Retificação</a>
+                                            </li>
+                                    <li>
+                                        <a href="decreto-20465-1-outubro-1931-500674-norma-pe.html">Dados da Norma</a>
+                                    </li>
+                                </ul>
+			    </div>	
+                                
+
+					<h1>DECRETO Nº 20.465, DE 1º DE OUTUBRO DE 1931</h1>
+				
+				<div class="textoNorma">
+				
+						<p class="ementa">
+							<P></P><P class=western style="MARGIN-BOTTOM: 0cm">Reforma a legislação das Caixas de Aposentadoria e Pensões.</P>
+						</p>
+				
+						<div class="texto">
+							<P>O Chefe do Governo Provisório da República dos estados unidos resolve:</P>
+<P align=center>I- DA INSTITUIÇÃO DAS CAIXAS DE APOSENTADORIA E PENSÕES.</P>
+<P align=justify><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 1º&nbsp;Os serviços públicos de transporte, de luz, força, telégrafos, telefones, portos, água, esgotos ou outros que venham a ser considerados como pais, quando explorados diretamente pela União, pelos Estados, Municípios ou por empresas, agrupamentos de empresas particularidades, terão, obrigatoriamente, para os empregados de diferentes classes ou categorias, Caixas de Aposentadoria e Pensões, com personalidades jurídicas, regidas pelas disposições desta lei e diretamente subordinadas ao Conselho Nacional do Trabalho. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. </I>O Governo Federal poderá expedir regulamento para a Caixa de cada classe de serviços públicos, de que trata esse artigo, quando julgado cinveniente, continuando em vigor para as existentes os regulamentos atuais, salvo naquilo que contrariar preceitos desta lei. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 2º&nbsp;Consideram-se associados das Caixas de Aposentadoria e Pensões, para gozarem dos benefícios assegurados por essa lei, e sujeitos aos encargos nela previstas, todos os empregados das empresas a que o regimen ora instituído se aplicar e nelas ocuparem quaisquer empregos ou funções não de caráter permanente, interino, provisório, por contrato ou comissão, e ainda os que exercerem cargos vagos, além dos extranumerários com exercício seguido por mais de 30 dias, independentemente da forma de retribuição. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 1º Os funcionários das Contadorias Centrais, quando pertencerem aos quadros do pessoal das empresas filiadas à as mesmas, são considerados igualmente associados das Caixas, os termos desta lei. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 2º Serão também associados, para gozarem dos benefícios outorgados por esta lei, uma vez que voluntariamente se sujeitem ás obrigações que nela estatuidas, e paguem em dobro as contribuições que eles devam caber: </P>
+<P>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>a)</I></TD>
+<TD>os empregados ou funcionários, de qualquer natureza, das próprias Caixas, bem como os das cooperativas que forem administradas ou fiscalizadas pelas empresas a que esta lei que se aplicar; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>b)</I></TD>
+<TD>os professores das escolas mantidas ou subvencionadas pelas empresas ou cooperativas, administradas ou fiscalizadas pelas empresas a que essa lei se aplicar, e destinadas aos associados das Caixas ou das cooperativas e pessoas de suas famílias; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>c)</I></TD>
+<TD>os funcionários das Contadores Centrais, quando o estranhos aos quadros do pessoal que as empresas filiadas as mesmas. </TD></TR></TBODY></TABLE><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 3º&nbsp;continuarão a ser associados, nos termos do artigo 2º, os empregados das empresas, a que essa lei se aplicar, que, por determinação das respectivas administrações, passarem a prestar serviços temporários em outras empresas, a que a presente lei não tiver sido aplicada em continuarem bem como a empresa a que pertenciam, a pagar as respectivas contribuições. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 4º&nbsp;aos técnicos, aos empregados de administração e aos operários ocupados na execução de serviços preliminares das empresas que esta lei se replicar ou, ainda, de trabalhos, de caráter provisório, a requeridos pelas mesmas, que quando aproveitados na definitiva organização dessas empresas, ou naquelas que venham a final a explorar tais serviços, se contará o tempo de serviço prestado, ficando ele, a entretanto, obrigados a entrar com as cotas correspondentes a todo este período pagar mês em prazo igual à metade desse tempo, sem prejuízo das suas contribuições normais como associados. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 5º&nbsp;os contratados para serviços técnicos especiais, até o prazo máximo de um ano, só serão considerados associados se, terminado o contrato com o referido prazo, continuarem a prestar serviços à empresa, o se, ainda antes de terminado o contrato, o passarem a exercer funções de caráter permanente, contando-se-lhes esse tempo para a aposentadoria, com obrigação de entrarem com as de quotas correspondentes ao prazo anterior, pela forma estabelecida no final do artigo 4º. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 6º&nbsp;não se considera transitório o serviço do pessoal da empresa que tenha organização permanente para executar trabalhos de construção. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 7º&nbsp;a admissão dos empregados das empresas sujeitas ao regime desta lei será precedida de de exame médico, no qual fique comprovada a sua capacidade física para o exercício do cargo permanente. <BR></P>
+<P class=western style="MARGIN-BOTTOM: 0cm" align=center>II- Das Fontes de Renda das Caixas</P>
+<P class=western style="MARGIN-BOTTOM: 0cm" align=left><BR></P>
+<P class=western style="MARGIN-BOTTOM: 0cm" align=center>A</P>
+<P class=western style="MARGIN-BOTTOM: 0cm" align=center><BR></P>
+<P class=western style="MARGIN-BOTTOM: 0cm" align=center>Da origem das receitas</P>
+<P class=western style="MARGIN-BOTTOM: 0cm" align=left><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 8º&nbsp;As receitas para das Caixas serão constituídas: <BR><BR>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>a)</I></TD>
+<TD>da contribuição permanente e obrigatório dos associados ativos, correspondente há uma porcentagem sobre o que perceberem mensalmente, a título de remuneração do emprego, é variável para cada Caixa, na seguinte proporção: 3% quando a despesa não atingir: a 50% da receita,4% quando atingir a 50%, 5% quando atingir a 70% e 6% a quando atingir 80%; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>b)</I></TD>
+<TD>da jóias ou contribuições iniciais, equivalentes a um mês de vencimentos e pagáveis em 24 prestações, e de seus sucessivos aumentos, pagos e de uma só vez; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>c)</I></TD>
+<TD>da contribuição dos associados a aposentados, na forma do artigo 43; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>d)</I></TD>
+<TD>da contribuição anual das empresas, correspondente a 1 1/2 % da sua renda bruta, mas que não será inferior ao produto da contribuição dos associados ativos, o a que se refere a letra a; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>e)</I></TD>
+<TD>deu uma contribuição do Estado, proveniente de aumento das tarifas, taxas o preço dos dos serviços explorados pela empresa, e cujo produto não será inferior a contribuição desta; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>f)</I></TD>
+<TD>de doações e legados; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>g)</I></TD>
+<TD>das multas aplicadas, em virtude de infrações desta lei e, bem assim, ao pessoal, salvo as que importarem em indenização por prejuízo material; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>h)</I></TD>
+<TD>dos vencimentos, de empregados, não reclamados dentro do prazo de dois anos da data em que se tornarem devidos; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>i)</I></TD>
+<TD>das importâncias, de aposentadorias e pensões, não reclamadas dentro de cinco anos da data em que se tornarem devi </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>j)</I></TD>
+<TD>dos rendimentos produzidos pela aplicação dos bens a elas pertencentes; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>k)</I></TD>
+<TD>das importâncias pagas a maior pelo público e não reclamadas no prazo o de um ano. </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>l)</I></TD>
+<TD>das demais contribuições previstas nesta lei. </TD></TR></TBODY></TABLE><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>Ao entrar em vigor desta lei, as Caixas organizadas o que se forem organizando o irão cobrando a contribuição de 3% até que seja aprovada pelo conselho nacional do trabalho a percentagem proposta pela Caixa, nos termos da letras a deste artigo, a qual para alugar, de então em diante, aos acréscimos correspondente sobre as quantias cobradas na base do coeficiente de 3%. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 9º&nbsp;A contribuição do associado à ativa será devida sem limitação de tempo e será cobrada a partir do primeiro pagamento da remuneração dos serviços e prestados a empresa pelos empregados de que trata o artigo 2º. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 10.&nbsp;A taxa prevista na letra e do artigo 8º será cobrada com a denominação de "quota de previdência"e recairá sobre os elementos de receita da empresa suscetíveis deste aumento, excluídas as rendas que, por sua natureza, não posso ou não devam ser ponderadas, a critério do governo. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>Ficam isentas do referido aumento passa tarifas de passagens nos trens do subúrbio e pequenos percurso em que os preços respectivos sejam fixos e independentes das distâncias. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 11.&nbsp;Para o cálculo da contribuição do associado, quando seus vencimentos forem pagos em moeda estrangeira, far-se-á conversão em moeda nacional, o alcance de um da véspera do dia em que a contribuição for devida. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 12.&nbsp;Não se computarão nos vencimentos para o cálculo da aposentadoria quaisquer vantagens peculiares excepcionais, quer a título de representação, de gratificação especial ou extraordinária, diárias e ajudas de custo, quer provenientes de serviços executados fora das horas regulamentares. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. Quando na remuneração do trabalho que tiver sido total ou parcialmente estabelecida por do dia ou por hora, considerar-se a como vencimentos mensais, para os efeitos da presente lei, a importância correspondente a 25 dias ou a 200 horas de trabalho efetivo, acrescida da parte de salário paga por mês, sim o houver. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. Quando a remuneração for paga por serviços prestados, será o vencimento calculados sobre o salário dos serviços de natureza semelhante pagos por dia. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 13.&nbsp;Todas as empresas sujeitas ao regime desta lei são obrigadas a fazer, nas folhas de de pagamento do respectivo pessoal, os descontos previstos no artigo 8º, depositando os, juntamente com a "quota de previdência" e a contribuição que lhes cabe, o até ao o último dia útil do segundo mês de subsequente a aquele a que se reportagem tais descontos, no banco do Brasil, e suas agências o correspondent de que em conta das respectivas Caixas, sem dedução de qualquer comissão, observado o disposto no artigo do 14. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º Quando não houver a agência ou correspondente do Banco do Brasil na sede da Caixa, ser-lhes-à pemitido entregar diretamente a Caixa a quantia estrictamente necessários para o pagamento dos compromissos mensais desta, sendo o restante, dentro do prazo fixado neste artigo, depositando em conta da respectiva Caixa, na agência ou em mãos dos correspondentes daquele instituto de crédito mais próximos. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º Mediante a aprovação prévia do Conselho Nacional do Trabalho, poderão as Caixas entrar em acordo com as empresas de para que essas satisfaçam, por processos devidamente organizada do pelas ditas Caixas, todos os pagamentos de suas despesas, Depositando no banco do Brasil o saldo apurado entrei com os pagamentos autorizados e a soma das contribuições devidas. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 3º As Caixas são o igualmente obrigadas a anotar, nas folhas de pagamento dos aposentados e e de todos os pensionistas, o desconto que deverão fazer das contribuições pelos mesmos devidas, retirando do banco do Brasil, o de suas agências, somente as importâncias líquidas a das ditas folhas. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 4º As empresas, a realizarem os depósitos a que se refere este artigo e seus §§ 1º e 2º, darão disso conhecimento ao conselho nacional do trabalho, declarando a respectiva quantia, e remeteram uma via do recibo a Caixa, a qual, em seguida, enviará ao conselho nacional do trabalho uma demonstração dos títulos da receita a que se referir a mesma importância. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 5º As juntas administrativas das Caixas, sob as penas comentadas do artigo 58, desta lei, são obrigadas a enviar ao conselho nacional do trabalho, trimestralmente, dados demonstrativos das quantias por elas recebidas e de sua aplicação. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 6º As empresas que deixarem de dar cumprimento à ao disposto neste artigo e seus parágrafos em correrão na multa estabelecida no artigo 58, § 1º, letra a, e ficam obrigadas ao pagamento dos juros de 2% ao mês sobre as importâncias indevidamente retidas em seu poder. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 7º As Caixas, ao tomarem conhecimento dos requerimentos efetuados a seu favor, nos termos deixa artigo, mandaram proceder a necessária escrituração nos livros próprios, sem omitir a providência indicada no § 4º. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 8º As Caixas remeteram, até o dia 5 de cada mês, diretamente ao conselho nacional do trabalho, a relação das importâncias que no mês anterior, houveram depositado no Banco do Brasil, suas agências ou correspondentes, bem como a das retiradas que houverem feito. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 14. As&nbsp;empresas, a partir 1 de janeiro de janeiro de 1932, ao fazerem o recolhimento da contribuição a que se refere o artigo 8º, letra e, descontarão mensalmente 3% da soma que a mesma produzir e recolheram a importância respectiva, diretamente ao tesouro nacional, delegacias fiscais ou outras repartições federais arrecadadores, para ocorrer, sobre rubrica- Conselho Nacional do Trabalho- , a todas as despesas desse instituto, cujo pessoal será incluído no orçamento do ministério do trabalho, indústria e comércio, segundo as respectivas categorias. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>A percentagem a que se refere o presente artigo poderá ser alterada pelo governo, de modo que a importância produzida da haste as necessidades do serviço que se refere. <BR></P>
+<P class=western style="MARGIN-BOTTOM: 0cm" align=left><BR></P>
+<P class=western style="MARGIN-BOTTOM: 0cm" align=center>B</P>
+<P class=western style="MARGIN-BOTTOM: 0cm" align=center>Da aplicação das rendas</P>
+<P class=western style="MARGIN-BOTTOM: 0cm" align=left><BR></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 15.&nbsp;todas as rendas arrecadadas nos termos da presente lei, com exceção da percentagem referida no artigo 14, são de exclusiva propriedade das respectivas Caixas e se destinam aos fins para que estas são instituídas. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>Em caso nenhum poderão essas rendas per outra aplicação, considerados nulos de pleno direito o os atos que violaem em este preceito, se ajeitando se as penas do artigo 58, com obrigação de satisfazerem o dano causado, os administradores das empresas e das Caixas, que os praticarem. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 16.&nbsp;salvo os casos expressamente previstas nesta lei, não se restituirão as contribuições arrecadadas. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 17.&nbsp;no caso de transferir-se o associado de 1 para outra empresa sujeita regime desta lei, a Caixa da empresa da qual se desligou ficará obrigada a recolher a Caixa da segunda, além da jóias por ele paga, três quartos das importâncias com que houver contribuído para a Caixa da primeira empresa e das importâncias correspondentes com que esta houver contribuído para a Caixa da primeira empresa e das importâncias correspondentes com que esta houver, por sua vez contribuído. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 18.&nbsp;nos regulamentos das Caixas se prescreverão as medidas mais convenientes para o movimento e a contabilização das quantias por elas recebidas e pagas. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 19.&nbsp;excluídas as importâncias indispensáveis as despesas regulares, serão as receitas das Caixas aplicadas na aquisição de títulos da renda federal, na construção de casas para os associados, bem como em prédios para sua instalação definitiva. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>Os títulos ou bens adquiridos pelas Caixas só poderão ser alienados mediante prévia e expressa autorização do ministro do trabalho, indústria e comércio, ouvido o conselho nacional do trabalho. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 20.&nbsp;a aquisição de título federais será determinada pela juntas administrativas das Caixas, dentro em 90 dias do depósito das receitas disponíveis no banco do Brasil com suas agências, excetuada a hipótese de outra aplicação permitida, solicitada por intermédio do conselho nacional do trabalho e ao ministério do trabalho, indústria e comércio e e por este autorizada. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º os títulos serão sempre adquiridos em bolsa, por intermédio de corretoras oficial de fundos públicos, devendo ser postas em custódia do banco do Brasil ou suas agências os emitidos ao portador permitindo o depósito em outros bancos mediante prévia autorização do conselho nacional do trabalho. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º de todo o movimento de títulos darão as Caixas conhecimento imediato ao conselho nacional do trabalho, especificando se estão nominativas ou ao portador, sua quantidade, numeração, caracteres distintivos, preço de aquisição e comissões pagas. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 21.&nbsp;o emprego dos recursos na construção de prédios será feito de acordo com o regulamento quem for despedido para esse fim pelo ministro do trabalho, indústria e comércio. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 22.&nbsp;as Caixas manterão um serviço de estatística que lhes proporcionem os elementos necessários não só para a organização dos seus orçamentos, permitindo-lhes calcular as aposentadorias previstas para cada exercício, mas também para avaliação atuaieal de seus fundos, obedecendo as instruções que, nesse sentido, a Foreign expedidas pelo conselho nacional do trabalho. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;III- Das obrigações das Caixas <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 23.&nbsp;os associados que houvem contribuído para as receitas das Caixas com os descontos previstos nessa lei terão direito a: </P>
+<P class=western style="MARGIN-BOTTOM: 0cm" align=left>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>a)</I></TD>
+<TD>a aposentadoria; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>b)</I></TD>
+<TD>pensão para os membros de suas famílias vivem nos termos do artigo 31, em caso de morte. </TD></TR></TBODY></TABLE></P>
+<P><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>Além dos benefícios declarados neste artigo terão as Caixas serviços médicos, hospitalares e farmacêuticos enquanto não houver legislação especial relativa a essas formas de assistência social, mas não poderão despender com esses serviços mais de 8% da sua receita anual total, apurada no exercício anterior, e sujeita a respectiva verba a aprovação do Conselho Nacional do Trabalho. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 24.&nbsp;a aposentadoria será ordinária ou por invalidez. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 25.&nbsp;a aposentadoria ordinária, salvo nas hipóteses dos parágrafos 7º e 8º deste artigo, se concederá aos associados que o requererem, desde que tenham, no mínimo, 50 anos de idade e 30 anos de efetivo serviço, e corresponderá ao coeficiente de 70 a 100% da média dos vencimentos dos três últimos anos de serviço. Em casos especiais, de ofícios e profissões particularmente penosos ocupações em indústrias insalubres que prejudiquem o organismo, de apreciando-lhe notavelmente a resistência, o que será previsto e determinados nos regulamentos, o tempo de serviço prestado poderá ser reduzido até 25 anos e o limite da idade baixar até 45 anos. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. A percentagem variável a que se refere este artigo será proposta a trienalmente pelas Caixas, de acordo com cálculos e previsões que submeterão a apreciação do conselho nacional do trabalho, para ser usada por nos três anos seguintes à sua aprovação pelo mesmo conselho, a cuja decisão, com as correções eventualmente determinadas, após exame parecer do serviço atuarial, será notificada à respectiva Caixa.&nbsp;<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. Ter-se-a aprovada a proposta da juntas administrativas das Caixas para a cota dos aposentados a que se refere esse artigo, se, por qualquer circunstância, o conselho não tiver deliberado sobre ela dentro em 90 dias da entrada da mesma na sua secretaria, não se computando nesse prazo o tempo consumido em na execução das diligências ordenadas. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 3º. Enquanto não apresentarem suas propostas com os cálculos em que esse fundam, as Caixas pagarão as novas aposentadorias na base do coeficiente de 85%. Depois a de aprovadas pelo conselho nacional do trabalho as quotas propostas, com as eventuais correções que sofrerem, os beneficiários perceberão a diferença ou restituirão o que a maior tiverem recebido, em relação com oos coeficientes definitivos, aprovadas pelo conselho nacional do trabalho para cada Caixa. Da decisão do conselho cabe recurso para o ministro do trabalho, indústria e comércio. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 4º. Após a publicação desta lei, o presidente do conselho nacional do trabalho marcar prazo para as a juntas administrativas das Caixas para apresentarem cálculos a que se refere o § 1º deste artigo. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 5º. A aposentadoria ordinária só se concederá ao empregado que, achando-se nas condições previstas neste artigo, tiver contribuído durante 5 anos para Caixa em que estiver inscrito, contando-se este período da data da sua última admissão. Não se verificando essa hipótese, a se ele for desligado do serviço da empresa, por extinção do cargo, ser-lhes-ão devolvidas as contribuições com que houver até então corridao, a contar da sua primeira inscrição, perdendo, de então em diante, os benefícios e ficando isento dos encargos previstas nesta lei. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 6º. Nenhuma aposentadoria ordinária será superior a 3:000$ nem inferior a 200$ mensais. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 7º. Os associados que tiverem mais de 50 anos de idade e tempo de serviços superior a 30 anos, o mais de 60 anos de idade e tempo de serviço superior a 20 anos, poderão aposentar-se, percebendo 1/30 da média dos respectivos vencimentos dos últimos três anos, por ano de serviço, observado o coeficiente a que se refere este artigo, a e respeitando o disposto no § 6º. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 8º. A aposentadoria será compulsória aos 65 anos de idade, desde que o tempo de serviço não seja inferior a 10 anos, a e a importância respectiva será calculada na razão de 1/30 por ano de serviço, na forma do parágrafo anterior, observado o que dispõe o § 6º. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 9º. A aposentadoria a que este artigo se refere só deixará de ser concebida no máximo previsto, quando ficar devidamente comprovada, a juízo do conselho nacional do trabalho e com um recurso para o ministro do trabalho, um indústria e comércio, a impossibilidade do pagamento atuarial, decorrente de razões de ordem à-toa areal, econômica e política. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 10. o associado que tiver, no mínimo,55 anos de idade, o mais não contar o número de anos necessários para a aposentadoria ordinária, poderá, entretanto, ser aposentado compulsoriamente, a requerimento da empresa a que pertencer, desde que, em inspeção de saúde, a que deverá submeter-se a, se merecia que a sua capacidade de trabalho se acha consideravelmente reduzido a para o exercício das funções que lhe competem, o de outras com iguais vencimentos. Neste caso, ficará a empresa obrigada a entrar para a Caixa com todas as contribuições correspondentes ao tempo que falte para o associado completar o tempo de serviço exigido, ele devidas assim pelo associado como pela empresa; é a aposentador e corresponderá ao tempo de serviço prestado, mais uma renda vitalícia, calculada, a juros de 6% ao ano, sobre a importância das contribuições antecipadas. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 11. a média dos vencimentos, de que trata este artigo, calcular se a sobre os do cargo efetivo ou do exercício interinamente, desde que invadiu neste último o associado haja permanecido mais de um ano, embora empregado e efetivo em outros, e não se atenderá nesse cálculo aos aumentos que não tem o ocorrido em, pelo menos, doze meses antes da aposentadoria. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 12. as importâncias das aposentadorias fixadas dentro dos limites de 770 a 100 % de que trata este artigo, após aplicação do coeficiente aprovado, ficam sujeitas aos descontos na tabela seguinte, a que incidirão sobre as que exercerem de 600$ mensais: Aposentadorias de 601$ a 700$, 3%; de 701$ a 800$, 5%; de 801$ a 900$, 8%; de 901$ a 1:000$, 10%, e superiores a 1:000$, 15%. essas taxas recairão sobre a diferença apurada entre o limite de 600$ mensais e importância das aposentadorias que lhe forem superiores, revertendo o respectivo produto em benefício do patrimônio das Caixas. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 26.&nbsp;a aposentadoria por invalidez compete ao associado após cinco anos de serviço efetivo, se ficar inabilitado para continuar no exercício de seu cargo ou para exercer outro emprego de iguais vencimentos, compatível com a sua atividade normal ou incapacidade mental. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1. não sendo possível o aproveitamento nas condições deste artigo, anuindo o interessado, poderá ser ele aproveitado encargos de vencimentos inferiores, mas não menores do que a importância da aposentadoria a que teria direito. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2. data, ainda, a a impossibilidade do seu aproveitamento e nas condições acima estabelecidas, ser-lhes-a concedida a aposentadoria em importância correspondente a 1/30 por ano de serviço, calculada sobre a média dos últimos três anos, de acordo com o coeficiente e adaptado nos termos do § 1º do artigo 25; mas a aludida importância não será inferior a 200$ mensais, conforme o disposto no § 6º o referido artigo. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 3. a aposentadoria por invalidez só será concedida após duas inspeções de saúde, com o intervalo de 90 dias entre elas, o requerimento da empresa ou do associado. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 4. as aposentadorias por invalidez ficarão sujeitas à revisão dentro do prazo de cinco anos, contados de sua concessão; e, no caso em que o aposentado por invalidez venha a recuperar a sua capacidade de trabalho e seja readmitido ao serviço ativo de qualquer das empresas a que esta lei se aplicar, cessará a aposentadoria, e ele passa a a contribuir normalmente para Caixa da empresa para e cujo serviço entrar. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 5º se a invalidez ocorrer antes dos 5 anos previstos neste artigo, o associado terá direito a restituição da contribuição com que haja concorrido para as Caixas, acrescidas do juro capitalizado anualmente a taxa de 4%. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 27.&nbsp;os empregados com direito a aos benefícios da presente lei terão, outrossim, direito à aposentadoria de que tratar o artigo anterior, nos casos de acidente de que lhe resultar incapacidade total permanente, de acordo com a lei de acidentes de trabalho, sem prejuízo das obrigações e que incumbência aos patrões. Não serão, porém, considerados os acidentes ocorridos em estado de embriaguez provada ou na prática de qualquer infração penal. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 28.&nbsp;para os efeitos da aposentadoria, sócia levarão em conta os serviços efetivos, ainda que não contínuos mais que somem ao número de anos de atividade exigidos, embora prestadas em uma ou mais empresas sujeitas ao regime desta lei, ou em comissões do governo federal, estadual ou municipal, concernente ao serviços a que esta lei se aplicar. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>O tempo de serviço, a quem não puder ser apurado à vista de documentos existentes no arquivo das empresas. As Caixas, poderá provar se mediante justificação judicial, a que se haja procedido com a citação da Caixa interessada e a qual esta dará o valor que merecer, o com recurso para o conselho nacional do trabalho, e, deste, para o ministro do trabalho, indústria e de comércio. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 29.&nbsp;Computar-se-à como de serviço o tempo de licença remunerada, até seis meszes, dentro de cada decênio,regularmente a descontadas as contribuições, calculadas sobre os bens os vencimentos normais, cabendo às empresas a respectiva cobrança e dos. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. Em caso de licença ou interrupção de serviço, por causa justificada, até dois anos, dentro de cada descênio, contar-se-a por metade desse tempo, contando que, durante todo esse prazo, o associado continuem a satisfazer as contribuições devidas. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. Computar-se-a há igualmente, como o efetivo do tempo de serviço militar obrigatório; e as empresas que, neste caso, não remunerar dos seus empregados, ficam responsáveis pelo pagamento, além da própria, as contribuições que a eles incumbiam. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 30.&nbsp;o título de aposentadoria só será expedido após o desligamento do associado do serviço da empresa, à vista e comunicação no que esta é obrigada a fazer a Caixa, dentro em trinta dias, da data em que lhe for notificadas a concessão da aposentadoria, e em 90 dias, no caso de ter o empregado de prestar contas a empresa em virtude do cargo. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 31.&nbsp;em caso de falecimento do associado ativo com o do aposentado, que contar cinco mais anos de serviço efetivo, terão direito a pensão os membros de sua família e para. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. Para os fins da presente lei, considera-se membros da família do associado, para fazerem jús a pensão, na ordem sucessiva abaixo indicada, se tiverem vivido, até a morte do mesma, na sua dependência econômica e exclusiva. </P>
+<P>&nbsp;&nbsp;&nbsp; &nbsp;1º mulher, marido inválido, de filhos legítimos, legitimados, naturais (reconhecidas ou não) e adotados legalmente; <BR>&nbsp;&nbsp;&nbsp;&nbsp; 2º. pai inválido e mãe viúva; <BR>&nbsp;&nbsp;&nbsp;&nbsp; 3º. irmãos solteiras. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. A existência de beneficiários de forma qualquer das classes a numeradas do § 1º, exclue do benefício qualquer dos membros das classes subsequentes. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 3º. O associado que não tiver herdeiro na forma do presente artigo poderá, mediante declaração expressa, no seu próprio punho, com testemunhas, a firma reconhecida e registro respectivo, instituir o herdeiro, para o fim deste artigo, outro parente do sexo feminino, até terceiro grau em, devidamente comprovada, que viva, sob sua exclusiva economia. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 32.&nbsp;a importância da pensão de que trata o artigo anterior será de o equivalente a 50% da importância da aposentadoria, para ordinária ou por invalidez, em cuja gozo se achar o associado, o que teria direito, se o mesmo então se aposentar-se por invalidez e. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>A pensão mensal, todavia, não será inferior a metade do que perceber o associado, nem superior a 1:500$, e será devida a partir da data do falecimento do associado, uma vez que tenham sido observadas as condições previstas nesta lei. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 33.&nbsp;concorrendo viúva ou viúvo inválido com filhos, na forma do artigo 31, a pensão se dividir a em duas partes iguais, sendo uma concedida ao cônjuge e a outra rateadas entre os filhos. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>Parecendo o cônjuge que pensionista, a sua quota reverterá, em partes iguais, aos filhos menores e as filhas solteiras. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 34.&nbsp;perdem o direito a pensão: </P>
+<P>&nbsp;&nbsp;&nbsp;&nbsp; 1º. a viúva que contrair novas núpcias; <BR>&nbsp;&nbsp;&nbsp;&nbsp; 2º. os filhos que completarem 18 anos de idade, com exceção dos que tiverem um defeito físico que os inabilite para o trabalho, os quais receberão a pensão sem limite de idade, desde que, por exame médico, se lhes comprove a inibilitação; <BR>&nbsp;&nbsp;&nbsp;&nbsp; 3º. as filhas que contrair matrimônio; <BR>&nbsp;&nbsp;&nbsp;&nbsp; 4º. os filhos e inválidos, quando cessar a inabilitação; <BR>&nbsp;&nbsp;&nbsp;&nbsp; 5º. as irmãs que contraiem matrimônio; <BR>&nbsp;&nbsp;&nbsp;&nbsp; 6º. os pensionistas de qualquer categoria, nos casos devidamente comprovados, bebidas desonesta. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>Se ocorrer a perda o direito à pensão, nos termos deste artigo, a parcela correspondente reverterá a Caixa, salvo o caso previsto no número 6 deste mesmo artigo, em que a cota do cônjuge que perder o direito à pensão reverterá aos filhos menores e as filhas e solteiras. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 35.&nbsp;para os efeitos da aposentadoria por invalidez, ou de pensão, o fortalecimento do associado, que contar cinco ou mais anos de serviço, será calculada por um ano inteiro no composto desse tempo, a fração excedente de seis meses. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 36.&nbsp;o direito à aposentadoria prescreve em um ano após desligamento da associado do serviço da empresa, e o direito à pensão, em dois anos, contados da data do seu falecimento, observados os dispostos desta lei. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 37.&nbsp;não se acumularão pensões ou aposentadorias, nem pensam em com aposentadorias, a que se refere a esta lei, cabendo, entretanto, ao associado ou demais beneficiários optar pelo que mais lhe convenha. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 38.&nbsp;a aceitação, por parte dos aposentados ou pensionistas, de qualquer cargo remunerado em quaisquer empresas, aqui esta lei se aplicar, em cooperativas por elas fiscalizadas ou administradas e Caixas de aposentadoria e pensões, ou de comissões retribuídas pelo governo federal, estadual ou municipal e consernentes aos serviços a que esta lei se aplicar, importará na suspensão temporária da aposentadoria ou pensão. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 39.&nbsp;as aposentadorias e pensões de que trata esta lei, assim como os bens das Caixas, não estão sujeitos a penhora, embargo ou seqüestro, Considerando-se a nula toda a venda ou cessão, de que sejam objeto ou a constituição de qualquer bom nos que sobre eles recaia, vedada e igualmente, de poderes irrevogáveis ou em causa própria, para a percepção do das respectivas importâncias. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 40.&nbsp;fortalecimento do associados de constar menos de cinco anos de serviço prestado nas empresas sujeitas ao regime desta lei, os membros de sua família, observada a ordem estabelecida nos parágrafos do artigo 31, terão direito a receber da Caixa a importância das contribuições que o associado haja pago nos termos do artigo 8º, letra a, acrescidas dos juros capitalizados anualmente <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 41.&nbsp;por falecimento do associados,ativo ou aposentado,que não deixar beneficiários, poderá a Caixa despender até a quantia de 250$,com os funerais respectivos. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>Na hipótese de haver o beneficiários, igual importância poderá ser adiantada, imediatamente, o por conta da pensão o restituição <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 42.&nbsp;associados são obrigados a fazer na secretarias das Caixas a sua inscrição e a das pessoas de sua família as quais o derem os benefícios desta lei, provando a respectiva e identidade pelos meios admitidas em direito. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. As alterações supervenientes na condição civil e funcional do associado ou das demais pessoas inscritas, nos termos deste artigo, serão comunicados às Caixas, para a devida averbação dos componentes registros. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. A concessão, aos associados e aos membros da sua família designados no artigo 31, dos benefícios previstos nessa lei depende da inscrição, requerida, de acordo com o disposto no presente artigo de sua pelo associado ou, em caso de morte, por aqueles a quem o benefício tocar. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 43.&nbsp;o associado que se inscrever com tempo de serviço anterior a inscrição e computável para os efeitos da aposentadoria deverá, além de pagar as contribuições previstas no artigo 8º, letras a e b, indenizar Caixa da importância total dos pagamentos correspondentes aquele tempo, entretanto com essa importância, ainda depois de aposentados, se continuar em débito, mediante quotas mensais, calculadas sobre a quantia que mensalmente perceber de vencimento, a aposentadoria ou pensão, na seguinte proporção: <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I- Importância de 1:000$000 mensais, ou menos. <BR></P>
+<P class=western style="MARGIN-BOTTOM: 0cm" align=left>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>a)</I></TD>
+<TD>si o aludido período anterior fôr de menos de 10 anos...............para1% </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>b)</I></TD>
+<TD>si fôr de 10 anos até 20 (exclusive).................2% </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>c)</I></TD>
+<TD>si fôr de 20 ou mais anos.......3% </TD></TR></TBODY></TABLE><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;II- Importâncias de mais de 1:000$ por mês: <BR>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>a)</I></TD>
+<TD>na hipótese do n. I, letra a ................2% </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>b)</I></TD>
+<TD>na hipótese do n. I, letra b.................3% </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>c)</I></TD>
+<TD>na hipotese do n. I, letra c.........4% </TD></TR></TBODY></TABLE><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º.&nbsp;A importância da dívida em atraso, que deverá amortizar na forma deste artigo, consistirá na soma das contribuições correspondentes a taxa de 3% sobre os vencimentos dos cargos exercidos anteriormente, durante o tempo de serviço prestado, mediante certidão da empresa. Na impossibilidade dessa prova, tomar-se-a como base a média dos vencimentos dos dez últimos anos que precederam em a data da primeira inscrição do associados. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. Por falecimento do associado, descontar se a da pensão de cada um dos beneficiários, até perfazer o pagamento total da importância devida, a quota mensal a que se refere este artigo. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 3º. A aplica-se o dispositivo deste artigo aos já aposentados na data em que entrar em vigor a presente lei. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 44.&nbsp;para ser processado e pagarem os benefícios concedidos por essa lei, aos associados ou aos membros de sua família que existirem o passarem a residir no estrangeiro, deverão as juntas administrativas das Caixas receber a comunicação da residência dos beneficiários, bem como procuração legal e atestados de vida, renovado semestre aumente, idade e estado civil, visadas pela competente autoridade consular brasileira. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 45.&nbsp;nas Caixas de aposentadoria e pensões de empresas que servirem zonas reconhecidamente insalubres, os princípios gerais da presente lei serão observados, com as modificações impostas por suas condições peculiares, podendo o governo, nós respectivas regulamentos, a adotar disposições mais favoráveis no que respeita ao tempo de serviço e idade exigida para aposentadoria ordinária. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV- Da administração das Caixas <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 46. Cada &nbsp;Caixa de Aposentadoria e Pensões será dirigida por uma junta administrativa, composta de quatro a seis membros, conforme for conveniente e como os respectivos regulamentos de terminarem, sendo metade designados pela empresa e metade eleitos pelos associados e o presidente eleito o por maioria de votos dos membros da junta administrativa, cabendo a escolha, em casa de empate, aos conselho nacional do trabalho. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. Ocasião da nomeação e eleição dos membros das juntas administrativas e, serão igualmente nomeados dois suplentes pela direção da empresa a e eleitos também outros 2 pelos associados. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. As juntas administrativas serão compostas, em maioria, de brasileiros natos. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 3º. O mandato dos membros das juntas administrativas é de três anos podendo ser renovado. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 4º. Não haverá nomeação ou eleição de membros de junta administrativa em caso de morte, a renúncia, licença ou suspensão, passando o cargo a ser desempenhado pelo suplente do respectivo grupo. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 5º. Nos regulamentos das Caixas se determinará o processo da eleição, garantindo o sufrágio a todos os associados,sem distinção de sexo, excluídos de votarem em de serem eleitos os menores de 18 anos e os analfabetos. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 6º. Mantém-se ao aposentado o direito à de votar e de ser votado. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 47.&nbsp;No caso de desarmonia entre os membros e um das juntas administrativas, bem como no de decidida o improbidade ou por parte de alguns deles,o conselho nacional do trabalho, após informação suficiente, intervir a esse ofício, o mediante representação de qualquer interessado, e poderá determinar a suspensão mesmo de instituição do mesmo a destituição do membro ou membros incursos em falta. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 48.&nbsp;os membros das juntas administrativas das Caixas desempenharão suas funções gratuitamente. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 49.&nbsp;as juntas administrativas públicarão até 30 de abril de cada ano, sob pena de destituição de seus membros responsáveis pela falta, o relatório e balanços do movimento das Caixas do ano anterior, remetendo ao conselho nacional do trabalho, na primeira quinzena do mês de maio, 3 números da folha em que forem publicados, como uma cópia autenticada desses documentos, devidamente rubricados pelos presidentes e secretários. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 50.&nbsp;na primeira quinzena do mês de setembro de cada ano organizaram as Caixas seus orçamentos, fixando um a despesas de orçando a receita para o ano seguinte. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. No orçamento se especificarão as verbas destinadas às despesas com serviço de administração, a aposentadoria, o pensões, restituições, auxílios e demais benefícios, e se indicará o número de empregados remunerados, por categoria e vencimentos, e o dos contratados. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. O orçamento será enviado na segunda quinzena de setembro ao conselho nacional do trabalho, que o aprovará ou fará nele as modificações que julgar necessárias, dando-se por aprovado em falta de deliberação a até 31 de dezembro. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 3º. Nenhuma modificação poderão fazer as juntas administrativas nos orçamentos das Caixas, inclusive a de exceder ou estornar verbas, sem prévia autorização do conselho nacional do trabalho, sob pena de destituição dos membros que votarem e dos que executarem a deliberação ilegal, aplicada a penalidade pelo mesmo conselho, com um recurso para o ministro do trabalho, indústria e comércio. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 51.&nbsp;quando o presidente das juntas administrativas ou o que um dos seus membros a não se conformar com qualquer resolução da maioria, poderá recorrer para o ConselhoNacional do Trabalho, no prazo de dez dias, contados da data da decisão. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. Ao empregado ou ao membro de sua família que se não conformar com as decisões das juntas administrativas, nos casos em que for o interessado, será igualmente facultado recorrer para o conselho nacional do trabalho, dentro do prazo de trinta dias, contados da data da sua notificação, em carta registrada, para um ou local do seu domicílio. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. Os recursos serão informados em remetidas com o processo original ao Conselho, dentro em 15 dias após a sua interposição, guardada cópia para o arquivo da Caixa, devendo os mesmos ser decididos dentro do prazo de 30 dias, prorrogáveis por mais 15, com causa justificada, a contar de sua conclusão, terminadas as diligências que a deliberação existir. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 52.&nbsp;dentro em trinta Dias, após a instalação de cada Caixa, deverão as juntas administrativas organizar com os respectivos regimentos internos de submetê-los a aprovação do conselho nacional do trabalho, que se pronunciará dentro em trinta dias de seu recebimento. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>Não havendo a deliberação e dentro do prazo, os regimentos entraram em vigor, desde logo, em caráter provisório, até que sejam aprovados ou modificados. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;V- Da Estabilidade e Garantia dos Empregados das Empresas Sujeitas ao Regime desta Lei <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 53.&nbsp;após dez anos de serviço prestado à mesma empresa, os empregados a que se refere a presente lei só poderão ser demitidos em caso de falta grave, que a apurada em inquérito feito pela administração da empresa, ouvido o acusado com a assistência à do representante do sindicato da classe, cabendo o recurso a para o conselho nacional do trabalho. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. O empregado contra o qual o for erguida falta grave poderá desde logo suspenso de suas funções pela empresa, mais a demissão somente se dará após deliberação do conselho nacional do trabalho, se este reconhecer a falta arguida. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. No caso de reconhecer o conselho nacional do trabalho a não existência de falta grave ao empregado de cor fica a empresa obrigada a readmiti-lo no serviço e aindeniza-lodos salários durante o período da sua suspensão. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 3º.o empregado demitido, com mais de dez anos de serviço, poderá continuar como associado da Caixa, pagando em dobro, até perfazer o período de 35 anos, a contribuição correspondente ao vencimento que recebia a ser dispensado, se assim o requerer no prazo máximo de 60 dias da demissão. O associado nessas condições e com a partir de 55 anos de idade, perceberá uma renda vitalícia equivalente a importância da aposentadoria a quem teria direito a si continuasse em serviços no cargo que ocupava a ser exonerado, feitas a conveniente a habilitação perante a Caixa. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 4º. Não se compreendem neste artigo os cargos de principal responsável pela direção da empresa e outros equivalentes, da confiança imediata dos governos ou das administrações superiores das empresas. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 54.&nbsp;considera-se falta grave: <BR><BR>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>a)</I></TD>
+<TD>qualquer a de improbidade, que torne o empregado incompatível com serviço da empresa; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>b)</I></TD>
+<TD>embriaguez a habitual ou em serviço; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>c)</I></TD>
+<TD>mal procedimento ou desidia árbitro ao no desempenho das respectivas funções; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>d)</I></TD>
+<TD>violação do segredo do qual, por força do cargo, o empregado esteja de posse; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>e)</I></TD>
+<TD>atos reiterado de indisciplina ou ato graves de de insubordinação; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>f)</I></TD>
+<TD>abandono do serviço sem causa justificada; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>g)</I></TD>
+<TD>atos lesivos da honra e boa fama praticados, em serviço, contra qualquer pessoa, ou ofensas físicas, nas mesmas condições,salvo em casa de legítima defesa própria ou de outrem. </TD></TR></TBODY></TABLE><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 55.&nbsp;o empregado, que, dispensado do serviço, por conveniência das da empresa, a obtiver a sua readmissão, continuará no gozo de todos os direitos anteriores, inclusive a contagem do tempo o em que ela servia, independente de pagamento de nova jóia. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 56.&nbsp;os empregados das empresas a quem esta lei se aplicar, administradas pela união, estado ou município, deixaram de ter a aposentadoria regulada pela legislação geral o pela respectiva Caixa, nos termos da presente lei, salvo o disposto no artigo 57. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 57.&nbsp;os empregados a união, dos estados e do município, que, como tais, ajam preenchido todas as condições necessárias para obterem aposentadoria, poderão ser admitidas a contribuir para as Caixas e das empresas para cujo serviço entrarem. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. Nesses casos, mediante requerimento do interessado, o governo federal, estadual ou municipal fará recolher aos cofres da Caixa respectivas a importância das contribuições em jóias com que ele tiver concorrido até a data do requerimento para o montepio o outro fundo de previdência, ficando o empregados sujeito as que forem devidas, a contar da última delas, de conformidade com os artigos 8º e 9º e § 5º do artigo 25, bem como a jóia que não tenha pago a união, ao estado ou ao município e mais as diferença da contribuição, se houvesse, observado o disposto no artigo 43. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. Aos associados que ver, no regime da legislação anterior, tiverem contribuído simultaneamente para as Caixas de aposentadoria e pensões e para as instituições de previdência ou Montepio serão creditadas as importâncias a estas pagas; de se vierem a falecer ou se aposentarem, antes de esgotado o crédito, o saldo que houver passará a Caixa a que pertencem. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 3º. Os associados e admitidas nas condições deste artigo continuarão a gozar de todos os direitos adquiridos, que não forem contrários a essa lei, inclusive a contagem do tempo em que qualquer função pública, uma vez satisfeita a exigência da última parte do § 1º deste artigo. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 4º. No caso deste artigo, quando o empregado não tiver contribuições a transferir para a Caixa, pelo fato de não existir, ter sido facultativo ou suspenso o Montepio quando o ele prestou serviço público, para contar esse tempo terá que sujeitar-se ao disposto no artigo 43. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VI- Disposições Penais <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 58. Cabe&nbsp;ao conselho nacional do trabalho a imposição de penalidades por infração da presente lei, com recurso para o ministro do trabalho, indústria e comércio. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. As penas serão: <BR><BR>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>a)</I></TD>
+<TD>multa de 1:000$ a 10:000$, e o dobro na reincidência as empresas que infringirem disposições desta lei o deixarem de cumprir as decisões do conselho nacional do trabalho; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>b)</I></TD>
+<TD>destituição do cargo, aos presidentes das Caixas, por falta de cumprimento de disposição desta lei ou de decisões do conselho nacional do trabalho; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>c)</I></TD>
+<TD>suspensão ou destituição do cargo, aos membros das juntas administrativas que infringirem disposições desta lei, desrespeitarem decisões do conselho nacional do trabalho forem promotores os serviços das Caixas, ou, por contemplação com descendência ou decidia, não promoverem providências conveniente que coíbam irregularidades prejudiciais a essas instituições. </TD></TR></TBODY></TABLE><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. A imposição de qualquer penalidade precderá a abertura de inquérito, ordenado pelo conselho nacional do trabalho, ouvidos sempre o infrator e nas juntas administrativas, quando não forem estas as erguidas de infração. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 3º. As multas a que se refere o § 1º , letra a, deste artigo serão recolhidas ao banco do Brasil ou suas agências, em conta das Caixas, dentro em trinta dias, contados da publicação da decisão final do conselho nacional do trabalho, e nem um recurso interposto dessa decisão terá seguimento sem que o infrator depositante previamente a importância a que tiver sido condenados. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 59.&nbsp;as multas impostas por decisão definitiva serão inscritas em livro próprio e da secretaria do conselho nacional do trabalho, aberto, rubricado e encarregado pelo seu presidente, na forma legal. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>Imposta a multa, será o infrator notificados para o devido pagamento; e, si estes não efetuar no prazo fixado pelo § 3º do artigo 58, proceder se a judicialmente. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 60.&nbsp;para a cobrança judicial, servirá de documentos a certidão extraída do livro de inscrição de multas, a que se refere o artigo anterior. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>Toda a cobrança judicial será promovida na conformidade das leis das execuções fiscais. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 61.&nbsp;Em se tratando da empresa a cargo da união, dos estados ou dos municípios, a multa imposta a responsável o responsáveis pela respectiva direção ou administração se levará ao conhecimento da autoridade administrativa incompetente, para o desconto em folha, por quotas mensais durante um ano, a partir do primeiro pagamento que lhes for feto. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 62.&nbsp;quando a empresa deixar de depositar nos prazos estabelecidos esta lei as contribuições de que tratam o artigo 13, §§ 1º e 2º, as juntaadministrativas das Caixas ou mesmo qualquer associado, darão denúncia do fato ao conselho nacional do trabalho, o qual, verificando a lhe a precedência aplicará a multa devida e modificará a empresa a entrar, dentre 15 dias, com as importâncias em atraso. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>Se a empresa deixar de atender as modificações, proceder-se-a judicialmente contra a mesma, na forma da lei da execução fiscal. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 63.&nbsp;as penalidades previstas nessa lei não exclui o procedimento criminal, quando os dados apurados infringirem e as leis penais. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VII- Disposições Gerais <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 64.&nbsp;compete ao conselho nacional do trabalho: <BR><BR>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>a)</I></TD>
+<TD>tomar todas as medidas necessárias para a fiel execução da lei de regulamento das taxas de aposentadoria e pensões, baixando instruções de tomando conhecimento dos atos sujeitos à sua aprovação, organizando a fiscalização e designando os fiscais; </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>b)</I></TD>
+<TD>decidir todas as questões que interessem dos serviços das Caixas, impor multas, cassar mandatos aos membros das juntas administrativas, promover pelos meios legais o cumprimento das suas decisões e praticar todos os atos que se tornem necessárias ao regular andamento dos negócios das mesmas Caixa. </TD></TR></TBODY></TABLE><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 65.&nbsp;compete ao procurador-geral do conselho nacional do trabalho funcionar renda e de estância nas ações propostas contra a União Federal para anulação de atos e de resoluções do mesmo conselho, ele receber com parte da união a situação inicial do distrito federal e nos estados do Rio de Janeiro e São Paulo. Compete-lhe igualmente promover a cobrança de multas impostas em virtude desta lei, e o recolhimento das contribuições referidas art. 62. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. O adjunto de do procurador, que ao substituir procurador-geral, terá as atribuições deste, auxilia-lo-a e exercerá as mesmas funções das casas que me forem para que ele delegadas. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. As contribuições deste artigo competirão , nos demais estados e no território do Acre, aos procuradores seccionias e seus substitutos. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 66.&nbsp;os interessados diretos, as Caixas de aposentadoria e pensões e as empresas poderão requerer ao conselho nacional do trabalho certidão do que eles possam interessar e conste dos livros ou documentos recolhidos ao arquivo do mesmo conselho, e ela não lhe será negada desde que não se refira a assuntos de caráter reservado, a juíza do presidente e do conselho nacional do trabalho, com recurso para o ministro do trabalho, indústria e comércio. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 67.&nbsp;São isentos do imposto de sê-lo, exceptuadas as certidões, os papais com sementes a assuntos de que trata esta lei, quando procedentes de associados ou membros de sua família, das empresas ou das Caixas, ou ainda do procurador-geral do conselho nacional do trabalho e o seu adjunto, predestinados a iniciar, um instruir vão fazer prosseguir qualquer processo que correu perante as taxas, o mesmo conselho ou perante autoridades e terciária ou administrativa. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 68.&nbsp;aos membros do conselho nacional do trabalho será fornecido passe livre pelas empresas de transporte a que se refere a presente lei, bem assim as funcionárias do mesmo conselho, quando em serviço, feita a requisição pelo presidente do referido conselho. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 69.&nbsp;ou acórdãos do conselho nacional do trabalho, em breve súmula, bem como os despachos dos processos e o expediente da secretaria, relativas a assuntos pertinente e as Caixas de aposentadoria e pensões, serão publicados no diário oficial, com exceção do de caráter reservado. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 70.&nbsp;as decisões do conselho nacional do trabalho poderão da as partes ou por que embargos, que só serão por ele recebidos e deixe que acompanhadas de documentos novos, salvo se forem de simples declarações. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>Das decisões do conselho nacional do trabalho haverá, em todos os casos, recursos, sem efeito suspensivo a para o ministro do trabalho, indústria e comércio. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 71.&nbsp;cada conselho nacional do trabalho promover, a requerimento dos interessados ou ex-oficio, a fusão de Caixas cujas condições de número de associados e de recursos assim aconselhem ou, também a incorporação a outra Caixa da mesma zona e da mesma classe. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. Para certas ordens de serviços públicos, ouvido o conselho nacional do trabalho, o ministro do trabalho indústria e comércio poderá determinar a formação de uma Caixa única. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. A Caixa resultante da fusão de diversas Caixas terá uma junta administrado pelos representantes, por sua vez eleitos pelos associados das empresas, na forma desta lei. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 72.&nbsp;Extinguindo se alguma das empresas, a que se aplicar a presente lei, o conselho nacional do trabalho promoverá a liquidação da respectiva Caixa. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. Solvidas as dividas, as contribuições dos associados nesse serão restituídas, respeitadas, porém tanto quanto possível, as aposentadorias e pensões em vigor. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. O saldo que for apurado será entregue ao conselho nacional do trabalho e por ele aplicado a uma ou mais Caixas que, a seu critério, mais careçam de auxílio. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 73.&nbsp;a aposentadoria definitiva é vitalícia, e o direito as percebê-la só se perde por causa expressa nesta lei. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 74.&nbsp;as empresas de transporte enviarão, de 3 em 3 meses, o conselho nacional do trabalho, o 1 demonstração da receita arrecadada, proveniente de passagens nos trens de subúrbios e de pequeno percurso, os bondes de nos ônibus, para que sobre a importância produzidas seja calculada a taxa de 2% e possa, assim, o ministério da fazenda, à vista da requisição do ministério do trabalho, indústria e comércio, providenciar no sentido de serem emitidas apólices da dívida pública federal e a juros de 5%, as quais serão entregues as Caixas de aposentadorias e pensões, como contribuição do estado. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 75.&nbsp;admitido empregado, as empresas sujeitas ao regime desta lei expedirão a favor do mesmo, dentro do prazo improrrogável de 30 dias, o título de nomeação, de que trata o código comercial. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 76.&nbsp;as empresas, a que se refere é presente lei, fornecerão, pelo custo real, a cada um dos empregados admitidos efetivamente uma caderneta, do modelo que será determinado pelo conselho nacional do trabalho, da qual constarão a natureza das funções exercidas, datas de nomeação de e promoção, importância dos vencimentos, idade, naturalidade, estado civil, residência, declaração sobre si sabe ler e escrever e outras anotações úteis, além da impressão digital e da fotografia do empregado. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. A caderneta só poderá ser substituída por outra depois de completamente esgotada e que servirá para mais de uma empresa. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. O a caderneta, estando devidamente escriturária e autenticada, sem rasuras ou emenda, servirá de base para a inscrição de empregado como associado da Caixa de aposentadoria e de pensões e contagem do tempo para aposentadoria. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 77.&nbsp;conceder-se-a um aumento de tarifas, taxas ou preços equivalente a contribuição que lhes incumbem nos termos dessa lei, cujo produto pertencerá a respectiva Caixa: <BR><BR>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>a)</I></TD>
+<TD>a empresa de serviços públicos que demonstrar documentadamente perante conselho nacional do trabalho não ter, durante dois exercícios sucessivos, auferido renda suficiente para, satisfeitas as despesas regulares de administração de custeio e liquidados compromissos correspondentes ao mesmo período, remunerar o seu capital com benefícios, a critério do ministro do trabalho, indústria e comércio: </TD></TR></TBODY></TABLE>
+<TABLE>
+<TBODY>
+<TR>
+<TD width=20></TD>
+<TD vAlign=UP width=30 align=right><I>b)</I></TD>
+<TD>a empresa a cargo da união, dos estados ou dos municípios que, durante dois anos sucessivos, tiver receita inferior na despesa. </TD></TR></TBODY></TABLE></P>
+<P><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>Cessará momento referido, quando se normalizarem as condições financeiras da empresa ou esta, no caso da letra a, pudesse dispor, em dois exercícios sucessivos, de renda suficiente para e remunerar o seu capital com benefícios, a critério do governo. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 78.&nbsp;O empregado acometido de lepra, qualquer que seja o tempo de serviço, será aposentado por invalidez, a requerimento seu ou da empresa, e a importância de aposentadorias não poderá ser inferior à metade do último vencimento percebido, observado o limite do § 2º, do artigo 26. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 79.&nbsp;Os benefícios e aposentadorias, pensões e outros poderão ser menores do que as estabelecidos nessa lei, se os fundos das Caixas não puderem suportar os encargos respectivos, enquanto permaneça à insuficiência desses recursos ouvido em todos os casos o conselho nacional do trabalho, que fixará o quantumda redução, depois de convenientemente o estudado o assunto. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 80.&nbsp;Os casos omissos e as dúvidas que se suscitarem na execução dessa lei serão resolvidos por decisão do conselho nacional do trabalho, com recurso para o ministro do trabalho, indústria e comércio. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VIII- Disposições Transitórias <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 81.&nbsp;No atual exercício, as despesas de pessoal e material do conselho nacional do trabalho correrão por conta das cotas das Caixas de aposentadoria e pensões, nos termos do artigo 56, da lei nº 5109, de 20 de dezembro de 1926. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 82.&nbsp;Fica submetida no regime da presente lei a Caixa de pensões dos operários da imprensa nacional, regida pelas disposições o decreto número 12.681, 17 de outubro de 1917, despedindo o governo regulamento para realizar as adaptações necessárias. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>A juíza do governo, o regime desta lei poderá estender-se a outras Caixas ou instituições oficiais existentes. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 83.&nbsp;As atuais taxas das contadores e as centrais ficam extintas, revertendo o seu patrimônio em benefício das Caixas das empresas filiadas a cada contador cria, a proporção das importâncias com que para elas têm cada qual contribuído. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 84.&nbsp;Os mandatos dos atuais conselho de administração das taxas de aposentadoria e pensões terminarão em 2 de janeiro de 1932, data da posse das juntas administrativas cujas primeiras eleições deverão realizar se na segunda quinzena de outubro de 1931. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>Os mandatos da juntas administrativas das Caixas que se instalarem após a promulgação desta lei terminaram em 2 de janeiro de 1935, juntamente com os das demais faixas, qualquer que seja a data da sua instalação, salvo os dias que forem instaladas no decurso de 1934ou no último ano de cada período administrativo, os quais terminarão no fim do período subseqüente. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 85.&nbsp;Fica fixada em 2% e mantida essa mesma percentagem de para as Caixas atualmente instaladas, como cota de previdência de por a taxa de que trata o artigo 10, enquanto outra não for fixada, na conformidade da letra e o artigo 8º desta lei. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 86.&nbsp;Os atuais empregados das Caixas e das cooperativas que já sejam associados, bem como o das ditas contadorias centrais, estranhos ao quadro das empresas filiadas, continuarão a pagar as suas contribuições como os demais associados, e não em dobro, como dispõe e o § 2º, do art. 2º. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 87.&nbsp;A presente lei entrará em vigor na data da sua publicação. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 88.&nbsp;ficam revogadas as disposições em contrário. </P>
+<P>Rio de Janeiro, 1 de outubro de 1931, 110º da Independência e 43º da República. </P>
+<P>GETULIO VARGAS. <BR>Lindolfo Collor. <BR>Oswaldo Aranha. <BR>José Maria Whitaker. <BR>José Américo de Almeida.</P>
+						</div>
+					    
+				</div>
+				
+
+                                            <br>
+                                            <div class="rodapeTexto">
+                                                <div class="texto">
+                                                    Este texto não substitui o original publicado no Diário Oficial da União - Seção 1 de 03/10/1931
+                                                </div>
+                                            </div>
+
+					<br><br>
+					<div class="publicacoesTI">
+                                            <strong>Publicação:</strong>
+                                            <ul class="listaMarcada">
+                                                    <li>
+                                                        
+                                                        Diário Oficial da União - Seção 1
+                                                         - 3/10/1931, Página 15578 
+                                                        
+                                                        (Publicação Original)
+                                                        
+                                                    </li>
+                                                    <li>
+                                                        
+                                                        Coleção de Leis do Brasil
+                                                         - 31/12/1931, Página 169 
+                                                        Vol. 3          
+                                                        (Publicação Original)
+                                                        
+                                                    </li>
+                                            </ul>
+					</div>
+
+
+
+			</div> <!-- content // -->
+		</div> <!-- documentContent // -->
+	</div> <!-- portal-content-wrapper // -->
+</div> <!-- portal-column-content // --> 
+
+<!-- JS do portal-tema: necessário para o botão de compartilhamento -->
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/vendor-bundle.js"></script>
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/camara-bundle.js"></script>
+
+</div></div>
+<div class="js-mmenu-container">
+      
+
+      
+      
+
+      
+
+      <footer role="contentinfo" class="rodape-portal">
+        <!-- Coloque aqui o endere&#231;o e demais informa&#231;&#245;es de assinatura -->
+        <address class="rodape-portal-info">
+          <div class="container">
+            <div class="rodape-portal-info__nome">
+              <p>
+                <strong id="legislaturaRodape">57ª Legislatura - 4ª Sessão Legislativa Ordinária</strong>
+              </p>
+            </div>
+
+            <div class="l-rodape-info">
+              <div class="l-rodape-info__local rodape-portal-info__texto">
+                <span class="rodape-info">Câmara dos Deputados - Palácio do Congresso Nacional - Praça
+                  dos Três Poderes</span>
+                <span class="rodape-info">Brasília - DF - Brasil - CEP 70160-900</span>
+                <span class="rodape-info"><span class="rodape-info__destaque">CNPJ:</span>
+                  00.530.352/0001-59</span>
+              </div>
+
+              <div class="l-rodape-info__telefones rodape-portal-info__texto">
+                <ul class="list-unstyled" aria-label="Número para contato e horário de atendimento">
+                  <li>
+                    <span class="rodape-info__destaque">Disque-Câmara:</span>
+                    <a href="tel:0800-0-619-619">0800-0-619-619</a>, das 8h às
+                    20h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento por WhatsApp:</span>
+                    <a href="https://wa.me//556132160000?text">(61) 3216-0000</a>, das 8h às 19h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento presencial:</span>
+                    das 9h às 19h
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="acesso-provedor text-right">
+              <a title="Autenticar-se no site" href="/login_form">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </address>
+        <!-- Coloque aqui a lista de redes sociais da C&#226;mara -->
+        <div class="rodape-portal-links rodape-portal-links--redes-sociais">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Câmara nas redes sociais">
+              <li class="rodape-portal-links__item">
+                <a href="https://whatsapp.com/channel/0029Va2fexI3gvWgfMs6Fv31" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--whatsapp" aria-hidden="true"></span>
+                  <span class="sr-only">Whatsapp</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://t.me/CamaradosDeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--telegram" aria-hidden="true"></span>
+                  <span class="sr-only">Telegram</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.facebook.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--facebook" aria-hidden="true"></span>
+                  <span class="sr-only">Facebook</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://twitter.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--twitter" aria-hidden="true"></span>
+                  <span class="sr-only">X</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.youtube.com/channel/UC-ZkSRh-7UEuwXJQ9UMCFJA" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--youtube" aria-hidden="true"></span>
+                  <span class="sr-only">Youtube</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://tiktok.com/@camaradosdeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--tiktok" aria-hidden="true"></span>
+                  <span class="sr-only">Tiktok</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.instagram.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--instagram" aria-hidden="true"></span>
+                  <span class="sr-only">Instagram</span>
+                </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://www.threads.com/@camaradosdeputados" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--threads" aria-hidden="true"></span>
+                      <span class="sr-only">Threads</span>
+                  </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://bsky.app/profile/camara.leg.br" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--bluesky" aria-hidden="true"></span>
+                      <span class="sr-only">Bluesky</span>
+                  </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Coloque aqui a lista de links de apoio do rodap&#233; -->
+        <div class="rodape-portal-links rodape-portal-links--apoio">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Links de apoio">
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/sobre-o-portal" class="rodape-portal-links__link">Sobre o portal</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/termo-de-uso-e-politica-de-privacidade" class="rodape-portal-links__link">Termos de uso</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/aplicativos/" class="rodape-portal-links__link">Aplicativos</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.camara.leg.br/extranet" class="rodape-portal-links__link">Extranet</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+
+      <div class="barra-carregando" style="display: none">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Carregando</h5>
+            </div>
+            <div class="modal-body">
+              <p>Por favor, aguarde.</p>
+              <div class="progress">
+                <div class="progress-bar progress-bar-striped active" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="width: 100%">
+                  <span class="sr-only"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

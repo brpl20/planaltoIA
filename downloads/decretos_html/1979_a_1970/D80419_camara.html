@@ -1,0 +1,1076 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-br" xml:lang="pt-br">
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="apple-itunes-app" content="app-id=1049343067" />
+    <meta name="google-play-app" content="app-id=br.leg.camara.infolegmovel" />
+    <script>
+      (function () {
+        let initialized = false;
+        let loading = false;
+
+        function ensureBody(callback) {
+          if (document.body) {
+            callback();
+          } else {
+            setTimeout(() => ensureBody(callback), 50);
+          }
+        }
+
+        function loadScript() {
+          if (loading || window.VLibras) return;
+          loading = true;
+
+          ensureBody(() => {
+            const s = document.createElement("script");
+            s.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+            s.onload = initVLibras;
+            document.body.appendChild(s);
+          });
+        }
+
+        function initVLibras() {
+          if (initialized || !window.VLibras) return;
+
+          ensureBody(() => {
+            if (!document.querySelector("[vw]")) {
+              const container = document.createElement("div");
+              container.innerHTML = `
+              <div vw class="enabled">
+                <div vw-access-button class="active"></div>
+                <div vw-plugin-wrapper>
+                  <div class="vw-plugin-top-wrapper"></div>
+                </div>
+              </div>
+            `;
+              document.body.appendChild(container);
+            }
+
+            (new window.VLibras.Widget(
+              "https://vlibras.gov.br/app",
+              "https://vlibras.gov.br/config/camara.json",
+            ),
+              $("body").append(
+                '<aside><div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div></aside>',
+              ));
+            initialized = true;
+
+            injectCSS();
+            if (!window.location.pathname.includes("/comissoes")) {
+              bindButton();
+            }
+          });
+        }
+
+        function injectCSS() {
+          if (document.getElementById("vlibras-style")) return;
+          const style = document.createElement("style");
+          style.id = "vlibras-style";
+          style.innerHTML = `
+          [vw-access-button] { display: none !important; }
+          div[vw] { z-index: 999999 !important; }
+        `;
+          document.head.appendChild(style);
+        }
+
+        function bindButton() {
+          const btn = document.getElementById("meu-botao-vlibras");
+          if (!btn) {
+            setTimeout(bindButton, 300);
+            return;
+          }
+
+          btn.onclick = function (e) {
+            e.preventDefault();
+            const original = document.querySelector("[vw-access-button]");
+            if (original) original.click();
+          };
+        }
+
+        // OBSERVA MUTA&#199;&#213;ES DO DOM (ESSENCIAL NO PLONE)
+        const observer = new MutationObserver(() => {
+          if (!document.querySelector("[vw]") && !initialized) {
+            loadScript();
+          }
+        });
+
+        observer.observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        });
+
+        window.addEventListener("load", loadScript);
+      })();
+    </script>
+
+    <title>Portal da Câmara dos Deputados</title>
+  <style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/member-cachekey-46bb2e0fc9968a457e63f356c0ff3900.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/portlets-cachekey-8a45f49b338591ae0c9c8a91f261dc78.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/deprecated-cachekey-32595b622b36f2eee9478f07796d4f67.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/resourceplone.app.discussion.stylesheetsdiscussion-cachekey-5b23f388acd88bdb65020b51a5a278fb.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/elements-cachekey-57e40a70bd8192a6f63782abff5c2748.css);</style><style type="text/css" media="all">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/ploneCustom-cachekey-7fb44e17264e070fccf4e31d9f2ada1c.css);</style><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/themecamara.leg.viradadigitalcsslibsbootstrap-datetimepicker.min-cachekey-ab2d257c1b49d2d194633e2ecb4564a2.css" /><link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" /><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/++theme++camara.leg.viradadigital/css/all.min.css" /><link rel="apple-touch-icon" sizes="180x180" href="https://www.camara.leg.br/tema/apple-touch-icon.png" /><link rel="icon" type="image/png" sizes="32x32" href="https://www.camara.leg.br/tema/favicon-32x32.png" /><link rel="icon" type="image/png" sizes="16x16" href="https://www.camara.leg.br/tema/favicon-16x16.png" /><link rel="manifest" href="https://www.camara.leg.br/tema/site.webmanifest" /><link rel="mask-icon" href="https://www.camara.leg.br/tema/safari-pinned-tab.svg" color="#009e49" /><link rel="search" href="http://www2.camara.leg.br/busca-geral" title="Buscar neste site" /><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/resourceplone.app.jquery-cachekey-3fa72abea58e1799bd3b0bc237335d45.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/styleswitcher-cachekey-9178d2d1bc80488214ac8d40a46c7bdf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/impressaoIframes-cachekey-7de901cf3c737563606c12fa53b7a321.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/GoogleAnalyticsTracker.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/kss-bbb-cachekey-df10a37e7aa4176c3b122c2e3b0ee128.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/inline_validation-cachekey-35d4d75a94cdb17b403a636871dd92cb.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsbootstrap.min-cachekey-c15df71e2ec454087fe4c4eab0ce9d3e.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment.min-cachekey-860514b918ea422f7e82fa48125015c4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment-pt-br-cachekey-0aafba4fb000126f1ed0f6701186de00.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsbootstrap-datetimepicker.min-cachekey-fac2884b384d9c99236b26d0746facc4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsjquery.maskedinput.min-cachekey-e2f8b2523378532cc132594675b6dc6f.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsacoes-tema-cachekey-a0084cf69f1785571a18f6a58a4986ac.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljscorrecoes-bootstrap-tema-cachekey-bd4c19550531506aa59d8b0aa7e8d6c5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitalvendorjquery.mmenu.all-cachekey-f0e297313e30d6b2b2c2588ef23b5ef2.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsvd_correcoes-cachekey-52a3614631388ad9e07bf35264bc73d5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsmmenu-correcoes-cachekey-8e45cc1e451978774afbfe2f5f1e95cf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsselecao-idioma-cachekey-998dbb210e1353a5d7f94011740ee16c.js"></script><meta name="msapplication-TileColor" content="#00a300" /><meta name="msapplication-TileImage" content="https://www.camara.leg.br/tema/mstile-144x144.png" /><meta name="theme-color" content="#009e49" /><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" /><link rel="canonical" href="" /><script type="text/javascript">
+          $("link[rel='canonical']").attr("href", window.location.href);
+        </script>
+
+
+
+
+
+
+
+<title>DECRETO Nº 80.419, DE 27 DE SETEMBRO DE 1977 - Publicação Original - Portal Câmara dos Deputados</title>
+
+<meta name="description" content="Publicação de Decreto: Promulga a Conveção Regional sobre Reconhecimento de Estudos, Títulos e diplomas e Ensino Superior na América Latina e no Caribe. " />
+
+<!-- CSS do portal-tema: necessário para o botão de compartilhamento -->
+<link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" />
+
+<!-- Coloque aqui sua referência ao CSS local -->
+<link rel="stylesheet" type="text/css" href="../../../_css/legislacao-v1.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NRZN7V');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Coloque aqui seu javascript -->
+<!-- script type="text/javascript" src="caminho-e-nome-do-arquivo.js"></script -->
+
+</head>
+<body>
+    <header class="l-cabecalho-portal" role="banner" id="portal-header">
+        <ul aria-label="Acesso direto" class="acesso-direto">
+          <!-- Links para saltar diretamente para &#225;reas importantes da p&#225;gina accesskey 2 = conte&#250;do e 3 = navega&#231;&#227;o -->
+          <li>
+            <a class="acesso-direto__link" href="#main-content" accesskey="2">Ir ao conteúdo</a>
+          </li>
+          <li>
+            <a class="acesso-direto__link" href="#main-nav" accesskey="3">Ir à navegação principal</a>
+          </li>
+        </ul>
+
+        <!--[if lte IE 9]>
+          <p class="browserupgrade">
+            Voc&#234; est&#225; usando um navegador <strong>defasado</strong>. Por favor,
+            <a href="https://browsehappy.com/">atualize seu navegador</a> para
+            melhorar sua experi&#234;ncia e sua seguran&#231;a.
+          </p>
+        <![endif]-->
+
+        <div class="nav-top">
+          <div class="container nav-top--container">
+            <a href="https://www2.camara.leg.br" class="logo-camara" accesskey="1"><span class="sr-only">Página inicial</span></a>
+
+            <div class="nav-top__palacio"></div>
+
+            <div class="nav-top__menu-superior">
+              <ul aria-label="Ferramentas de apoio" class="links-apoio">
+                <li class="links-apoio__item links-apoio__item--vlibras">
+                  <a id="meu-botao-vlibras" href="javascript:void(0);">
+                    <span>
+                      <img src="https://www.camara.leg.br/tema/assets/images/ico-vlibras-branco.png" alt="Ativar VLibras" width="28px" height="30px" />
+                    </span>
+                  </a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--acessibilidade">
+                  <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--faleconosco">
+                  <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+                </li>
+              </ul>
+
+              <ul class="orgaos-parceiros" aria-label="Órgãos parceiros">
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--congresso">
+                  <a href="http://www.congressonacional.leg.br"><span>Congresso</span></a>
+                </li>
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--senado">
+                  <a href="http://www.senado.leg.br"><span>Senado</span></a>
+                </li>
+              </ul>
+
+              <div class="lista-idiomas">
+                <button class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                  <span class="botao-idioma-topo__sigla">PT</span>
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-right l-lista-idiomas" aria-label="Idioma">
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">English</span>
+                      <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                  </li>
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">Español</span>
+                      <span class="idioma-topo__sigla">ES</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="home-camara-menu">
+    <nav class="menu-global navbar navbar-expand-lg" role="navigation" aria-label="Navegação principal" id="menuglobal">
+      <div class="container menu-global--container">
+      
+
+        <a href="https://www.camara.leg.br" class="logo-camara" accesskey="1">
+          <span class="sr-only">Página inicial</span>
+        </a>
+
+      
+        
+        <!-- icone menu -->
+        <button class="menu-global--btnmenu navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarportal" aria-controls="navbarportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="menu-global--icon"></span>
+        </button>
+
+        <!-- icone busca -->
+        <button class="menu-global--btnsearch" type="button" data-toggle="collapse" data-target="#buscaportal" aria-controls="buscaportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="fa fa-search"></span>
+        </button>
+
+        <div class="navbar-collapse hidden-sm hidden-md hidden-xs" id="navbarportal">
+          <ul title="Navegação Principal" id="main-nav" class="navbar-nav">
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-temas nav-link dropdown-toggle" id="temas">Assuntos</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="temas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/agropecuaria">Agropecuária</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/cidades-e-transportes">Cidades e transportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/ciencia-tecnologia-e-comunicacoes">Ciência, tecnologia e comunicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/consumidor">Consumidor</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/direitos-humanos">Direitos humanos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/economia">Economia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/educacao-cultura-e-esportes">Educação, cultura e esportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/meio-ambiente-e-energia">Meio ambiente e energia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/politica-e-administracao-publica">Política e administração pública</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/relacoes-exteriores">Relações exteriores</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/saude">Saúde</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/seguranca">Segurança</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/trabalho-previdencia-e-assistencia">Trabalho, previdência e assistência</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-institucional nav-link dropdown-toggle" id="institucional">Institucional</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="institucional">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/agenda">Agenda</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/servicos-ao-cidadao">Serviços</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/estruturaadm/mesa/presidencia">Presidência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/biblioteca-e-publicacoes/">Biblioteca e publicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/escola-da-camara/">Escola da Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/papel-e-estrutura/">Papel e estrutura</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/historia-e-arquivo/">História e arquivo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/visiteacamara">Visite</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-deputados nav-link dropdown-toggle" id="deputados">Deputados</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="deputados">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/quem-sao">Quem são</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/liderancas-e-bancadas-partidarias">Lideranças e bancadas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/deputados/frentes-e-grupos-parlamentares">Frentes e grupos parlamentares</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-atvlegislativa nav-link dropdown-toggle" id="atvlegislativa">Atividade Legislativa</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="atvlegislativa">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/busca-portal/proposicoes/pesquisa-simplificada">Propostas legislativas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/plenario">Plenário</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comissoes">Comissões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/sessoesereunioes">Sessões e reuniões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/estudos-e-notas-tecnicas">Estudos legislativos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/orcamento-da-uniao">Orçamento da União</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/legislacao">Legislação</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/entenda-o-processo-legislativo/">Entenda o processo legislativo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/participe">Participe</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-comunicacao nav-link dropdown-toggle" id="comunicacao">Comunicação</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="comunicacao">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/noticias">Agência Câmara de Notícias</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/radio">Rádio Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/tv">TV Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/banco-imagens">Banco de Imagens</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assessoria-de-imprensa">Assessoria de Imprensa</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comprove">Comprove uma notícia</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-transprestcontas nav-link dropdown-toggle" id="transprestcontas">Transparência e prestação de contas</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="transprestcontas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/transparencia/">Transparência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/prestacao-de-contas">Prestação de contas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://dadosabertos.camara.leg.br/">Dados abertos</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+          </ul>
+          <div class="outras-opcoes-menu-usuario hidden-md hidden-lg">
+            <ul aria-label="Ferramentas de apoio" class="links-apoio links-apoio--menu-mobile">
+              <li class="links-apoio__item links-apoio__item--acessibilidade">
+                <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+              </li>
+              <li class="links-apoio__item links-apoio__item--faleconosco">
+                <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+              </li>
+            </ul>
+          </div>
+          <div class="lista-idiomas hidden-md hidden-lg">
+            <button id="botao-idioma-topo" class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                <span class="botao-idioma-topo__sigla">PT</span>
+            </button>
+        
+            <ul class="dropdown-menu-right l-lista-idiomas " aria-label="Idioma">
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">English</span>
+                        <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                </li>
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">Español</span>
+                        <span class="idioma-topo__sigla">ES</span>            
+                    </a>
+                </li>
+            </ul>
+        </div>
+        </div>
+
+
+        <div class="collapse box-search" id="buscaportal">
+          <form role="search" accesskey="4" class="box-search__busca form-inline" action="https://www.camara.leg.br/busca-geral">
+            <label for="termo" class="sr-only box-search__label">Pesquise no Portal da Câmara</label>
+            <input class="form-control box-search__campo" type="search" name="termo" id="termo" placeholder="Buscar" aria-label="Search" />
+          </form>
+        </div>
+      </div>
+    </nav>
+  </div>
+      </header>
+
+    <div class="breadcrumbs-marcacao">
+        <div class="container">
+            <nav aria-label="Onde estou">
+                <ol class="breadcrumb portal-breadcrumbs">
+                    <li class="breadcrumb-item"><a href="//www.camara.leg.br">Início</a></li>
+                    
+	<li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa'>Atividade Legislativa</a></li>
+    <li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa/legislacao'>Legislação</a></li>
+
+                    <li class="breadcrumb-item active" aria-current="page">Esta página</li>
+                </ol>
+            </nav>
+        </div>
+        
+        <div class="container-fluid p-0">
+            <div id="menu-secoes-internas" class="menu-secoes-internass">
+                <div id="portal-mainsection">
+                    <div class="l-identificacao-landing">
+                        <div class="container">
+                            <h1 class="titulo-landing">Legislação</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="marcacao-conteudo-portal" class="conteudo-portal container nopadding-right nopadding-left">
+        <div class="coluna-centro col-md-12">
+
+
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NRZN7V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div id="portal-column-content">
+	<div id="portal-content-wrapper">
+		<div class="documentContent">
+			<div id="content">
+	
+				<h2 class="documentFirstHeading">Legislação Informatizada - DECRETO Nº 80.419, DE 27 DE SETEMBRO DE 1977 - Publicação Original</h2>
+
+			<div class="g-contexto-compartilhamento g-contexto-compartilhamento--extendido g-impressao">
+				<!-- Elemento propositalmente vazio, preenchido pelo JS de compartilhamento do portal -->
+			</div>
+				<div class="vejaTambem">
+			    	<p>Veja também:</p>
+			    	<ul>
+                                            <li>  	
+                                                <a href="decreto-80419-27-setembro-1977-429328-retificacao-22806-pe.html">Retificação</a>
+                                            </li>
+                                    <li>
+                                        <a href="decreto-80419-27-setembro-1977-429328-norma-pe.html">Dados da Norma</a>
+                                    </li>
+                                </ul>
+			    </div>	
+                                
+
+					<h1>DECRETO Nº 80.419, DE 27 DE SETEMBRO DE 1977</h1>
+				
+				<div class="textoNorma">
+				
+						<p class="ementa">
+							Promulga a Conveção Regional sobre Reconhecimento de Estudos, Títulos e diplomas e Ensino Superior na América Latina e no Caribe. 
+						</p>
+				
+						<div class="texto">
+							
+
+
+<P>O PRESIDENTE DA REPÚBLICA , </P>
+<P>HAVENDO o Congresso Nacional aprovado pelo Decreto Legislativo nº 66, de 23 
+de junho de 1977, a Convenção Regional sobre o Reconhecimento de Estudos, 
+Títulos e Diplomas de Ensino Superior na América Latina e no Caribe, celebrada 
+na Cidade do México a 19 de julho de 1974; </P>
+<P>HAVENDO o instrumento brasileiro de ratificação sido depositado junto à 
+Organização das Nações Unidas para a Educação, a Ciência e a Cultura (UNESCO), 
+em 18 de agosto de 1977; E </P>
+<P>HAVENDO a referida Convenção entrado em vigor, para o Brasil, nos termos de 
+seu artigo 17 a 18 de setembro de 1977, </P>
+<P>DECRETA: </P>
+<P>Que a Convenção, apensa por cópia ao presente Decreto, seja executada e 
+cumprida tão inteiramente como nela se contém. </P>
+<P>Brasília, 27 de setembro de 1977; 156º da Independência e 89º da República. 
+</P>
+<P>ERNESTO GEISEL<BR>Ramiro Elysio Saraiva Guerreiro</P>
+<P align=center><STRONG>CONVENÇÃO REGIONAL SOBRE O RECONHECIEMTNO DE ESTUDOS, 
+TÍTULOS E DIPLOMAS DE ENSINO SUPERIOR NA AMERICA LATINA E NO CARIBE</STRONG></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Os Estados da América Latina e do 
+Caribe, Partes da presente Convenção, </P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Considerando os estreitos laços de 
+solidariedade que os unem, expressos no campo cultural através da conclusão, 
+ente si, de numerosos acordos de caráter bilateral, sub-regional ou 
+regional;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Desejosos de fortalecer e desenvolver a 
+sua cooperação no que diz respeito a formação e utilização de recursos humanos e 
+com o fim de promover a mais ampla integração da área, de aumentar o 
+conhecimento e salvaguardar a identidade cultural de seus povos, assim como de 
+obter uma constante e progressiva melhoria qualitativa da educação e de 
+contribuir para o firme propósito de estimular o desenvolvimento econômico, 
+social e cultural e para o pleno emprego em cada um dos paises e na região em 
+seu conjunto;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Convencidos de que, no quadro da 
+cooperação em apreço, o reconhecimento internacional de estudos e títulos, ao 
+assegurar maior mobilidade, a nível regional, para os estudantes e 
+profissionais, é não apenas conveniente, mas também um fator altamente positivo 
+para a aceleração do desenvolvimento da região, já que compreende a formação e 
+plena utilização de um número crescente de cientistas, técnicos e 
+especialistas;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Reafirmando os princípios enunciados 
+nos acordos de cooperação cultural já concluídos entre si e com a firme 
+determinação de tornar mais efetiva a sua aplicação a nível regional, assim como 
+de considerar a vigência de novos conceitos formulados nas recomendações e 
+conclusões adotadas a respeito pelos órgãos competentes da Organização das 
+Nações Unidas para a Educação, a Ciência e a Cultura, sobretudo no que se 
+relaciona com a promoção de educação, a democratização do ensino, a adoção e 
+aplicação de uma política educacional que considere as transformações 
+estruturais, econômicas e técnicas, a evolução política e social, bem como os 
+contextos culturais. </P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Certos de que os sistemas educativos, 
+para que satisfaçam de forma dinâmica e permanente as necessidades de seus 
+países, devem ter estreita vinculação com os planos de desenvolvimento econômico 
+e social;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Conscientes das necessidades de se 
+considerar, quando da aplicação de critérios de avaliação das qualificações de 
+uma pessoa que aspira a níveis superiores de formação ou a atividade 
+profissional, não somente os diplomas, títulos e graus obtidos, mas também os 
+conhecimentos e a experiência adquiridos:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Levando em conta que o reconhecimento, 
+pelo conjunto dos estados contratantes, dos estudos realizados e dos diplomas, 
+títulos e graus obtidos em qualquer deles é o instrumento adequado para:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;permitir a melhor utilização dos meios 
+de formação da região;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;assegurar a maior mobilidade de 
+professores, estudantes, pesquisadores e profissionais dentro do quadro da 
+região;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;remover as dificuldades que para o 
+regresso a seus países de origem encontram as pessoas que receberam uma formação 
+no exterior;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;favorecer a maior e mais eficaz 
+utilização dos recursos humanos da região com o fim de assegurar o pleno emprego 
+e evitar a emigração de talentos atraídos por paises altamente 
+industrializados;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Decididos a organizar e fortalecer a 
+sua colaboração futura nesta matéria por mais de uma convenção regional que 
+constitua o ponto de partida de uma ação dinâmica, desenvolvida principalmente 
+pelos órgãos nacionais e regionais criados para esse fim.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Convieram no seguinte:</P>
+<P align=center>DEFINIÇÕES</P>
+<P align=center>Artigo 1º</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Para os fins da presente Convenção:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) Entende-se por reconhecimento de um 
+diploma, título ou grau estrangeiro, a sua aceitação pelas autoridades 
+competentes de um Estado Contratante e a outorga aos titulares desses diplomas, 
+títulos ou graus dos direitos concedidos a quem possua diploma, título ou grau 
+nacional similar. Esses direitos dizem respeito a confirmação de estudos e ao 
+exercício de uma profissão.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Quanto ao início e confirmação de 
+estudos de nível superior, o reconhecimento permitirá ao titular interessado o 
+acesso às instituições de educação superior do Estado que outorgue nas mesmas 
+condições aplicáveis aos titulares de diplomas, títulos ou graus nacionais.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;ii) Quanto ao exercício de uma 
+profissão o reconhecimento significa a admissão da capacidade técnica do 
+possuidor do diploma, título&nbsp;ou grau e confere-lhe os direitos e obrigações 
+do possuidor do diploma, títulos ou grau nacional cuja posse se exige para o 
+exercício da profissão considerada. Esse reconhecimento não acarreta ao 
+possuidor do diploma, título ou grau estrangeiro isenção da obrigação de 
+satisfazer as demais condições que, para o exercício da profissão considerada, 
+sejam exigidas pelas normas jurídicas nacionais e pelas autoridades 
+governamentais ou profissionais competentes.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) Entende-se por educação média ou 
+secundária o período de estudos de qualquer tipo, que se siga a formação inicial 
+elementar ou básica e que, dentre outros fins, possa constituir o estágio 
+anterior à educação superior. </P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) Estende-se por educação superior 
+toda forma de ensino e pesquisa de&nbsp;nível pós-secundário. A esta educação 
+podem ter acesso&nbsp;todas as pessoas com suficiênte capacidade, seja por terem 
+obtido o diploma, título ou certificado de conclusão de estudos secundário, seja 
+por possuírem a formação, ou os conhecimentos apropriados nas condições 
+estipuladas com esse fim pelo Estado interessado.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Entende-se por estudos parciais 
+de educação superior toda formação que, segundo as normas da instituição em que 
+se realizaram os citados estudos,&nbsp;não haja sido concluída quanto à sua 
+duração e conteúdo.O reconhecimento por parte de um dos Estados Contratantes dos 
+estudos parciais realizados numa instituição de outro Estado Contratante, ou 
+numa instituição sob a sua autoridade, outorgar-se-á em função do nível de 
+formação que, para o Estado que concede o reconhecimento, tenha alcançado o 
+interessado.</P>
+<P align=center>II. OBJETIVOS</P>
+<P align=center>Artigo 2º</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp; Os Estados Contratantes declaram-se 
+desejosos de:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp; Promover a utilização comum dos 
+recursos disponíveis em matéria&nbsp;de educação, pondo a suas instituições de 
+formação a serviço do desenvolvimento integral de todos os povos da região, para 
+o que deverão tomar medida com vista a:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;i) harmonizar, na medida do possível, 
+as condições de ingresso nas instituições de educação superior de cada um dos 
+Estados;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;ii) adotar uma terminologia e critérios 
+de avaliação similares, com o fim de facilitar a aplicação do sistema de 
+equiparação de estudos;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;iii) adotar, no que se refere ao 
+ingresso em período de estudos posteriores, uma concepção dinâmica que considere 
+os conhecimentos correspondentes aos títulos obtidos, ou as experiências e 
+realizações pessoais, de acordo com o previsto no inciso c do artigo 1º;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;iv) adotar, no que se refere á 
+avaliação dos estudos parciais, critérios amplos, baseados mais no nível de 
+formação alcançado do que no conteúdo dos programas dos cursos feitos, 
+levando-se em conta o caráter interdisciplinar da educação superior;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;proceder ao reconhecimento imediato de 
+estudos, diplomas, títulos e certificados para fins acadêmicos e de exercício de 
+profissão.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Promover o intercâmbio de informações e 
+documentação sobre a educação, a ciência e técnica, para os fins da presente 
+Convenção :</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) Promover, em escala regional, o 
+aperfeiçoamento contínuo dos programas de estudos que, juntamente com um 
+planejamento e uma organização adequados, contribua para o emprego ótimo dos 
+recursos da área regional em matéria de formação;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) Promover a cooperação inter-regional 
+no que diz respeito ao reconhecimento de estudos e títulos;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) Criar os órgãos nacionais e 
+regionais necessários para facilitar a rápida e efetiva aplicação da presente 
+Convenção;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. Os Estados Contratantes se 
+comprometem a adotar todas as medidas necessárias, tanto no plano nacional como 
+no internacional, para alcançar progressivamente os objetivos enunciados no 
+presente artigo, principalmente através de acordos bilaterais, sub-regionais ou 
+regionais, e também de acordos entre instituições de educação superior e os 
+outros meios que assegurem a cooperação com as organizações e entidades 
+internacionais e nacionais competentes.</P>
+<P align=center>III . COMPROMISSOS DE REALIZAÇÃO IMEDIATA</P>
+<P align=center>Artigo 3º</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Os Estados Contratantes reconhecem, 
+para efeitos da continuação de estudos e para possibilitar o acesso imediato aos 
+períodos seguintes de formação nas instituições de educação superior situados em 
+seu território ou numa instituição sob a sua autoridade, os diplomas, 
+certificados e títulos de conclusão de estudos secundários conferidos em ou 
+Estado Contratante e cuja posse habilita os seus portadores a serem admitidos 
+nos períodos seguintes de formação nas instituições de ensino superior situadas 
+no território de seu país de origem ou instituições sob a autoridade deste.</P>
+<P align=center>Artigo 4º</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Os Estados Contratantes, para efeitos 
+da continuação de estudos e da admissão imediata em períodos seguintes de 
+educação superior, reconhecerão os títulos, graus, certificados e diplomas de 
+educação superior obtidas no território de outro Estado Contratante, ou numa 
+instituição sob a sua autoridade, que atestem a conclusão de um período completo 
+de estudos de educação superior. Será requisito indispensável que os citados 
+certificados se refiram a anos, semestres, trimestres, ou,&nbsp;em geral, a 
+períodos completos de estudos.</P>
+<P align=center>Artigo&nbsp;5º </P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Os Estados Contratantes se comprometem 
+a adotar as medidas necessárias para tornar efetivo, o quadro antes possível, 
+para efeito de exercício de profissão, o reconhecimento dos diplomas, títulos os 
+graus de educação superior emitidos pelas autoridades competentes de outro dos 
+Estados Contratantes.</P>
+<P align=center>Artigo 6º </P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Os Estados Contratantes adotarão, o 
+quanto antes possível, as disposições aplicáveis ao reconhecimento de estudos 
+parciais de educação superior feitos em outro Estado Contratante ou numa 
+instituição sob a sua autoridade.</P>
+<P align=center>Artigo 7º </P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Os benefícios concedidos de acordo com 
+os artigos 3º, 4º, 5º e 6º serão aplicáveis a todas as pessoas que tenham 
+realizado seus estudos num dos Estados Contratantes,&nbsp;qualquer que seja a 
+sua nacionalidade.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Toda pessoa nacional de um Estado 
+Contratante, que tenha obtido num Estado não contratante um ou mais diplomas, 
+títulos ou graus similares aos que se referem nos artigos 3º , 4º e 5º, poderá 
+utilizar as disposições aplicáveis, se o seu diploma, título ou grau tiver sido 
+reconhecido em seu país de origem.</P>
+<P align=center>IV. ORGÃOS E MECANISMOS DE APLICAÇÃO</P>
+<P align=center>Artigo 8º</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Os Estados Contratantes a realizar os 
+objetivos definidos no artigo 2º e a assegurar a aplicação e o cumprimento dos 
+compromissos enunciados nos artigos 3º, 4º, 5º, 6º e 7º, através de:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;organismos nacionais,</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a Comissão Regional,</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;organismos bilaterais ou 
+sub-regionais.</P>
+<P align=center>Artigo 9º</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Os Estados Contratantes reconhecem que 
+a consecução dos objetivos e o suprimento dos compromissos definidos no presente 
+Convênio necessitam, no plano nacional, uma cooperação e uma coordenação, 
+estreitas e permanentes, de autoridades muito diversas, sejam governamentais, e, 
+em particular, das universidades e outras instituições de educação. Por 
+conseguinte, comprometem-se a estabelecer, para o estudo e a solução das 
+questões relativas á aplicação da presente Convenção, os organismos nacionais 
+apropriados, que representem todos os setores interessados, e também a 
+determinar as medidas administrativas pertinentes, de maneira que a tramitação 
+seja rápida e eficaz.</P>
+<P align=center>Artigo 10</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Cria-se uma Comissão Regional composta 
+de representantes de todos os Estados Contratantes e cuja Secretaria situada num 
+Estado Contratante da Região, se confiará ao Diretor-Geral da Organização das 
+Nações Unidas para a Educação, a Ciência e a Cultura.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;A Comissão Regional tem por missão 
+promover a aplicação da presente Convenção. Receberá e examinará os informes 
+periódicos que os Estados Contratantes enviem a respeito dos progressos 
+alcançados e dos obstáculos que tenham encontrado ao aplicar a presente 
+Convenção, e também os estudos a este referentes, elaborados por sua 
+Secretaria.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;A Comissão Regional fará recomendações 
+de caráter geral ou individual aos Estados&nbsp;Contratantes.</P>
+<P align=center>Artigo 11</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;A Comissão Regional elegerá o seu 
+presidente e fará o seu regulamento interno. Reunir-se-á pelo menos uma vez em 
+cada dois anos e a primeira vez três meses depois do depósito do sexto 
+instrumento de ratificação.</P>
+<P align=center>Artigo 12</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Os Estados Contratantes poderão 
+atribuir a organismo bilaterais ou sub-regionais, já existentes ou especialmente 
+criados para esse fim, o estudo dos problemas que a aplicação desta Convenção 
+apresente no plano bilateral ou sub-regional, e a proposta de soluções.</P>
+<P align=center>V. COOPERAÇÃO COM AS ORGANIZAÇÕES INTERNACIONAIS</P>
+<P align=center>Artigo 13</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Os Estados Contratantes adotarão as 
+disposições apropriadas para obter a colaboração das organizações internacionais 
+governamentais ou não governamentais competentes, em seu trabalho de assegurar 
+uma aplicação efetiva da presente Convenção. Estabelecerão com elas os acordos e 
+formas de colaboração que considerem mais apropriados.</P>
+<P align=center>VI. RATIFICAÇÃO, ADESÃO E VIGÊNCIA</P>
+<P align=center>Artigo 14</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;A presente Convenção estará aberta para 
+a assinatura e a ratificação:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;dos Estados da América Latina e do 
+Caribe convidados a participar da Conferência diplomática regional encarregada 
+de aprovar esta Convenção, e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;dos demais Estados da América Latina e 
+do Caribe Membros das Nações Unidas,&nbsp;de algum dos organismos especializados 
+vinculados ás Nações Unidas, da Agência Internacional de Energia Atômica ou 
+Partes do Estatuto da Corte Internacional de Justiça, dos que sejam convidados, 
+por decisão tomada na comissão Regional, pela maioria estabelecida em seu 
+regulamento interno, a tornar-se parte da presente Convenção.</P>
+<P align=center>Artigo 15 </P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;A Comissão Regional poderá autorizar os 
+estados Membros das Nações Unidas, de algum dos organismos especializados 
+vinculados às Nações Unidas, da Agência Internacional de Energia Atômica ou 
+Partes do Estatuto da Corte Internacional de Justiça, que não pertençam à Região 
+da América Latina e do&nbsp;Caribe a aderir a presente Convenção. A decisão que 
+neste caso tome a Comissão Regional será adotada pela maioria dos dois terços 
+dos Estados Contratantes.</P>
+<P align=center>Artigo&nbsp;16</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;A ratificação ou adesão á presente 
+Convenção considerar-se-á realizada ao se depositar o instrumento da ratificação 
+ou de adesão junto ao Diretor-Geral da Organização das Nações Unidas para a 
+Educação, a Ciência e Cultura.</P>
+<P align=center>Artigo 17 </P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Entre os Estados que a ratifiquem, a 
+presente Convenção entrará em vigor um mês depois do depósito do segundo 
+instrumento de ratificação. Para os demais Estados, a vigência começara um mês 
+depois do depósito do correspondente&nbsp;instrumento de ratificação ou de 
+adesão.</P>
+<P align=center>Artigo 18 </P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Os Estados Contratantes poderão 
+denunciar a presente Convenção.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;A denúncia será notificada ao 
+Diretor-Geral da Organização das Nações Unidas para a Educação, a Ciência e a 
+Cultura através de um documento escrito.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. A denuncia produzirá efeito doze 
+meses após o recebimento da correspondente notificação.&nbsp;</P>
+<P align=center>Artigo 19</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;A presente Convenção não modificará de 
+maneira alguma os tratados e convenções internacionais nem as normas vigentes no 
+Estados Contratantes, que concedam maiores vantagens do que a conferidas por 
+esta Convenção.</P>
+<P align=center>Artigo 20</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;O Diretor-Geral da Organização das 
+Nações Unidas para a Educação, a Ciência e a Cultura&nbsp;informará os Estados 
+Contratantes e os demais Estados a que se referem os artigos 14 e 15, e também a 
+Organização das Nações Unidas, a respeito dos instrumentos de ratificação ou de 
+adesão mencionados no artigo 16 e dos de denúncia&nbsp;previstos no artigo 
+18.</P>
+<P align=center>Artigo 21</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;De acordo com o artigo 102 da Carta das 
+Nações Unidas a presente Convenção será registrada na Secretaria das Nações 
+Unidas a pedido do Diretor-Geral&nbsp;da Organização das Nações Unidas para a 
+Educação, a Ciência e a Cultura.&nbsp;Em fé do que, os abaixo assinados, 
+devidamente autorizados, firmam a presente Convenção.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Feito na Cidade do México em dezenove 
+de julho de 1974, em espanhol,&nbsp;francês e inglês, cujos textos são 
+igualmente autênticos, num exemplar único que ficará depositado nos arquivos da 
+Organização das Nações Unidas para a Educação, a Ciência e a Cultura e do qual 
+se remeterão cópias autenticadas a todos os Estados referidos nos artigos 14 e 
+15 e também à Organização das Nações Unidas.</P>
+<P align=justify>ERNESTO GEISEL<BR>Ramiro Elysio 
+Saraiva&nbsp;Guerreiro&nbsp;</P>
+
+						</div>
+					    
+				</div>
+				
+
+                                            <br>
+                                            <div class="rodapeTexto">
+                                                <div class="texto">
+                                                    Este texto não substitui o original publicado no Diário Oficial da União - Seção 1 de 28/09/1977
+                                                </div>
+                                            </div>
+
+					<br><br>
+					<div class="publicacoesTI">
+                                            <strong>Publicação:</strong>
+                                            <ul class="listaMarcada">
+                                                    <li>
+                                                        
+                                                        Diário Oficial da União - Seção 1
+                                                         - 28/9/1977, Página 12908      
+                                                        
+                                                        (Publicação Original)
+                                                        
+                                                    </li>
+                                            </ul>
+					</div>
+
+
+
+			</div> <!-- content // -->
+		</div> <!-- documentContent // -->
+	</div> <!-- portal-content-wrapper // -->
+</div> <!-- portal-column-content // --> 
+
+<!-- JS do portal-tema: necessário para o botão de compartilhamento -->
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/vendor-bundle.js"></script>
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/camara-bundle.js"></script>
+
+</div></div>
+<div class="js-mmenu-container">
+      
+
+      
+      
+
+      
+
+      <footer role="contentinfo" class="rodape-portal">
+        <!-- Coloque aqui o endere&#231;o e demais informa&#231;&#245;es de assinatura -->
+        <address class="rodape-portal-info">
+          <div class="container">
+            <div class="rodape-portal-info__nome">
+              <p>
+                <strong id="legislaturaRodape">57ª Legislatura - 4ª Sessão Legislativa Ordinária</strong>
+              </p>
+            </div>
+
+            <div class="l-rodape-info">
+              <div class="l-rodape-info__local rodape-portal-info__texto">
+                <span class="rodape-info">Câmara dos Deputados - Palácio do Congresso Nacional - Praça
+                  dos Três Poderes</span>
+                <span class="rodape-info">Brasília - DF - Brasil - CEP 70160-900</span>
+                <span class="rodape-info"><span class="rodape-info__destaque">CNPJ:</span>
+                  00.530.352/0001-59</span>
+              </div>
+
+              <div class="l-rodape-info__telefones rodape-portal-info__texto">
+                <ul class="list-unstyled" aria-label="Número para contato e horário de atendimento">
+                  <li>
+                    <span class="rodape-info__destaque">Disque-Câmara:</span>
+                    <a href="tel:0800-0-619-619">0800-0-619-619</a>, das 8h às
+                    20h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento por WhatsApp:</span>
+                    <a href="https://wa.me//556132160000?text">(61) 3216-0000</a>, das 8h às 19h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento presencial:</span>
+                    das 9h às 19h
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="acesso-provedor text-right">
+              <a title="Autenticar-se no site" href="/login_form">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </address>
+        <!-- Coloque aqui a lista de redes sociais da C&#226;mara -->
+        <div class="rodape-portal-links rodape-portal-links--redes-sociais">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Câmara nas redes sociais">
+              <li class="rodape-portal-links__item">
+                <a href="https://whatsapp.com/channel/0029Va2fexI3gvWgfMs6Fv31" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--whatsapp" aria-hidden="true"></span>
+                  <span class="sr-only">Whatsapp</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://t.me/CamaradosDeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--telegram" aria-hidden="true"></span>
+                  <span class="sr-only">Telegram</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.facebook.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--facebook" aria-hidden="true"></span>
+                  <span class="sr-only">Facebook</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://twitter.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--twitter" aria-hidden="true"></span>
+                  <span class="sr-only">X</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.youtube.com/channel/UC-ZkSRh-7UEuwXJQ9UMCFJA" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--youtube" aria-hidden="true"></span>
+                  <span class="sr-only">Youtube</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://tiktok.com/@camaradosdeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--tiktok" aria-hidden="true"></span>
+                  <span class="sr-only">Tiktok</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.instagram.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--instagram" aria-hidden="true"></span>
+                  <span class="sr-only">Instagram</span>
+                </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://www.threads.com/@camaradosdeputados" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--threads" aria-hidden="true"></span>
+                      <span class="sr-only">Threads</span>
+                  </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://bsky.app/profile/camara.leg.br" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--bluesky" aria-hidden="true"></span>
+                      <span class="sr-only">Bluesky</span>
+                  </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Coloque aqui a lista de links de apoio do rodap&#233; -->
+        <div class="rodape-portal-links rodape-portal-links--apoio">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Links de apoio">
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/sobre-o-portal" class="rodape-portal-links__link">Sobre o portal</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/termo-de-uso-e-politica-de-privacidade" class="rodape-portal-links__link">Termos de uso</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/aplicativos/" class="rodape-portal-links__link">Aplicativos</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.camara.leg.br/extranet" class="rodape-portal-links__link">Extranet</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+
+      <div class="barra-carregando" style="display: none">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Carregando</h5>
+            </div>
+            <div class="modal-body">
+              <p>Por favor, aguarde.</p>
+              <div class="progress">
+                <div class="progress-bar progress-bar-striped active" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="width: 100%">
+                  <span class="sr-only"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

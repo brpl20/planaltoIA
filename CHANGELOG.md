@@ -6,6 +6,8 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões e
 
 ### Added
 
+- `plano/CONTINUIDADE.md`: estado do projeto, onde estão os dados e próximos passos.
+- HTMLs das 195 normas baixadas como lacunas versionados em `downloads/<categoria>_html/`.
 - `pipeline/relevancia/`: relevância de normas e dispositivos pela citação nos tribunais (2022 em diante).
   - `stj_refs.py`: parser do campo de referências legislativas dos espelhos de acórdãos do STJ, com
     dispositivo no padrão de id do LexML (`art121_par2_inc4`, `art1022_par1u`, `art216-1`).

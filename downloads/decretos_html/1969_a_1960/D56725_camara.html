@@ -1,0 +1,795 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-br" xml:lang="pt-br">
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="apple-itunes-app" content="app-id=1049343067" />
+    <meta name="google-play-app" content="app-id=br.leg.camara.infolegmovel" />
+    <script>
+      (function () {
+        let initialized = false;
+        let loading = false;
+
+        function ensureBody(callback) {
+          if (document.body) {
+            callback();
+          } else {
+            setTimeout(() => ensureBody(callback), 50);
+          }
+        }
+
+        function loadScript() {
+          if (loading || window.VLibras) return;
+          loading = true;
+
+          ensureBody(() => {
+            const s = document.createElement("script");
+            s.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+            s.onload = initVLibras;
+            document.body.appendChild(s);
+          });
+        }
+
+        function initVLibras() {
+          if (initialized || !window.VLibras) return;
+
+          ensureBody(() => {
+            if (!document.querySelector("[vw]")) {
+              const container = document.createElement("div");
+              container.innerHTML = `
+              <div vw class="enabled">
+                <div vw-access-button class="active"></div>
+                <div vw-plugin-wrapper>
+                  <div class="vw-plugin-top-wrapper"></div>
+                </div>
+              </div>
+            `;
+              document.body.appendChild(container);
+            }
+
+            (new window.VLibras.Widget(
+              "https://vlibras.gov.br/app",
+              "https://vlibras.gov.br/config/camara.json",
+            ),
+              $("body").append(
+                '<aside><div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div></aside>',
+              ));
+            initialized = true;
+
+            injectCSS();
+            if (!window.location.pathname.includes("/comissoes")) {
+              bindButton();
+            }
+          });
+        }
+
+        function injectCSS() {
+          if (document.getElementById("vlibras-style")) return;
+          const style = document.createElement("style");
+          style.id = "vlibras-style";
+          style.innerHTML = `
+          [vw-access-button] { display: none !important; }
+          div[vw] { z-index: 999999 !important; }
+        `;
+          document.head.appendChild(style);
+        }
+
+        function bindButton() {
+          const btn = document.getElementById("meu-botao-vlibras");
+          if (!btn) {
+            setTimeout(bindButton, 300);
+            return;
+          }
+
+          btn.onclick = function (e) {
+            e.preventDefault();
+            const original = document.querySelector("[vw-access-button]");
+            if (original) original.click();
+          };
+        }
+
+        // OBSERVA MUTA&#199;&#213;ES DO DOM (ESSENCIAL NO PLONE)
+        const observer = new MutationObserver(() => {
+          if (!document.querySelector("[vw]") && !initialized) {
+            loadScript();
+          }
+        });
+
+        observer.observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        });
+
+        window.addEventListener("load", loadScript);
+      })();
+    </script>
+
+    <title>Portal da Câmara dos Deputados</title>
+  <style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/member-cachekey-46bb2e0fc9968a457e63f356c0ff3900.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/portlets-cachekey-8a45f49b338591ae0c9c8a91f261dc78.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/deprecated-cachekey-32595b622b36f2eee9478f07796d4f67.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/resourceplone.app.discussion.stylesheetsdiscussion-cachekey-5b23f388acd88bdb65020b51a5a278fb.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/elements-cachekey-57e40a70bd8192a6f63782abff5c2748.css);</style><style type="text/css" media="all">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/ploneCustom-cachekey-7fb44e17264e070fccf4e31d9f2ada1c.css);</style><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/themecamara.leg.viradadigitalcsslibsbootstrap-datetimepicker.min-cachekey-ab2d257c1b49d2d194633e2ecb4564a2.css" /><link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" /><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/++theme++camara.leg.viradadigital/css/all.min.css" /><link rel="apple-touch-icon" sizes="180x180" href="https://www.camara.leg.br/tema/apple-touch-icon.png" /><link rel="icon" type="image/png" sizes="32x32" href="https://www.camara.leg.br/tema/favicon-32x32.png" /><link rel="icon" type="image/png" sizes="16x16" href="https://www.camara.leg.br/tema/favicon-16x16.png" /><link rel="manifest" href="https://www.camara.leg.br/tema/site.webmanifest" /><link rel="mask-icon" href="https://www.camara.leg.br/tema/safari-pinned-tab.svg" color="#009e49" /><link rel="search" href="http://www2.camara.leg.br/busca-geral" title="Buscar neste site" /><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/resourceplone.app.jquery-cachekey-3fa72abea58e1799bd3b0bc237335d45.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/styleswitcher-cachekey-9178d2d1bc80488214ac8d40a46c7bdf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/impressaoIframes-cachekey-7de901cf3c737563606c12fa53b7a321.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/GoogleAnalyticsTracker.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/kss-bbb-cachekey-df10a37e7aa4176c3b122c2e3b0ee128.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/inline_validation-cachekey-35d4d75a94cdb17b403a636871dd92cb.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsbootstrap.min-cachekey-c15df71e2ec454087fe4c4eab0ce9d3e.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment.min-cachekey-860514b918ea422f7e82fa48125015c4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment-pt-br-cachekey-0aafba4fb000126f1ed0f6701186de00.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsbootstrap-datetimepicker.min-cachekey-fac2884b384d9c99236b26d0746facc4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsjquery.maskedinput.min-cachekey-e2f8b2523378532cc132594675b6dc6f.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsacoes-tema-cachekey-a0084cf69f1785571a18f6a58a4986ac.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljscorrecoes-bootstrap-tema-cachekey-bd4c19550531506aa59d8b0aa7e8d6c5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitalvendorjquery.mmenu.all-cachekey-f0e297313e30d6b2b2c2588ef23b5ef2.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsvd_correcoes-cachekey-52a3614631388ad9e07bf35264bc73d5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsmmenu-correcoes-cachekey-8e45cc1e451978774afbfe2f5f1e95cf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsselecao-idioma-cachekey-998dbb210e1353a5d7f94011740ee16c.js"></script><meta name="msapplication-TileColor" content="#00a300" /><meta name="msapplication-TileImage" content="https://www.camara.leg.br/tema/mstile-144x144.png" /><meta name="theme-color" content="#009e49" /><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" /><link rel="canonical" href="" /><script type="text/javascript">
+          $("link[rel='canonical']").attr("href", window.location.href);
+        </script>
+
+
+
+
+
+
+
+<title>DECRETO Nº 56.725, DE 16 DE AGOSTO DE 1965 - Publicação Original - Portal Câmara dos Deputados</title>
+
+<meta name="description" content="Publicação de Decreto: Regulamenta a Lei nº 4.084, de 30 de junho de 1962, que dispõe sobre o exercício da profissão de Bibliotecário. " />
+
+<!-- CSS do portal-tema: necessário para o botão de compartilhamento -->
+<link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" />
+
+<!-- Coloque aqui sua referência ao CSS local -->
+<link rel="stylesheet" type="text/css" href="../../../_css/legislacao-v1.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NRZN7V');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Coloque aqui seu javascript -->
+<!-- script type="text/javascript" src="caminho-e-nome-do-arquivo.js"></script -->
+
+</head>
+<body>
+    <header class="l-cabecalho-portal" role="banner" id="portal-header">
+        <ul aria-label="Acesso direto" class="acesso-direto">
+          <!-- Links para saltar diretamente para &#225;reas importantes da p&#225;gina accesskey 2 = conte&#250;do e 3 = navega&#231;&#227;o -->
+          <li>
+            <a class="acesso-direto__link" href="#main-content" accesskey="2">Ir ao conteúdo</a>
+          </li>
+          <li>
+            <a class="acesso-direto__link" href="#main-nav" accesskey="3">Ir à navegação principal</a>
+          </li>
+        </ul>
+
+        <!--[if lte IE 9]>
+          <p class="browserupgrade">
+            Voc&#234; est&#225; usando um navegador <strong>defasado</strong>. Por favor,
+            <a href="https://browsehappy.com/">atualize seu navegador</a> para
+            melhorar sua experi&#234;ncia e sua seguran&#231;a.
+          </p>
+        <![endif]-->
+
+        <div class="nav-top">
+          <div class="container nav-top--container">
+            <a href="https://www2.camara.leg.br" class="logo-camara" accesskey="1"><span class="sr-only">Página inicial</span></a>
+
+            <div class="nav-top__palacio"></div>
+
+            <div class="nav-top__menu-superior">
+              <ul aria-label="Ferramentas de apoio" class="links-apoio">
+                <li class="links-apoio__item links-apoio__item--vlibras">
+                  <a id="meu-botao-vlibras" href="javascript:void(0);">
+                    <span>
+                      <img src="https://www.camara.leg.br/tema/assets/images/ico-vlibras-branco.png" alt="Ativar VLibras" width="28px" height="30px" />
+                    </span>
+                  </a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--acessibilidade">
+                  <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--faleconosco">
+                  <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+                </li>
+              </ul>
+
+              <ul class="orgaos-parceiros" aria-label="Órgãos parceiros">
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--congresso">
+                  <a href="http://www.congressonacional.leg.br"><span>Congresso</span></a>
+                </li>
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--senado">
+                  <a href="http://www.senado.leg.br"><span>Senado</span></a>
+                </li>
+              </ul>
+
+              <div class="lista-idiomas">
+                <button class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                  <span class="botao-idioma-topo__sigla">PT</span>
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-right l-lista-idiomas" aria-label="Idioma">
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">English</span>
+                      <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                  </li>
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">Español</span>
+                      <span class="idioma-topo__sigla">ES</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="home-camara-menu">
+    <nav class="menu-global navbar navbar-expand-lg" role="navigation" aria-label="Navegação principal" id="menuglobal">
+      <div class="container menu-global--container">
+      
+
+        <a href="https://www.camara.leg.br" class="logo-camara" accesskey="1">
+          <span class="sr-only">Página inicial</span>
+        </a>
+
+      
+        
+        <!-- icone menu -->
+        <button class="menu-global--btnmenu navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarportal" aria-controls="navbarportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="menu-global--icon"></span>
+        </button>
+
+        <!-- icone busca -->
+        <button class="menu-global--btnsearch" type="button" data-toggle="collapse" data-target="#buscaportal" aria-controls="buscaportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="fa fa-search"></span>
+        </button>
+
+        <div class="navbar-collapse hidden-sm hidden-md hidden-xs" id="navbarportal">
+          <ul title="Navegação Principal" id="main-nav" class="navbar-nav">
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-temas nav-link dropdown-toggle" id="temas">Assuntos</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="temas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/agropecuaria">Agropecuária</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/cidades-e-transportes">Cidades e transportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/ciencia-tecnologia-e-comunicacoes">Ciência, tecnologia e comunicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/consumidor">Consumidor</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/direitos-humanos">Direitos humanos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/economia">Economia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/educacao-cultura-e-esportes">Educação, cultura e esportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/meio-ambiente-e-energia">Meio ambiente e energia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/politica-e-administracao-publica">Política e administração pública</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/relacoes-exteriores">Relações exteriores</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/saude">Saúde</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/seguranca">Segurança</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/trabalho-previdencia-e-assistencia">Trabalho, previdência e assistência</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-institucional nav-link dropdown-toggle" id="institucional">Institucional</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="institucional">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/agenda">Agenda</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/servicos-ao-cidadao">Serviços</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/estruturaadm/mesa/presidencia">Presidência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/biblioteca-e-publicacoes/">Biblioteca e publicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/escola-da-camara/">Escola da Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/papel-e-estrutura/">Papel e estrutura</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/historia-e-arquivo/">História e arquivo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/visiteacamara">Visite</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-deputados nav-link dropdown-toggle" id="deputados">Deputados</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="deputados">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/quem-sao">Quem são</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/liderancas-e-bancadas-partidarias">Lideranças e bancadas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/deputados/frentes-e-grupos-parlamentares">Frentes e grupos parlamentares</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-atvlegislativa nav-link dropdown-toggle" id="atvlegislativa">Atividade Legislativa</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="atvlegislativa">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/busca-portal/proposicoes/pesquisa-simplificada">Propostas legislativas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/plenario">Plenário</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comissoes">Comissões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/sessoesereunioes">Sessões e reuniões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/estudos-e-notas-tecnicas">Estudos legislativos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/orcamento-da-uniao">Orçamento da União</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/legislacao">Legislação</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/entenda-o-processo-legislativo/">Entenda o processo legislativo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/participe">Participe</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-comunicacao nav-link dropdown-toggle" id="comunicacao">Comunicação</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="comunicacao">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/noticias">Agência Câmara de Notícias</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/radio">Rádio Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/tv">TV Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/banco-imagens">Banco de Imagens</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assessoria-de-imprensa">Assessoria de Imprensa</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comprove">Comprove uma notícia</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-transprestcontas nav-link dropdown-toggle" id="transprestcontas">Transparência e prestação de contas</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="transprestcontas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/transparencia/">Transparência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/prestacao-de-contas">Prestação de contas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://dadosabertos.camara.leg.br/">Dados abertos</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+          </ul>
+          <div class="outras-opcoes-menu-usuario hidden-md hidden-lg">
+            <ul aria-label="Ferramentas de apoio" class="links-apoio links-apoio--menu-mobile">
+              <li class="links-apoio__item links-apoio__item--acessibilidade">
+                <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+              </li>
+              <li class="links-apoio__item links-apoio__item--faleconosco">
+                <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+              </li>
+            </ul>
+          </div>
+          <div class="lista-idiomas hidden-md hidden-lg">
+            <button id="botao-idioma-topo" class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                <span class="botao-idioma-topo__sigla">PT</span>
+            </button>
+        
+            <ul class="dropdown-menu-right l-lista-idiomas " aria-label="Idioma">
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">English</span>
+                        <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                </li>
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">Español</span>
+                        <span class="idioma-topo__sigla">ES</span>            
+                    </a>
+                </li>
+            </ul>
+        </div>
+        </div>
+
+
+        <div class="collapse box-search" id="buscaportal">
+          <form role="search" accesskey="4" class="box-search__busca form-inline" action="https://www.camara.leg.br/busca-geral">
+            <label for="termo" class="sr-only box-search__label">Pesquise no Portal da Câmara</label>
+            <input class="form-control box-search__campo" type="search" name="termo" id="termo" placeholder="Buscar" aria-label="Search" />
+          </form>
+        </div>
+      </div>
+    </nav>
+  </div>
+      </header>
+
+    <div class="breadcrumbs-marcacao">
+        <div class="container">
+            <nav aria-label="Onde estou">
+                <ol class="breadcrumb portal-breadcrumbs">
+                    <li class="breadcrumb-item"><a href="//www.camara.leg.br">Início</a></li>
+                    
+	<li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa'>Atividade Legislativa</a></li>
+    <li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa/legislacao'>Legislação</a></li>
+
+                    <li class="breadcrumb-item active" aria-current="page">Esta página</li>
+                </ol>
+            </nav>
+        </div>
+        
+        <div class="container-fluid p-0">
+            <div id="menu-secoes-internas" class="menu-secoes-internass">
+                <div id="portal-mainsection">
+                    <div class="l-identificacao-landing">
+                        <div class="container">
+                            <h1 class="titulo-landing">Legislação</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="marcacao-conteudo-portal" class="conteudo-portal container nopadding-right nopadding-left">
+        <div class="coluna-centro col-md-12">
+
+
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NRZN7V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div id="portal-column-content">
+	<div id="portal-content-wrapper">
+		<div class="documentContent">
+			<div id="content">
+	
+				<h2 class="documentFirstHeading">Legislação Informatizada - DECRETO Nº 56.725, DE 16 DE AGOSTO DE 1965 - Publicação Original</h2>
+
+			<div class="g-contexto-compartilhamento g-contexto-compartilhamento--extendido g-impressao">
+				<!-- Elemento propositalmente vazio, preenchido pelo JS de compartilhamento do portal -->
+			</div>
+				<div class="vejaTambem">
+			    	<p>Veja também:</p>
+			    	<ul>
+                                            <li>  	
+                                                <a href="decreto-56725-16-agosto-1965-397075-retificacao-51484-pe.html">Retificação</a>
+                                            </li>
+                                    <li>
+                                        <a href="decreto-56725-16-agosto-1965-397075-norma-pe.html">Dados da Norma</a>
+                                    </li>
+                                </ul>
+			    </div>	
+                                
+
+					<h1>DECRETO Nº 56.725, DE 16 DE AGOSTO DE 1965</h1>
+				
+				<div class="textoNorma">
+				
+						<p class="ementa">
+							Regulamenta a Lei nº 4.084, de 30 de junho de 1962, que dispõe sobre o exercício da profissão de Bibliotecário. 
+						</p>
+				
+						<div class="texto">
+							<P>O Presidente da República, usando da atribuição que lhe confere o artigo 87, item I, da Constituição, </P>
+<P>Decreta: <BR><BR></P>
+<CENTER><B>TÍTULO I </CENTER></B>
+<CENTER><B>Da profissão de Bibliotecário </CENTER></B><BR><BR>
+<CENTER><B>CAPÍTULO I </CENTER></B>
+<CENTER><B>Do Bibliotecário </CENTER></B><BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 1º&nbsp;A Biblioteconomia, em qualquer de seus ramos, constitui o objeto da profissão liberal de Bibliotecário, da natureza técnica de nível superior. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 2º&nbsp;A designação profissional de Bibliotecário passa a ser incluída no Quadro das profissões liberais, grupo 19, anexo ao Decreto-lei nº 5.452, de 1º de maio de 1943 (Consolidação das Leis do Trabalho), sendo privativa dos bacharéis em Biblioteconomia de conformidade com as leis em vigor. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 3º&nbsp;A profissão de Bibliotecário será exercida, exclusivamente, pelos: <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I - bacharéis em Biblioteconomia, possuidores de diplomas expedidos por Escolas de Biblioteconomia de nível superior, oficiais, equiparadas ou oficialmente reconhecidas; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; II - bibliotecários diplomados por escolas estrangeiras, reconhecidas pelas Leis do país de origem cujos diplomas tenham sido revalidados no Brasil, de conformidade com a legislação em vigor. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. </I>Não poderão exercer a profissão de Bibliotecário os diplomados por escolas ou cursos cujos estudos hajam sido feitos através de correspondência, cursos intensivos, cursos de férias, seminários, etc. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 4º&nbsp;Os profissionais de que trata o artigo anterior sòmente poderão exercer a profissão após satisfazerem os seguintes requisitos: <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I - registro dos diplomas ou títulos na Diretoria do Ensino Superior, do Ministério da Educação e Cultura; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; II - registro no Conselho Regional de Biblioteconomia e cuja jurisdição estiverem sujeitos; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; III - pagamento da anuidade ao Conselho Regional de Biblioteconomia, na forma estabelecida neste Regulamento. <BR><BR>
+<CENTER><B>CAPÍTULO II </CENTER></B>
+<CENTER><B>Da atividade profissional </CENTER></B><BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 5º&nbsp;A profissão de Bibliotecário, observadas as condições previstas neste Regulamento, se exerce na órbita pública e na órbita privada por meio de estudos, pesquisas, análises, relatórios, pareceres sinopses, resumos, bibliografias sôbre assuntos compreendidos no seu campo profissional, inclusive por meio de planejamento, implantação, orientação, supervisão, direção, execução, ou assistência nos trabalhos relativos às atividades biblioteconômicas, bibliográficas e documentalógicas, em empreendimentos públicos, privados ou mistos, ou por outros meios que objetivarem, tècnicamente, o desenvolvimento das bibliotecas e centros de documentação. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 6º&nbsp;Os documentos referentes ao campo de ação profissional de que trata o artigo anterior só terão validade quando assinados por Bibliotecário devidamente registrado na forma dêste Regulamento. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 7º&nbsp;É obrigatória a citação do número de registro de Bibliotecário no competente Conselho Regional de Biblioteconomia, após a assinatura de qualquer trabalho relacionado com as atividades a que se refere o artigo 5º. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 8º&nbsp;São atribuições do Bibliotecário a organização, direção e execução dos serviços técnicos de repartições públicas federais, estaduais, municipais e autárquicas, bem como de emprêsas particulares, concernentes às matérias e atividades seguintes: <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I - o ensino das disciplinas específicas de Biblioteconomia; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; II - a fiscalização de estabelecimento de ensino de Biblioteconomia reconhecidos, equiparados ou em via de equiparação; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; III - administração e direção de bibliotecas; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; IV - organização e direção dos serviços de documentação; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; V - execução dos serviços de classificação e catalogação de manuscritos e de livros raros ou preciosos, de mapotecas, de publicações oficiais e seriadas, de bibliografia e referência. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 9º&nbsp;O Bibliotecário terá preferência, quanto à parte relacionada com sua especialidade, no desempenho das atividades concernentes a: <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I - demonstrações práticas e teóricas da técnica biblioteconômica em estabelecimentos federais, estaduais ou municipais; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; II - padronização dos serviços técnicos de biblioteconomia; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; III - inspeção, sob o ponto de vista de incentivar e orientar os trabalhos de recenseamento, estatística e cadastro das bibliotecas; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; IV - publicidade sôbre material bibliográfico e atividades da biblioteca; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; V - planejamento de difusão cultural, na parte que se refere a serviços de biblioteca; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; VI - organização de congressos, seminários, concursos e exposições nacionais e estrangeiras, relativas a Biblioteconomia e a Documentação ou representação oficiais em tais certames. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 10.&nbsp;O provimento e exercício de cargos técnicos ou de magistério de Biblioteconomia, em qualquer de seus ramos, na forma especificada no artigo 5º, na administração pública federal, estadual ou municipal, autárquica, paraestatal, nas emprêsas sob intervenção governamental, nas concessionárias de serviços públicos, são privativos dos profissionais de que trata o artigo 3º. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 1º O disposto neste artigo não prejudica direitos dos atuais ocupantes efetivos dos cargos e que alude êste artigo, os quais ficam obrigados às exigências constantes dos itens II e III do artigo 4º. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 2º A apresentação do comprovante de habilitação profissional não dispensa a prestação do respectivo concurso, quando êste fôr exigido para o provimento dos cargos a que se refere êste artigo. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 11.&nbsp;As autoridades federais, estaduais ou municipais, bem como as emprêsas particulares, deverão exigir os documentos mencionados no artigo 4º para assinatura de contratos, têrmos de posse, inscrição em concursos, pagamento de licença ou impôsto para o exercício da profissão de Bibliotecário e desempenho de quaisquer funções a esta inerentes. <BR><BR>
+<CENTER><B>TÍTULO II </CENTER></B>
+<CENTER><B>Dos Conselhos de Biblioteconomia </CENTER></B><BR><BR>
+<CENTER><B>CAPÍTULO II</B></CENTER>
+<CENTER><STRONG></STRONG>&nbsp;</CENTER>
+<CENTER><B>Parte Geral </CENTER></B><BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 12.&nbsp;A fiscalização do exercício da profissão de Bibliotecário será exercida pelos Conselhos Regionais de Biblioteconomia (C.R.B.), sob a supervisão do Conselho Federal de Biblioteconomia (C.F.B.). <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 13.&nbsp;O C.F.B. e os C.R.B. são dotados de personalidade jurídica de direito público e de autonomias administrativa e patrimonial. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 14.&nbsp;O Poder Executivo fixará, mediante decreto, as anuidades e taxas previstas neste Regulamento, as quais sòmente poderão ser alteradas com intervalo não inferior a três anos. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. </I>As medidas de que trata êste artigo serão propostas pelo C.F.B. <BR><BR>
+<CENTER><B>CAPÍTULO II </CENTER></B>
+<CENTER><B>Do Conselho Federal de Biblioteconomia </CENTER></B>
+<P><BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 15.&nbsp;O C.F.B. tem por finalidade orientar, supervisionar e disciplinar o exercício da profissão de Bibliotecário, em todo o território nacional, na forma dêste Regulamento, bem como contribuir para o desenvolvimento biblioteconômico no País. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 16.&nbsp;A sede do C.F.B. será no Distrito Federal. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 17.&nbsp;O C.F.B. será constituído de bibliotecários, brasileiros natos ou naturalizados, e obedecerá à seguinte composição: </P>
+<P>&nbsp;&nbsp;&nbsp;&nbsp; I) um presidente, nomeado pelo Presidente da República, e escolhido dentre os Conselheiros federais efetivos, indicados em lista tríplice organizada pelos membros do C.F.B.; <BR>&nbsp;&nbsp;&nbsp;&nbsp; II) seis (6) conselheiros federais efetivos e três (3) suplentes escolhidos em assembléia constituída por delegados-eleitores dos C.R.B.; <BR>&nbsp;&nbsp;&nbsp;&nbsp; III) seis (6) Conselheiros federais efetivos, representantes da Congregação das Escolas Superiores de Biblioteconomia do Distrito Federal e de todo o Brasil, cujos nomes serão encaminhados pelas Escolas, em listas tríplices, ao C.F.B. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 1º O número de Conselheiros federais poderá ser ampliado de mais três, mediante resolução do C.F.B., conforme necessidades futuras. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 2º O Presidente e demais Conselheiros do C.F.B. tomarão posse perante o Ministro do Trabalho e Previdência Social. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 18.&nbsp;Dentre os seis (6) Conselheiros federais efetivos, de que trata o item II do artigo anterior, quatro (4) devem satisfazer as exigências dos itens I e II do artigo 3º e os dois (2) restantes poderão ser escolhidos entre os que preencham o requisito do artigo 4º, item I. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. </I>Na escolha dos dois Conselheiros federais efetivos de que trata a parte final dêste artigo, terão preferência os que forem titulares de cargos ou funções de chefia ou direção. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 19.&nbsp;Os três (3) suplentes indicados no item II do artigo 17 só poderão ser escolhidos entre os que se enquadrem nos itens I e II do artigo 3º. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 20.&nbsp;O mandato dos membros efetivos e suplentes do C.F.B. será de três anos, podendo ser renovado. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. </I>O mandato do Presidente se extinguirá juntamente com o dos demais Conselheiros. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 21.&nbsp;As eleições para escolha dos membros do C.F.B, efetivos e suplentes, de que trata o item II do artigo 17, serão realizadas, na sede do C.F.B., trienalmente, no último trimestre dos mandatos vigentes, pelos delegados-eleitores representantes de cada C.R.B. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. </I>Eleitos os Conselheiros a que se refere êste artigo, será realizado perante êles o sorteio dos Conselheiros de que trata o item III do artigo 17, dentre os nomes constantes das listas tríplices mencionadas nesse artigo. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 22.&nbsp;A assembléia de Delegados-eleitores, para os fins previstos no artigo anterior, serão realizadas, em primeira convocação, com a presença mínima de 2/3 (dois terços) e, em segunda, com qualquer número de representantes, sendo instaladas pelo Presidente do C.F.B. e presididas por um de seus membros. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 1º O C.F.B. baixará e publicará normas para as eleições. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 2º As entidades que não credenciarem seus representantes para o fim previsto no artigo 17, dentro do prazo fixado pelo C.F.B., perderão o direito de se fazerem representar. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 3º Cada C.F.B terá um delegado-eleitor. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 23.&nbsp;Os membros do C.F.B. serão substituídos, nos casos de faltas, impedimentos ou vacância, pelos suplentes na ordem de votos por êstes obtidos e, em caso de número igual de votos, por aquêle que fôr escolhido em escrutínio secreto do Plenário. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 24.&nbsp;O membro do C.F.B que faltar, sem prévia licença, embora com posterior justificação, a seis (6) sessões ordinárias, consecutivas ou não, no período de um ano, perderá automàticamente o mandato, que passará a ser exercido na forma do artigo anterior. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. </I>O membro do C.F.B. que tiver necessidade de ausentar-se da sede, por prazo superior a trinta (30) dias, poderá ser licenciado a pedido, por deliberação do Plenário. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 25.&nbsp;O C.F.B. terá como órgão deliberativo o plenário, cabendo à respectiva Presidência as atividades executivas de administração. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. </I>Haverá no C.F.B. uma secretaria executiva, com organização e atribuições definidas no Regimento Interno. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 26.&nbsp;O C.F.B. poderá organizar Comissões ou Grupos de Trabalho para execução de determinadas tarefas. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 27.&nbsp;Compete ao C.F.B.: <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I - elaborar e expedir o seu regimento interno; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; II - promover estudos e campanhas em prol do desenvolvimento biblioteconômico do País; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; III - elaborar anualmente o programa das atividades definidas neste Regulamento&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; IV - aprovar a proposta orçamentária; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; V - organizar os C.R.B., fixando-lhes a composição, a jurisdição e a forma de eleição de seus membros, adaptadas às normas constantes dêste Regulamento, <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; VI - examinar e aprovar os regimentos internos dos R.B., podendo modificá-los no que se tornar necessário, a fim de manter-se respectiva unidade de ação; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; VII - julgar, em última instância os recursos das deliberações dos C.R.B.; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; VIII - tomar conhecimento de quaisquer dúvidas suscitadas pelos C.R.B. e dirimi-las; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; IX - adotar as providências que julgar necessárias para manter, uniformemente, em todo o País, a devida orientação dos C.R.B.; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; X - publicar o relatório anula de seus trabalhos e, periòdicamente, a relação de todos os profissionais registrados; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; XI - expedir resoluções visando à fiel execução do presente Regulamento; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; XII - propor ao Govêrno Federal as modificações que se tornarem convenientes para melhorar a legislação referente ao exercício da profissão de Bibliotecário; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; XIII - deliberar sôbre questões oriundas do exercício de atividades afins à especialidade do bibliotecário; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; XIV - convocar e realizar, periòdicamente, congressos de Conselheiros federais, para estudar, debater e orientar assuntos referentes à profissão; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; XV - orientar e supervisionar o exercício da profissão de Bibliotecário, em qualquer de seus ramos; e <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; XVI - propor as anuidades e taxas a serem fixadas pelo Poder Executivo no têrmos do artigo 14. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 1º As questões referentes às atividades&nbsp;de Bibliotecário que guardem afinidades com as de outras profissões serão resolvidas através de entendimentos com as entidades reguladoras dessas profissões. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 28.&nbsp;Ao Presidente da C.F.B. compete, até julgamento do Plenário do Conselho suspender a decisão que o mesmo tome e lhe pareça inconveniente. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. </I>O ato de suspensão a que se refere êste artigo vigorará até novo julgamento do C.F.B., mediante convocação do Presidente, dentro do prazo de trinta (30) dias, contado a partir de seu ato. Caso a decisão do C.F.B. seja mantida, por 2/3 (dois terços) de seus membros, a decisão suspensa entrará em vigor imediatamente. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 29.&nbsp;O C.F.B. deliberará com a presença mínima de metade mais um de seus membros. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. </I>As resoluções a que se refere o item XI do artigo 27 só serão válidas quando aprovadas pela maioria absoluta dos membros do C.F.B. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 30.&nbsp;Constitui renda do C.F.B.: <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I - 1/4 (um quarto) da taxa de expedição da carteira profissional, <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; II - 1/4 (um quarto) da anuidade de renovação do registro; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; III - 1/4 (um quarto) das multas aplicadas na forma dêste Regulamento; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; IV - doações; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; V - subvenções dos governos; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; VI - 1/4 (um quarto) da renda das certidões. <BR><BR></P>
+<CENTER><B>CAPÍTULO III </CENTER></B>
+<CENTER><B>Dos Conselhos Regionais de Biblioteconomia </CENTER></B><BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 31.&nbsp;A composição e organização dos C.R.B. serão estabelecidas pelo C.F.B., à sua semelhança. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. </I>O C.F.B. promoverá a instalação de tantos C.R.B. que forem julgados necessários, fixando as suas sedes e zonas de jurisdição. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 32.&nbsp;A escolha dos Conselheiros regionais efetuar-se-á em assembléias realizadas, nas sedes dos C.R.B., separadamente por Delegados das Escolas de Biblioteconomia e por delegados eleitos pelas Associações de Biliotecários, devidamente registrados no C.R. respectivo. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. </I>Os diretores de Escolas de Biblioteconomia e os Presidentes das Associações de Bibliotecários são membros natos do C.R.B. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 33.&nbsp;Os C.R.B., poderão, por procuradores seus, promover a cobrança judicial das anuidades e multas previstas neste Regulamento. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 34.&nbsp;O Conselheiro regional que, no período de uma ano, faltar a seis (6) sessões, consecutivas ou não, sem licença prévia do respectivo C.R.B., embora com posterior justificação, perderá, automàticamente, o mandato que passará a ser exercido, até o seu término, por um suplente. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 35.&nbsp;Compete aos C.R.B.: <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I - registrar os profissionais de que trata o presente Regulamento e expedir a carteira profissional, após a cobrança da respectiva taxa; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; II - fiscalizar o exercício da profissão de Bibliotecário, punindo as infrações a êste Regulamento, bem como enviando às autoridades componentes relatórios documentados sôbre fatos que apurarem e cuja solução não seja de sua alçada; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; III - realizar o programa anual de atividades elaborado pelo C.F.B., a que se refere o item III do artigo 27; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; IV - elaborar o seu regimento interno, submetendo-o ao exame e aprovação do C.F.B.; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; V - arrecadar as anuidades, taxas multas e demais rendimentos, bem como promover a distribuição das cotas, na forma prevista neste Regulamento; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; VI - examinar e decidir reclamações e representações escritas acêrca dos serviços de registro e das infrações dêste Regulamento, cabendo de suas decisões recurso ao C.F.B.; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; VII - publicar relatórios anuais de seus trabalhos, dos quais deverá constar a relação dos profissionais registrados; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; VIII - apresentar sugestões ao C.F.B.; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; IX - admitir a colaboração das Associações de Bibliotecários, sôbre as matérias de sua competência; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; X - eleger um delegado-eleitor para a assembléia referida no item II do artigo 17; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; XI - registrar os documentos a que se refere o artigo 6º dêste Regulamento. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 36.&nbsp;Constituem rendas do C.R.B.: <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I - 3/4 (três quartos) da renda proveniente da expedição de carteiras profissionais; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;II - 3/4 (três quartos) da anuidade de renovação de registro; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;III - 3/4 (três quartos) das multas aplicadas; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV - doações; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;V - subvenções governamentais; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VI - 3/4 (três quartos) da renda das certidões. <BR><BR>
+<CENTER><B>CAPÍTULO IV </CENTER></B>
+<CENTER><B>Das Prestações de Contas </CENTER></B><BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 37.&nbsp;A responsabilidade administrativa do C.F.B. e de cada C.R.B. caberá aos respectivos Presidentes inclusive a prestação de contas perante o órgão federal competente. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 38.&nbsp;Os Presidentes do C.F.B. e dos C.R.B. prestarão, anualmente, suas contas perante o Tribunal de Contas da União. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 1º A prestação de contas do Presidente do C.F.D. será feita diretamente ao referido Tribunal após a aprovação do Plenário. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 2º A prestação de contas dos Presidentes do C.R.B., após a sua aprovação pelo Plenário, será feita ao referido Tribunal, por intermédio do C.F.B. <BR><BR>
+<CENTER><B>CAPÍTULO V </CENTER></B>
+<CENTER><B>Do Registro e da Carteira de Identidade Profissional </CENTER></B><BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 39.&nbsp;Os profissionais a que se refere êste Regulamento só poderão exercer legalmente a profissão após prévio registro de seus títulos ou diplomas na Diretoria do Ensino Superior, do Ministério da Educação e Cultura, e quando portador da carteira de identidade profissional, expedida pelo respectivo C.R.B., sob cuja jurisdição se achar o local de sua atividade. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 10.&nbsp;Ao profissional devidamente registrado será fornecida, pelo C.R.B. respectivo, uma carteira de identidade profissional, da qual constarão: <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I - nome por extenso do profissional; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; II - filiação; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; III - nacionalidade; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; IV - data do nascimento; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; V - estado civil; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; VI - denominação da Escola em que se diplomou ou declaração de habilitação, na forma dêste Regulamento; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; VII - número do registro do diploma na Diretoria do Ensino Superior; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; VIII - número de registro no C.R.B. respectivo; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; IX - fotografia de frente; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; X - impressão dactiloscópica; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; XI - assinaturas do Presidente do C.R.B. respectivo e do profissional. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. </I>A expedição da carteira de identidade profissional é sujeita ao pagamento da taxa fixada em decreto. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 41.&nbsp;A carteira profissional servirá de prova para o exercício da profissão de Bibliotecário, de carteira de identidade e terá fé pública. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 42.&nbsp;O profissional referido neste Regulamento ficará obrigado a pagar uma anuidade ao respectivo C.R.B. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. </I>A anuidade de que trata êste artigo deverá ser paga na sede do C.R.B., a que estiver sujeito o profissional, até 31 de março de cada ano, salvo a primeira, que será paga no ato da inscrição ou do registro. <BR><BR>
+<CENTER><B>CAPÍTULO VI </CENTER></B>
+<CENTER><B>Das Penalidades </CENTER></B>
+<P><BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 43.&nbsp;A falta do competente registro no C.R.B. torna ilegal o exercício da profissão de Bibliotecário e punível o infrator. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 44.&nbsp;Os C.R.B. aplicarão as seguintes penalidades aos infratores dos dispositivos do presente Regulamento: </P>
+<P>&nbsp;&nbsp;&nbsp;&nbsp; I) multa de valor variável entre 1/10 (um décimo) do maior salário-mínimo vigente no País e o total dêsse salário; <BR>&nbsp;&nbsp;&nbsp;&nbsp; II) suspensão, de um a dois anos, do exercício da profissão de Bibliotecário que no âmbito de sua atuação, fôr responsável, na parte técnica, por falsidad de documentos ou por pareceres dolsos que assinar; <BR>&nbsp;&nbsp;&nbsp;&nbsp; III) suspensão, de seis meses a um ano, ao profissional que demonstrar, comprovadamente, incapacidade técnica no exercício da profissão, facultando-lhe ampla defesa; <BR>&nbsp;&nbsp;&nbsp;&nbsp; IV) suspensão, até um ano, do exercício da profissão a Bibliotecário que agir sem decôro ou ferir a ética profissional.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. </I>No caso de reincidência da mesma infração, verificada no prazo de dois anos, a penalidade aplicável será elevada ao dôbro. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 45.&nbsp;O C.F.B. estabelecerá normas disciplinadoras dos processos de infração, prazos e interposições de recursos, a serem observados pelos C.R.B. <BR><BR></P>
+<CENTER><B>TÍTULO III </CENTER></B><BR><BR>
+<CENTER><B>CAPÍTULO ÚNICO </CENTER></B>
+<CENTER><B>Das Disposições Transitórias </CENTER></B>
+<P><BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 46.&nbsp;A assembléia para a escolha dos seis (6) primeiros Conselheiros efetivos e dos três (3) primeiros Conselheiros suplentes do C.F.B., prevista no item II do artigo 17, será presidida pelo Consultor Técnico do Ministério do Trabalho e Previdência Social ou, na sua falta, por funcionário designado pelo Titular daquela Secretaria de Estado e realizar-se-á de acôrdo com as instruções que forem expedidas pelo Ministro do Trabalho e Previdência Social, no prazo de sessenta (60) dias, contado da publicação dêste Regulamento. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 1º A assembléia de que trata êste artigo será constituída de delegados-eleitores, representantes das associações de classe, das Escolas Superiores de Biblioteconomia, eleitos, em assembléias das respectivas instituições, por voto secreto e segundo as formalidades estabelecidas para a escolha de suas diretorias ou órgãos dirigentes. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 2º Cada associação de Bibliotecário indicará um delegado-eleitor, que deverá ser, obrigatòriamente, sócio efetivo e no pleno gôzo de seus direitos sociais, assim como possuidor de diploma de bibliotecário. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 3º Cada Escola ao Curso superior de Biblioteconomia se fará representar por um delegado-eleitor, professor em exercício, eleito pela respectiva congregação. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 4º Só poderá ser eleito, na assembléia a que se refere êste artigo, para exercer o mandato de Conselheiro federal do C.F.B., o profissional que preencha a condição estabelecida no item I ou II do artigo 3º do presente Regulamento. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 5º As Associações de Bibliotecários, para obterem o direito de representação na assembléia a que se refere êste artigo, deverão, dentro do prazo de noventa (90) dias, contado da publicação do presente Regulamento, providenciar o seu registro prévio perante a autoridade do Ministério do Trabalho e Previdência Social, mencionada neste artigo, mediante a apresentação de seus Estatutos e demais documentos julgados necessários. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 47.&nbsp;Os seis (6) Conselheiros federais do C.F.B., a que se refere o item III do artigo 17, serão credenciados pelas Escolas Superiores de Biblioteconomia respectivas, junto à autoridade do Ministério do Trabalho e Previdência Social, referida no artigo anterior. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. </I>O C.F.B. realizará, em sua primeira sessão, o sorteio dos Conselheiros federais de que trata o item III do artigo 17 e que deverão exercer o mandato por três (3) anos. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 48.&nbsp;Os Conselheiros federais efetivos do C.F.B., eleitos na forma dos artigos 46 e 47, em sessão presidida pela autoridade do Ministério do Trabalho e Previdência Social, mencionada no artigo 46, escolherão, dentre êles, os três nomes que constituirão a lista tríplice a ser submetida ao Presidente da República, para nomeação do primeiro Presidente da C.F.B. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 49.&nbsp;Até que se efetive a mudança de todo o Ministério do Trabalho e Previdência Social para o Distrito Federal, a sede Provisória do C.F.B. será determinada mediante portaria do Titular daquele Pasta. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. </I>Caberá ao Ministro do Trabalho e Previdência Social, mediante requisição do Presidente do C.F.B., ordenar o fornecimento de pessoal e material necessário à implantação dos respectivos serviços. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 50.&nbsp;Dentro do prazo de cento e vinte (120) dias, após a sua instalação, o C.F.B. expedirá os atos de composição e organização dos CRB., a que se refere o artigo 31 dêste Regulamento, e tomará as providências indispensáveis à eleição dos Conselheiros Regionais. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 51.&nbsp;Na execução dêste Regulamento, os casos omissos serão resolvidos pelo C.F.B. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 52.&nbsp;O presente Regulamento entrará em vigor na data de sua publicação, revogadas as disposições em contrário. </P>
+<P>Brasília, 16 de agôsto de 1965; 144º da Independência e 77º da República. </P>
+<P>H. CASTELLO BRANCO<BR>Flávio Lacerda <BR>Arnaldo Sussekind</P>
+						</div>
+					    
+				</div>
+				
+
+                                            <br>
+                                            <div class="rodapeTexto">
+                                                <div class="texto">
+                                                    Este texto não substitui o original publicado no Diário Oficial da União - Seção 1 de 19/08/1965
+                                                </div>
+                                            </div>
+
+					<br><br>
+					<div class="publicacoesTI">
+                                            <strong>Publicação:</strong>
+                                            <ul class="listaMarcada">
+                                                    <li>
+                                                        
+                                                        Diário Oficial da União - Seção 1
+                                                         - 19/8/1965, Página 8366       
+                                                        
+                                                        (Publicação Original)
+                                                        
+                                                    </li>
+                                                    <li>
+                                                        
+                                                        Coleção de Leis do Brasil
+                                                         - 1965, Página 169 
+                                                        Vol. 6          
+                                                        (Publicação Original)
+                                                        
+                                                    </li>
+                                            </ul>
+					</div>
+
+
+
+			</div> <!-- content // -->
+		</div> <!-- documentContent // -->
+	</div> <!-- portal-content-wrapper // -->
+</div> <!-- portal-column-content // --> 
+
+<!-- JS do portal-tema: necessário para o botão de compartilhamento -->
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/vendor-bundle.js"></script>
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/camara-bundle.js"></script>
+
+</div></div>
+<div class="js-mmenu-container">
+      
+
+      
+      
+
+      
+
+      <footer role="contentinfo" class="rodape-portal">
+        <!-- Coloque aqui o endere&#231;o e demais informa&#231;&#245;es de assinatura -->
+        <address class="rodape-portal-info">
+          <div class="container">
+            <div class="rodape-portal-info__nome">
+              <p>
+                <strong id="legislaturaRodape">57ª Legislatura - 4ª Sessão Legislativa Ordinária</strong>
+              </p>
+            </div>
+
+            <div class="l-rodape-info">
+              <div class="l-rodape-info__local rodape-portal-info__texto">
+                <span class="rodape-info">Câmara dos Deputados - Palácio do Congresso Nacional - Praça
+                  dos Três Poderes</span>
+                <span class="rodape-info">Brasília - DF - Brasil - CEP 70160-900</span>
+                <span class="rodape-info"><span class="rodape-info__destaque">CNPJ:</span>
+                  00.530.352/0001-59</span>
+              </div>
+
+              <div class="l-rodape-info__telefones rodape-portal-info__texto">
+                <ul class="list-unstyled" aria-label="Número para contato e horário de atendimento">
+                  <li>
+                    <span class="rodape-info__destaque">Disque-Câmara:</span>
+                    <a href="tel:0800-0-619-619">0800-0-619-619</a>, das 8h às
+                    20h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento por WhatsApp:</span>
+                    <a href="https://wa.me//556132160000?text">(61) 3216-0000</a>, das 8h às 19h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento presencial:</span>
+                    das 9h às 19h
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="acesso-provedor text-right">
+              <a title="Autenticar-se no site" href="/login_form">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </address>
+        <!-- Coloque aqui a lista de redes sociais da C&#226;mara -->
+        <div class="rodape-portal-links rodape-portal-links--redes-sociais">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Câmara nas redes sociais">
+              <li class="rodape-portal-links__item">
+                <a href="https://whatsapp.com/channel/0029Va2fexI3gvWgfMs6Fv31" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--whatsapp" aria-hidden="true"></span>
+                  <span class="sr-only">Whatsapp</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://t.me/CamaradosDeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--telegram" aria-hidden="true"></span>
+                  <span class="sr-only">Telegram</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.facebook.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--facebook" aria-hidden="true"></span>
+                  <span class="sr-only">Facebook</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://twitter.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--twitter" aria-hidden="true"></span>
+                  <span class="sr-only">X</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.youtube.com/channel/UC-ZkSRh-7UEuwXJQ9UMCFJA" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--youtube" aria-hidden="true"></span>
+                  <span class="sr-only">Youtube</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://tiktok.com/@camaradosdeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--tiktok" aria-hidden="true"></span>
+                  <span class="sr-only">Tiktok</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.instagram.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--instagram" aria-hidden="true"></span>
+                  <span class="sr-only">Instagram</span>
+                </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://www.threads.com/@camaradosdeputados" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--threads" aria-hidden="true"></span>
+                      <span class="sr-only">Threads</span>
+                  </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://bsky.app/profile/camara.leg.br" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--bluesky" aria-hidden="true"></span>
+                      <span class="sr-only">Bluesky</span>
+                  </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Coloque aqui a lista de links de apoio do rodap&#233; -->
+        <div class="rodape-portal-links rodape-portal-links--apoio">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Links de apoio">
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/sobre-o-portal" class="rodape-portal-links__link">Sobre o portal</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/termo-de-uso-e-politica-de-privacidade" class="rodape-portal-links__link">Termos de uso</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/aplicativos/" class="rodape-portal-links__link">Aplicativos</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.camara.leg.br/extranet" class="rodape-portal-links__link">Extranet</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+
+      <div class="barra-carregando" style="display: none">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Carregando</h5>
+            </div>
+            <div class="modal-body">
+              <p>Por favor, aguarde.</p>
+              <div class="progress">
+                <div class="progress-bar progress-bar-striped active" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="width: 100%">
+                  <span class="sr-only"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

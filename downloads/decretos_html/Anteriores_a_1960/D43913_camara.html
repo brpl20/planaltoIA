@@ -1,0 +1,1753 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-br" xml:lang="pt-br">
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="apple-itunes-app" content="app-id=1049343067" />
+    <meta name="google-play-app" content="app-id=br.leg.camara.infolegmovel" />
+    <script>
+      (function () {
+        let initialized = false;
+        let loading = false;
+
+        function ensureBody(callback) {
+          if (document.body) {
+            callback();
+          } else {
+            setTimeout(() => ensureBody(callback), 50);
+          }
+        }
+
+        function loadScript() {
+          if (loading || window.VLibras) return;
+          loading = true;
+
+          ensureBody(() => {
+            const s = document.createElement("script");
+            s.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+            s.onload = initVLibras;
+            document.body.appendChild(s);
+          });
+        }
+
+        function initVLibras() {
+          if (initialized || !window.VLibras) return;
+
+          ensureBody(() => {
+            if (!document.querySelector("[vw]")) {
+              const container = document.createElement("div");
+              container.innerHTML = `
+              <div vw class="enabled">
+                <div vw-access-button class="active"></div>
+                <div vw-plugin-wrapper>
+                  <div class="vw-plugin-top-wrapper"></div>
+                </div>
+              </div>
+            `;
+              document.body.appendChild(container);
+            }
+
+            (new window.VLibras.Widget(
+              "https://vlibras.gov.br/app",
+              "https://vlibras.gov.br/config/camara.json",
+            ),
+              $("body").append(
+                '<aside><div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div></aside>',
+              ));
+            initialized = true;
+
+            injectCSS();
+            if (!window.location.pathname.includes("/comissoes")) {
+              bindButton();
+            }
+          });
+        }
+
+        function injectCSS() {
+          if (document.getElementById("vlibras-style")) return;
+          const style = document.createElement("style");
+          style.id = "vlibras-style";
+          style.innerHTML = `
+          [vw-access-button] { display: none !important; }
+          div[vw] { z-index: 999999 !important; }
+        `;
+          document.head.appendChild(style);
+        }
+
+        function bindButton() {
+          const btn = document.getElementById("meu-botao-vlibras");
+          if (!btn) {
+            setTimeout(bindButton, 300);
+            return;
+          }
+
+          btn.onclick = function (e) {
+            e.preventDefault();
+            const original = document.querySelector("[vw-access-button]");
+            if (original) original.click();
+          };
+        }
+
+        // OBSERVA MUTA&#199;&#213;ES DO DOM (ESSENCIAL NO PLONE)
+        const observer = new MutationObserver(() => {
+          if (!document.querySelector("[vw]") && !initialized) {
+            loadScript();
+          }
+        });
+
+        observer.observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        });
+
+        window.addEventListener("load", loadScript);
+      })();
+    </script>
+
+    <title>Portal da Câmara dos Deputados</title>
+  <style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/member-cachekey-46bb2e0fc9968a457e63f356c0ff3900.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/portlets-cachekey-8a45f49b338591ae0c9c8a91f261dc78.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/deprecated-cachekey-32595b622b36f2eee9478f07796d4f67.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/resourceplone.app.discussion.stylesheetsdiscussion-cachekey-5b23f388acd88bdb65020b51a5a278fb.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/elements-cachekey-57e40a70bd8192a6f63782abff5c2748.css);</style><style type="text/css" media="all">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/ploneCustom-cachekey-7fb44e17264e070fccf4e31d9f2ada1c.css);</style><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/themecamara.leg.viradadigitalcsslibsbootstrap-datetimepicker.min-cachekey-ab2d257c1b49d2d194633e2ecb4564a2.css" /><link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" /><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/++theme++camara.leg.viradadigital/css/all.min.css" /><link rel="apple-touch-icon" sizes="180x180" href="https://www.camara.leg.br/tema/apple-touch-icon.png" /><link rel="icon" type="image/png" sizes="32x32" href="https://www.camara.leg.br/tema/favicon-32x32.png" /><link rel="icon" type="image/png" sizes="16x16" href="https://www.camara.leg.br/tema/favicon-16x16.png" /><link rel="manifest" href="https://www.camara.leg.br/tema/site.webmanifest" /><link rel="mask-icon" href="https://www.camara.leg.br/tema/safari-pinned-tab.svg" color="#009e49" /><link rel="search" href="http://www2.camara.leg.br/busca-geral" title="Buscar neste site" /><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/resourceplone.app.jquery-cachekey-3fa72abea58e1799bd3b0bc237335d45.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/styleswitcher-cachekey-9178d2d1bc80488214ac8d40a46c7bdf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/impressaoIframes-cachekey-7de901cf3c737563606c12fa53b7a321.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/GoogleAnalyticsTracker.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/kss-bbb-cachekey-df10a37e7aa4176c3b122c2e3b0ee128.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/inline_validation-cachekey-35d4d75a94cdb17b403a636871dd92cb.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsbootstrap.min-cachekey-c15df71e2ec454087fe4c4eab0ce9d3e.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment.min-cachekey-860514b918ea422f7e82fa48125015c4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment-pt-br-cachekey-0aafba4fb000126f1ed0f6701186de00.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsbootstrap-datetimepicker.min-cachekey-fac2884b384d9c99236b26d0746facc4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsjquery.maskedinput.min-cachekey-e2f8b2523378532cc132594675b6dc6f.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsacoes-tema-cachekey-a0084cf69f1785571a18f6a58a4986ac.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljscorrecoes-bootstrap-tema-cachekey-bd4c19550531506aa59d8b0aa7e8d6c5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitalvendorjquery.mmenu.all-cachekey-f0e297313e30d6b2b2c2588ef23b5ef2.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsvd_correcoes-cachekey-52a3614631388ad9e07bf35264bc73d5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsmmenu-correcoes-cachekey-8e45cc1e451978774afbfe2f5f1e95cf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsselecao-idioma-cachekey-998dbb210e1353a5d7f94011740ee16c.js"></script><meta name="msapplication-TileColor" content="#00a300" /><meta name="msapplication-TileImage" content="https://www.camara.leg.br/tema/mstile-144x144.png" /><meta name="theme-color" content="#009e49" /><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" /><link rel="canonical" href="" /><script type="text/javascript">
+          $("link[rel='canonical']").attr("href", window.location.href);
+        </script>
+
+
+
+
+
+
+
+<title>DECRETO Nº 43.913, DE 19 DE JUNHO DE 1958 - Publicação Original - Portal Câmara dos Deputados</title>
+
+<meta name="description" content="Publicação de Decreto: Aprova o Regulamento do Serviço de Assistência e Seguro Social dos Economiários. (SASSE)" />
+
+<!-- CSS do portal-tema: necessário para o botão de compartilhamento -->
+<link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" />
+
+<!-- Coloque aqui sua referência ao CSS local -->
+<link rel="stylesheet" type="text/css" href="../../../_css/legislacao-v1.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NRZN7V');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Coloque aqui seu javascript -->
+<!-- script type="text/javascript" src="caminho-e-nome-do-arquivo.js"></script -->
+
+</head>
+<body>
+    <header class="l-cabecalho-portal" role="banner" id="portal-header">
+        <ul aria-label="Acesso direto" class="acesso-direto">
+          <!-- Links para saltar diretamente para &#225;reas importantes da p&#225;gina accesskey 2 = conte&#250;do e 3 = navega&#231;&#227;o -->
+          <li>
+            <a class="acesso-direto__link" href="#main-content" accesskey="2">Ir ao conteúdo</a>
+          </li>
+          <li>
+            <a class="acesso-direto__link" href="#main-nav" accesskey="3">Ir à navegação principal</a>
+          </li>
+        </ul>
+
+        <!--[if lte IE 9]>
+          <p class="browserupgrade">
+            Voc&#234; est&#225; usando um navegador <strong>defasado</strong>. Por favor,
+            <a href="https://browsehappy.com/">atualize seu navegador</a> para
+            melhorar sua experi&#234;ncia e sua seguran&#231;a.
+          </p>
+        <![endif]-->
+
+        <div class="nav-top">
+          <div class="container nav-top--container">
+            <a href="https://www2.camara.leg.br" class="logo-camara" accesskey="1"><span class="sr-only">Página inicial</span></a>
+
+            <div class="nav-top__palacio"></div>
+
+            <div class="nav-top__menu-superior">
+              <ul aria-label="Ferramentas de apoio" class="links-apoio">
+                <li class="links-apoio__item links-apoio__item--vlibras">
+                  <a id="meu-botao-vlibras" href="javascript:void(0);">
+                    <span>
+                      <img src="https://www.camara.leg.br/tema/assets/images/ico-vlibras-branco.png" alt="Ativar VLibras" width="28px" height="30px" />
+                    </span>
+                  </a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--acessibilidade">
+                  <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--faleconosco">
+                  <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+                </li>
+              </ul>
+
+              <ul class="orgaos-parceiros" aria-label="Órgãos parceiros">
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--congresso">
+                  <a href="http://www.congressonacional.leg.br"><span>Congresso</span></a>
+                </li>
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--senado">
+                  <a href="http://www.senado.leg.br"><span>Senado</span></a>
+                </li>
+              </ul>
+
+              <div class="lista-idiomas">
+                <button class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                  <span class="botao-idioma-topo__sigla">PT</span>
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-right l-lista-idiomas" aria-label="Idioma">
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">English</span>
+                      <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                  </li>
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">Español</span>
+                      <span class="idioma-topo__sigla">ES</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="home-camara-menu">
+    <nav class="menu-global navbar navbar-expand-lg" role="navigation" aria-label="Navegação principal" id="menuglobal">
+      <div class="container menu-global--container">
+      
+
+        <a href="https://www.camara.leg.br" class="logo-camara" accesskey="1">
+          <span class="sr-only">Página inicial</span>
+        </a>
+
+      
+        
+        <!-- icone menu -->
+        <button class="menu-global--btnmenu navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarportal" aria-controls="navbarportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="menu-global--icon"></span>
+        </button>
+
+        <!-- icone busca -->
+        <button class="menu-global--btnsearch" type="button" data-toggle="collapse" data-target="#buscaportal" aria-controls="buscaportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="fa fa-search"></span>
+        </button>
+
+        <div class="navbar-collapse hidden-sm hidden-md hidden-xs" id="navbarportal">
+          <ul title="Navegação Principal" id="main-nav" class="navbar-nav">
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-temas nav-link dropdown-toggle" id="temas">Assuntos</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="temas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/agropecuaria">Agropecuária</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/cidades-e-transportes">Cidades e transportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/ciencia-tecnologia-e-comunicacoes">Ciência, tecnologia e comunicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/consumidor">Consumidor</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/direitos-humanos">Direitos humanos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/economia">Economia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/educacao-cultura-e-esportes">Educação, cultura e esportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/meio-ambiente-e-energia">Meio ambiente e energia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/politica-e-administracao-publica">Política e administração pública</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/relacoes-exteriores">Relações exteriores</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/saude">Saúde</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/seguranca">Segurança</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/trabalho-previdencia-e-assistencia">Trabalho, previdência e assistência</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-institucional nav-link dropdown-toggle" id="institucional">Institucional</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="institucional">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/agenda">Agenda</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/servicos-ao-cidadao">Serviços</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/estruturaadm/mesa/presidencia">Presidência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/biblioteca-e-publicacoes/">Biblioteca e publicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/escola-da-camara/">Escola da Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/papel-e-estrutura/">Papel e estrutura</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/historia-e-arquivo/">História e arquivo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/visiteacamara">Visite</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-deputados nav-link dropdown-toggle" id="deputados">Deputados</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="deputados">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/quem-sao">Quem são</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/liderancas-e-bancadas-partidarias">Lideranças e bancadas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/deputados/frentes-e-grupos-parlamentares">Frentes e grupos parlamentares</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-atvlegislativa nav-link dropdown-toggle" id="atvlegislativa">Atividade Legislativa</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="atvlegislativa">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/busca-portal/proposicoes/pesquisa-simplificada">Propostas legislativas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/plenario">Plenário</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comissoes">Comissões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/sessoesereunioes">Sessões e reuniões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/estudos-e-notas-tecnicas">Estudos legislativos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/orcamento-da-uniao">Orçamento da União</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/legislacao">Legislação</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/entenda-o-processo-legislativo/">Entenda o processo legislativo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/participe">Participe</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-comunicacao nav-link dropdown-toggle" id="comunicacao">Comunicação</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="comunicacao">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/noticias">Agência Câmara de Notícias</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/radio">Rádio Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/tv">TV Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/banco-imagens">Banco de Imagens</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assessoria-de-imprensa">Assessoria de Imprensa</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comprove">Comprove uma notícia</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-transprestcontas nav-link dropdown-toggle" id="transprestcontas">Transparência e prestação de contas</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="transprestcontas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/transparencia/">Transparência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/prestacao-de-contas">Prestação de contas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://dadosabertos.camara.leg.br/">Dados abertos</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+          </ul>
+          <div class="outras-opcoes-menu-usuario hidden-md hidden-lg">
+            <ul aria-label="Ferramentas de apoio" class="links-apoio links-apoio--menu-mobile">
+              <li class="links-apoio__item links-apoio__item--acessibilidade">
+                <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+              </li>
+              <li class="links-apoio__item links-apoio__item--faleconosco">
+                <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+              </li>
+            </ul>
+          </div>
+          <div class="lista-idiomas hidden-md hidden-lg">
+            <button id="botao-idioma-topo" class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                <span class="botao-idioma-topo__sigla">PT</span>
+            </button>
+        
+            <ul class="dropdown-menu-right l-lista-idiomas " aria-label="Idioma">
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">English</span>
+                        <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                </li>
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">Español</span>
+                        <span class="idioma-topo__sigla">ES</span>            
+                    </a>
+                </li>
+            </ul>
+        </div>
+        </div>
+
+
+        <div class="collapse box-search" id="buscaportal">
+          <form role="search" accesskey="4" class="box-search__busca form-inline" action="https://www.camara.leg.br/busca-geral">
+            <label for="termo" class="sr-only box-search__label">Pesquise no Portal da Câmara</label>
+            <input class="form-control box-search__campo" type="search" name="termo" id="termo" placeholder="Buscar" aria-label="Search" />
+          </form>
+        </div>
+      </div>
+    </nav>
+  </div>
+      </header>
+
+    <div class="breadcrumbs-marcacao">
+        <div class="container">
+            <nav aria-label="Onde estou">
+                <ol class="breadcrumb portal-breadcrumbs">
+                    <li class="breadcrumb-item"><a href="//www.camara.leg.br">Início</a></li>
+                    
+	<li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa'>Atividade Legislativa</a></li>
+    <li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa/legislacao'>Legislação</a></li>
+
+                    <li class="breadcrumb-item active" aria-current="page">Esta página</li>
+                </ol>
+            </nav>
+        </div>
+        
+        <div class="container-fluid p-0">
+            <div id="menu-secoes-internas" class="menu-secoes-internass">
+                <div id="portal-mainsection">
+                    <div class="l-identificacao-landing">
+                        <div class="container">
+                            <h1 class="titulo-landing">Legislação</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="marcacao-conteudo-portal" class="conteudo-portal container nopadding-right nopadding-left">
+        <div class="coluna-centro col-md-12">
+
+
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NRZN7V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div id="portal-column-content">
+	<div id="portal-content-wrapper">
+		<div class="documentContent">
+			<div id="content">
+	
+				<h2 class="documentFirstHeading">Legislação Informatizada - DECRETO Nº 43.913, DE 19 DE JUNHO DE 1958 - Publicação Original</h2>
+
+			<div class="g-contexto-compartilhamento g-contexto-compartilhamento--extendido g-impressao">
+				<!-- Elemento propositalmente vazio, preenchido pelo JS de compartilhamento do portal -->
+			</div>
+				<div class="vejaTambem">
+			    	<p>Veja também:</p>
+			    	<ul>
+                                            <li>  	
+                                                <a href="decreto-43913-19-junho-1958-383084-retificacao-50577-pe.html">Retificação</a>
+                                            </li>
+                                    <li>
+                                        <a href="decreto-43913-19-junho-1958-383084-norma-pe.html">Dados da Norma</a>
+                                    </li>
+                                </ul>
+			    </div>	
+                                
+
+					<h1>DECRETO Nº 43.913, DE 19 DE JUNHO DE 1958</h1>
+				
+				<div class="textoNorma">
+				
+						<p class="ementa">
+							Aprova o Regulamento do Serviço de Assistência e Seguro Social dos Economiários. (SASSE)<BR>
+						</p>
+				
+						<div class="texto">
+							
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;O PRESIDENTE DA REPÚBLICA, usando da 
+atribuição que lhe confere o artigo 87, nº I, da Constituição, e tendo em vista 
+o art. 14 da Lei nº 3.149, de 21 de maio de 1957, decreta:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 1º Fica aprovado o Regulamento do 
+Serviço de Assistência e Seguro Social dos Economiários (S.A.S.S.E.), que com 
+êste baixa, assinado pelo Ministro de Estado dos Negócios da Fazenda.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 2º Êste decreto entrará em vigor 
+na data de sua publicação, revogadas as disposições em contrário.</P>
+<P align=justify>Rio de Janeiro, em 19 de junho de 1958; 137º da Independência e 
+70º da República.</P>
+<P align=justify>Juscelino kubitschek<BR>José Maria Alkmim</P>
+<P align=center><B>REGULAMENTO DO SERVIÇO DE ASSISTÊNCIA E SEGURO SOCIAL DOS 
+ECONOMIÁRIOS (S.A.S.S.E.)</B></P>
+<P align=center><B>CAPÍTULO I</B></P>
+<P align=center><I>Da Denominação Sede e Finalidade</I></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 1º O Serviço de Assistência 
+e Seguro Social dos Economiários, criado pela Lei nº 3.149, de 21 de maio de 
+1957, com personalidade jurídica, autonomia administrativa e patrimônio próprio, 
+fiscalizado pelo Ministério da Fazenda, tem sua sede e fôro na Capital da 
+República e é regido pelas disposições da referida Lei, na forma do presente 
+Regulamento.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 2º O S.A.S.S.E. tem por 
+finalidade precípua, obedecendo os princípios da descentralização, conceder os 
+seguintes benefícios obrigatórios:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) aposentadoria;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) pensão;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) assistência médica especializada, 
+odontológica, cirúrgica, hospitalar e de laboratório;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) auxílio-maternidade e créche;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) medicamentos com redução nos 
+preços;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;f) auxílio-enfermidade, quando o 
+Conselho Superior e as Caixas Econômicas o deixem de prestar diretamente;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;g) pensão para o beneficiáio, em caso 
+de cumprimento de pena;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;h) seguro em grupo; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;i) assistência jurídica.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Poderá, ainda, o 
+S.A.S.S.E. conceder benefícios facultativos relativos a seguros destinados a 
+cobrir riscos sociais ou reforçar a concessão dos benefícios obrigatórios, 
+mediante contribuições suplementares.</P>
+<P align=center><B>CAPÍTULO II</B></P>
+<P align=center><I>Dos Associados</I></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 3º Nenhum servidor do 
+Conselho Superior e de Caixas Econômicas Federais poderá, a partir de 23 de maio 
+de 1957, ser admitido no S.A.S.S.E. sem provar ter menos de 36 (trinta e seis) 
+anos de idade e haja sido julgado apto em inspeção de saúde por junta médica 
+indicada pela sua administração.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. A inspeção de saúde 
+será dispensada se o candidato, ao ser admitido no Conselho Superior e nas 
+Caixas Econômicas Federais houver sido inspecionado e aprovado por junta médica 
+daquelas Instituições a serviço do S.A.S.S.E.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 4º São associados 
+facultativos do S.A.S.S.E. os Diretores do Conselho Superior e das Caixas 
+Econômicas Federais, os funcionários das Caixas Econômicas Estaduais, 
+independentemente dos requisitos de idade e de saúde, dêste que fiquem sujeitos 
+a um período de carência de 5 (cinco) anos para os efeitos de benefícios de 
+aposentadoria e pensão, e requeiram suas inscrições dentro do prazo de 60 
+(sessenta) dias contados da publicação do presente Regulamento.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Findo o prazo acima 
+fixado, sòmente poderão ingressar no S.A.S.S.E., como associados facultativos, 
+os Diretores do Conselho Superior e das Caixas Econômicas Federais e os 
+servidores das Caixas Econômicas Estaduais que requererem as suas inscrições 
+dentro do prazo de 60 (sessenta) dias a partir da data em que forem admitidos 
+nas respectivas instituições.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 5º Aos Diretores dos 
+Conselhos Superior e Administrativos das Caixas Econômicas Federais que, na data 
+da Lei nº 3.149, de 21 de maio de 1957, exerciam atividade nas mesmas 
+instituições, uma vez verificadas as condições da aposentadoria antes de haverem 
+sido pagas 60 (sessenta) contribuições, das referidas no artigo 48, letras 
+<I>a</I> e <I>b</I>, dêste Regulamento, será concedida aposentadoria pelo 
+S.A.S.S.E., ficando as respectivas instituições a que servirem obrigadas a 
+recolher, de uma só vez, as que forem necessárias para completar aquêle 
+total.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Igual recolhimento 
+deverá ser feito para concessão de pensão aos beneficiários do associado, 
+previsto neste artigo, que vier a falecer sem que haja recolhido um qüinqüenio 
+de contribuição.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 6º O associado obrigatório 
+ou facultativo que ficar desempregado, poderá continuar a contribuir para o 
+S.A.S.S.E., com direito aos benefícios e vantagens pelo mesmo concedidos.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. A faculdade prevista 
+neste artigo é extensiva ao associado suspenso, ou licenciado sem 
+vencimentos.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 7º O pagamento das 
+contribuições do associado que estiver nas condições previstas no artigo 
+anterior compreenderá sua cota e a que seria devida pela Instituição a que 
+servia e será efetuada no S.A.S.S.E. mensalmente, até o dia 10 (dez) do mês 
+subsequente ao vencido.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 8º Perderá, para todos os 
+efeitos, a qualidade de associado do S.A.S.S.E. aquêle que interromper o 
+pagamento de suas contribuições, por mais de 6 (seis) meses.</P>
+<P align=center><B>SEÇÃO I</B></P>
+<P align=center><I>Da Inscrição dos Associados</I></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 9º A inscrição do associado 
+obrigatório dependerá do preenchimento das seguintes condições:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) certidão de nascimento comprovando 
+ter menos de 36 (trinta e seis) anos de idade; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) exame médico;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. O candidato que fôr 
+impugnado no exame médico a que se refere êste artigo não poderá ser inscrito, 
+devendo essa impugnação ser imediatamente comunicada pelo S.A.S.S.E. à 
+respectiva Instituição.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 10 A inscrição do associado 
+facultativo, de que trata o artigo 4º, far-se-á a seu requerimento, acompanhado 
+de declaração favorável da Instituição a que serve, com indicação dos 
+respectivos vencimentos.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 11. A contribuição do 
+associado facultativo corresponderá a uma percentagem igual à que estiver em 
+vigor para os associados obrigatórios.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 12. O recolhimento da 
+contribuição dos associados facultativos será feito mensalmente pelas 
+Instituições a que servirem, juntamente com as cotas que a estas competem, nos 
+têrmos do art. 4º item <I>b</I>, da Lei nº 3.149, de 21 de maio de 1957.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 13. O S.A.S.S.E. fornecerá 
+ao associado inscrito uma caderneta de identificação que deverá ser apresentada 
+para efeito de concessão de qualquer benefício ou assistência.</P>
+<P align=center><B>SEÇÃO II</B></P>
+<P align=center><I>Dos Beneficiários</I></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 14. O associado fará sua 
+inscrição juntamente com a dos seus beneficiários.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 15. São considerados 
+beneficiários do associado, para os efeitos de assistência:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) mulher;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) o marido inválido;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) os filhos de qualquer, condição, 
+menores de 21 (vinte e um) anos; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) filho e pai inválidos e a mãe, êsses 
+desde que dependam econômicamente do associado.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 16. A inscrição dos 
+beneficiários será feita mediante a apresentação de documentos comprovativos, 
+sendo fornecido aos mesmos "cartão de inscrição".</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 17. As alterações 
+supervenientes relativas aos beneficiários inscritos, bem como a existência de 
+novos beneficiários, serão requeridas, por escrito, acompanhadas dos respectivos 
+documentos comprovativos, para as devidas averbações.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 18. Enquanto não estiver 
+feita a comprovação das declarações relativas aos beneficiários, não poderão 
+êstes receber qualquer benefício ou assistência.</P>
+<P align=center><B>CAPÍTULO III</B></P>
+<P align=center><I>Dos Benefícios</I></P>
+<P align=center><B>Seção I</B></P>
+<P align=center><I>Da Aposentadoria</I></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 19. O S.A.S.S.E. concederá 
+aos seus associados aposentadoria, por invalidez, por tempo de serviço e por 
+limite de idade.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 20. O associado será 
+aposentado por invalidez, se após o gôzo de 24 (vinte e quatro) meses de licença 
+concedida pelo Conselho Superior ou pelas Caixas Econômicas, fôr considerado 
+pelo S.A.S.S.E. inválido para o serviço.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Será aposentado antes 
+de decorrido aquêle prazo, o associado que fôr julgado incapaz 
+definitivamente.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 21. O associado inválido 
+será aposentado com os vencimentos integrais, se contar mais de 30 (trinta) anos 
+de serviço.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 22. O associado que não 
+contar mais de 30 (trinta) anos de serviço, será aposentado com os vencimentos 
+proporcionais ao tempo de serviço, na razão de um-trinta-avos por ano, nunca 
+inferiores, porém, a um terço dos vencimentos.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 23 O associado que contar 
+mais de 35 (trinta e cinco) anos de serviço será aposentado, a seu pedido, com 
+as seguintes vantagens:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) proventos correspondentes ao 
+vencimento da classe imediatamente superior;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) proventos aumentados de 20% (vinte 
+por cento) quando ocupante da última classe da respectiva carreira;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) vantagem da alínea <I>b</I> quando 
+ocupante de cargo isolado, se tiver permanecido no mesmo durante 3 (três) 
+anos;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) vantagens da comissão ou função 
+gratificada em cujo exercício se achar, desde que abranja, sem interrupção, os 5 
+(cinco) anos anteriores;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) vantagens da alínea <I>d</I> no caso 
+de ter exercido cargo em comissão ou função gratificada num período de 10 (dez) 
+anos consecutivos ou não, mesmo que, ao apresentar-se, esteja fora daquêle 
+exercício.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. A aplicação do regime 
+estabelecido nas alíneas <I>a</I>, <I>b</I> e <I>c</I> exclui o gôzo do direito 
+conferido pelas alíneas <I>d</I> e <I>e</I>, salvo o direito de opção.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 24. O associado será 
+aposentado compulsòriamente quando atingir 70 (setenta) anos de idade.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 25 A concessão da 
+aposentadoria por invalidez depende, obrigatòriamente, de inspeção médica do 
+S.A.S.S.E. e aprovada pela sua administração, devendo, em seguida, os Conselhos 
+Superior e Administrativos baixarem o respectivo ato.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 26. A aposentadoria por 
+tempo de serviço dependerá dos comprovantes encaminhados pelo Conselho Superior 
+e Caixas Econômicas, ao S.A.S.S.E.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 27. O S.A.S.S.E. mandará 
+submeter a exames médicos o associado em gôzo de benefício ou o pensionista 
+inválido para verificação da persistência da incapacidade, cancelando os 
+benefícios daqueles que forem julgados capazes.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. O associado aposentado 
+que não se submeter ao exame médico quando convocado, deixará de receber, até o 
+seu atendimento, os proventos de aposentadoria, sem prejuízo das penalidades 
+previstas na Lei nº 1.711, de 28 de outubro de 152.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 28. O associado será 
+aposentado com vencimento ou remuneração integral quando acometido de 
+tuberculose ativa, alienação mental, neoplasia malígna, cegueira, lepra, 
+paralisia, cardiopatia grave e outras moléstias que a lei indicar.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Com as mesmas 
+vantagens será aposentado o associado invalidado em consequência de acidente no 
+exercício de suas atribuições ou em virtude de doença profissional.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 29. A revisão do provento 
+da inatividade será feita de acôrdo com o artigo 182 da Lei nº 1.711, de 28 de 
+outubro de 1952.</P>
+<P align=center><B>SEÇÃO II</B></P>
+<P align=center><I>Das Pensões</I></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 30. Por falecimento do 
+associado, será concedida aos seus beneficiários, devidamente inscritos, no 
+S.A.S.S.E. uma pensão mensal não inferior a 60% (sessenta por cento) dos 
+respectivos vencimentos.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 31. Para os efeitos da 
+pensão, são considerados beneficiários na ordem das alíneas seguintes:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) a mulher, ou marido inválido ou 
+maior de 70 (setenta) anos;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) filho ou enteado de qualquer 
+condição;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) mãe ou pai inválido, no caso do 
+associado ser solteiro ou viúvo sem filhos; o</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) na falta dos beneficiários 
+constantes das alíneas anteriores, o associado poderá indicar livremente 
+qualquer pessoa.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 1º No caso da alínea <I>a</I> a 
+importância da pensão será dividida em duas partes iguais: uma caberá à viúva, 
+ou ao viúvo inválido e a outra, rateada igualmente entre os filhos do associado. 
+Não ocorrendo essa hipótese, a pensão caberá à viúva, ou ao viúvo inválido.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 2º Os beneficiários compreendidos nas 
+alíneas <I>b</I>, <I>c</I> e <I>d</I>, só terão direito à pensão desde que 
+dependentes econômicamente do associado falecido.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 32. O direito à pensão 
+extingue-se:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) por morte do beneficiário;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) pelo casamento, para os 
+beneficiários do sexo feminino;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) para os filhos ou enteados do sexo 
+masculino quando completarem 18 (dezoito) anos;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) para os filhos ou enteados do sexo 
+feminino quando solteiros atingirem a 21 (vinte e um) anos; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) para os beneficiários inválidos 
+quando cessar essa condição.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 33. Por falecimento da 
+viúva ou viúvo inválido a cota reverterá, em partes iguais, aos filhos 
+beneficiários.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 34. Poderá a cota dos 
+filhos beneficiários reverter à viúva ou viúvo inválido se a situação 
+econômico-financeira do S.A.S.S.E. o permitir, e por decisão da Comissão 
+Deliberativa.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 35. Para os efeitos da 
+concessão ou extinção da pensão, a invalidez de dependente deverá ser verificada 
+por meio de exame médico do S.A.S.S.E.</P>
+<P align=center><B>SEÇÃO III</B></P>
+<P align=center><I>Dos Outros Benefícios</I></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 36. Na aplicação de 10% 
+(dez por cento) da receita do S.A.S.S.E., a que se refere o artigo 10, parágrafo 
+único, da Lei nº 3.149, de 21 de maio de 1957, deverá ser observada a seguinte 
+distribuição:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;- 75% (setenta e cinco por cento) 
+gratuita - parcialmente remunerada - totalmente remunerada ao preço do 
+custo.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;- 20% (vinte por cento) auxílio; em 
+importância fixa - em percentagem do salário; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;- 5% (cinco por cento) - financiamento 
+entre 10% (dez por cento) e 40% (quarenta por cento).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 37. As bases dos benefícios 
+obrigatórios, com exceção dos previstos nas letras <I>a</I> e <I>b</I> do artigo 
+2º, serão estabelecidas de acôrdo com as possibilidades financeiras do 
+S.A.S.S.E.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 38. Os associados e seus 
+beneficiários terão direito à assistência médica, especializada, odontológica, 
+cirúrgica e hospitalar.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Essas assistências 
+poderão ser integrais se as possibilidades econômicas do S.A.S.S.E. 
+permitirem.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 39. Na hipótese de não 
+poder o associado pagar a diferença entre o auxílio recebido e o custo da 
+assistência, deverá o S.A.S.S.E. completá-la mediante garantia de desconto em 
+sua fôlha de vencimentos, em prestações mensais nunca superiores a 10% (dez por 
+cento) da importância daquela diferença.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 40. O S.A.S.S.E. poderá 
+utilizar-se do Serviço de Assistência Médico-Domiciliar de Urgência da 
+Previdência Social (SAMDU) ou de outras comunidades do serviço, sempre que fôr 
+conveniente à melhor prestação da referida assistência aos seus associados.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 41. O associado terá 
+direito à assistência no local de sua inscrição ou do exercício de suas funções 
+na instituição a que servir.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Será também, 
+excepcionalmente, atendido, bem como os seus beneficiários em outros locais onde 
+existir assistência do S.A.S.S.E. e de acôrdo com instruções de sua 
+administração.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 42. Será concedido ao 
+associado um auxílio-maternidade, fixado de acôrdo com as possibilidades 
+econômicas do S.A.S.S.E.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 43. O S.A.S.S.E. deverá 
+organizar no Conselho Superior e nas Caixas Econômicas Federais um serviço de 
+créche.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 44. À família do associado 
+será concedido, a título de funeral, um mês de proventos integrais, que deverá 
+ser pago imediatamente pelo S.A.S.S.E., mediante apresentação da certidão de 
+óbito.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. O S.A.S.S.E, na falta 
+de qualquer pessoa mencionada neste artigo, se incumbirá do funeral do 
+associado.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 45. O S.A.S.S.E. concederá 
+aos seus associados um auxílio-enfermidade representado por tratamento médico 
+especializado ou assistência farmacêutica, enquanto o seu serviço médico julgar 
+necessário.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 46. Será prestado pelo 
+S.A.S.S.E. ao associado impossibilitado econômicamente de contratar advogado, 
+assistência judiciária.</P>
+<P align=center><B>CAPÍTULO IV</B></P>
+<P align=center><I>Das Fontes de Receita</I></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 47. A receita do S.A.S.S.E. 
+constituir-se-á pelas contribuições e rendas seguintes:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) uma constituição dos seus 
+associados, fixada anualmente, variável de 5% (cinco por cento) a 8% (oito por 
+cento) sôbre os vencimentos mensais;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) uma contribuição do Conselho 
+Superior e das Caixas Econômicas Federais, correspondentes a percentagem de 12% 
+(doze por cento) sôbre os vencimentos de seus servidores;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) uma contribuição referente à atual 
+cota de previdência que recairá sôbre os juros superiores a Cr$250,00 (duzentos 
+e cinqüenta cruzeiros), pagos ou creditados pelas Caixas Econômicas Federais e 
+Estaduais nas contas do depósito e recolhidos semestralmente no S.A.S.S.E.;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) doações e legados;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) rendas produzidas pela aplicação dos 
+fundos do S.A.S.S.E.;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;f) rendimentos provenientes das 
+operações de seguros privados gerais; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;g) contribuição especial para o seguro 
+em grupo previsto no art. 8º, letra <I>h</I>, da Lei nº 3.149, de 21 de maio de 
+1957, sôbre os vencimentos mensais dos seus associados.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 48. A cota de previdência a 
+que se refere a alínea <I>c</I>, do artigo anterior, será creditada em conta 
+corrente pelas Caixas Econômicas ao S.A.S.S.E. até 120 (cento e vinte) dias 
+depois de encerrado e aprovado pelos Conselhos Administrativos os respectivos 
+balanços semestrais, na forma do que dispõe o artigo 52.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 49. O Conselho Superior e 
+as Caixas Econômicas Federais e Estaduais serão obrigados a descontar 
+mensalmente, nas fôlhas de pagamento de seus servidores, associados do 
+S.A.S.S.E., as contribuições previstas na alínea a do artigo 47, e a fazer o 
+respectivo recolhimento, bem como o das suas próprias até o dia 10 (dez) do mês 
+seguinte, de conformidade com o disposto no artigo 52.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 50. Considera-se 
+"vencimento" para fins do presente Regulamento, a importância efetivamente 
+percebida, durante o mês, correspondendo ordenado, adicionais, função 
+gratificada ou comissão, computando-se, ainda, para os Diretores do Conselho 
+Superior e das Caixas Econômicas Federais, a cota de presença.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 51. As contribuições dos 
+associados aposentados serão descontadas pelo S.A.S.S.E. no ato do pagamento dos 
+seus proventos e calculadas sôbre os mesmos.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 52. Tôdas as importâncias 
+arrecadadas em favor da S.A.S.S.E. serão, nos prazos estabelecidos, 
+obrigatoriamente depositadas nas Caixas Econômicas Federais em conta especial 
+aberta em seu nome.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 53. As quantias devidas ao 
+S.A.S.S.E. e não recolhidas na data própria, vencerão os juros de 1% (um por 
+cento) ao mês, independente de qualquer interpelação ou aviso.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 54. A receita do S.A.S.S.E. 
+em caso algum terá aplicação diversa da estabelecida no presente 
+Regulamento.</P>
+<P align=center><B>CAPÍTULO V</B></P>
+<P align=center><I>Da Aplicação da Receita</I></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 55. As importâncias 
+arrecadadas em favor do S.A.S.S.E. serão aplicadas de preferência:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) no financiamento de casas de moradia 
+do associado, que não seja proprietário de imóvel na respectiva jurisdição;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) na liberação dedívida hipotecária 
+contraída para o fim da letra anterior;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) na ampliação de imóvel do 
+associado;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) em empréstimos mediante consignação 
+em fôlha;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) em outras formas de assistências 
+econômicas aos associados, estabelecidas de acôrdo com as possibilidades 
+financeiras do S.A.S.S.E.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. A taxa média de juros 
+dessas aplicações não poderá ser inferior à que sirva de base à avaliação 
+atuarial acrescida de 1% (um por cento) ao ano.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 56. Será obrigatória a 
+aplicação de pelo menos 50% (cinqüenta por cento) das contribuições do 
+S.A.S.S.E. na cidade onde estas se originam.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 57. Os planos gerais de 
+aplicação serão submetidos pelo Presidente à Comissão Deliberativa, tendo em 
+vista:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) o interêsse social;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) a segurança e melhor remuneração de 
+capital; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) as condições locais de cada 
+Delegacia Regional.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 58. O associado que provar 
+sua habilitação de casamento será preferencialmente atendido na concessão de 
+empréstimos em bases assistências, quanto a juros e prazo.</P>
+<P align=center><B>CAPÍTULO VI</B></P>
+<P align=center><I>Do Seguro Privado</I></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 59. Ao S.A.S.S.E. é 
+facultado operar em seguros privado e geral com os servidores do Conselho 
+Superior e das Caixas Econômicas e seus mutuários.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 60. As operações de seguro 
+privado obedecerão ao seguinte plano:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;I - Ramo vida.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;II - Ramos Gerais.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 61. No ramo vida essas 
+operações poderão abranger:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) seguro de renda imobiliária para 
+liquidação ou redução em caso de morte, do saldo devedor que onere o imóvel;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) seguro ordinário de vida, de 
+importância pagável pela morte de segurado, com prêmios devidos durante a vida 
+de segurado;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) seguro dotal, de importância pagável 
+em caso de morte, ou ainda, ao próprio segurado se sobreviver ao prazo 
+estipulado no contrato, com prêmios devidos em prazo igual;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) seguro de educação em moldes que 
+atendam às necessidades escolares dos beneficiários;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) seguro em grupo, efetuado no plano 
+temporário por um ano, renovável ao fim de cada período, não podendo ser 
+estabelecido prêmio por prazo maior;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;f) seguro de renda para liquidação de 
+empréstimos feito com garantia de consignação em fôlha; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;g) quaisquer combinações de seguro 
+sôbre a vida que interessem à coletividade.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 62. As condições gerais dos 
+seguros de vida constarão das respectivas apólices.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 63. No ramo de seguros 
+privados gerais as operações poderão abranger:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) Ramo fogo, sôbre os danos materiais 
+causados por incêndio, raio e suas conseqüências, devendo obedecer às condições 
+e cláusula estabelecidas na Tarifa de Seguro Incêndio do Brasil.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) Ramo Acidentes de Trabalho cobrindo 
+os danosprovenientes dos riscos a que será submetida a pessoa humana durante a 
+execução de seu trabalho como empregado, tais como: morte, incapacidade 
+permanente parcial, incapacidade temporária e total, incapacidade temporária e 
+parcial.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) Ramo Acidentes Pessoais, de 
+importância pagável ao segurado ou beneficiário de seguro, em virtude de vir a 
+sofrer acidente que lhe produza a morte ou invalidez permanente, parcial ou 
+total.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) Ramo Morbidez - Hospitalar - garante 
+o reembôlso total ou parcial das despesas médicas, cirúrgicas, de hospitalização 
+e farmacêuticas, realizadas pelo segurado.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) Ramo Fidelidade, tendo em vista 
+garantir o desempenho de funções de exatores.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 64. O S.A.S.S.E. poderá 
+operar em outras modalidades de seguros privados, mediante proposta do 
+Presidente à aprovação da Comissão Deliberativa.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 65. O Presidente do 
+S.A.S.S.E. baixará instruções específicas disciplinando cada tipo de operação de 
+seguro privado, ouvida a Comissão Deliberativa.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 66. Fica o S.A.S.S.E. 
+autorizado a ressegurar os seus excedentes no Instituto de Resseguros do Brasil, 
+atendendo sempre as suas características técnicas e econômico-financeiras.</P>
+<P align=center><B>CAPÍTULO VII</B></P>
+<P align=center><I>Da Aplicação dos Fundos</I></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 67. Os fundos do S.A.S.S.E. 
+serão aplicados de acôrdo com as instruções e normas do Serviço Atuarial do 
+Ministério do Trabalho, Indústria e Comércio e de processarão obrigatóriamente, 
+sem ônus para o S.A.S.S.E., por meio dos serviços técnicos especializados do 
+Conselho Superior e das Caixas Econômicas Federais.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 68. Não terão aplicação 
+diversas da estabelecida neste Capítulo, sendo nulos de pleno direito, os atos 
+que violarem êste preceito ficando seus autores sujeitos às sanções cominadas na 
+legislação vigente.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 69. O S.A.S.S.E. aplicará, 
+obrigatóriamente, os seus fundos em:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) garantia real; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) títulos de responsabilidade da 
+União.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. A aquisição dêstes 
+títulos far-se-á em Bôlsa por intermédio de corretor oficial.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 70. Os bens patrimoniais do 
+S.A.S.S.E. só poderão ser alienados ou gravados com quaisquer ônus mediante 
+prévia autorização do Ministério da Fazenda, sob pena de nulidade de ato assim 
+praticado, sem prejuízo da responsabilidade civil e criminal de que autorizar ou 
+efetuar a transação.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. A alienação de imóveis 
+construídos ou adquiridos na residência dos associados do S.A.S.S.E. independerá 
+dessa autorização.</P>
+<P align=center><B>CAPÍTULO VIII</B></P>
+<P align=center><I>Da Gestão Financeira</I></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 71. O regime financeiro 
+será o da repartição de capital de cobertura, no qual são constituídas as 
+reservas dos benefícios concedidos, calculando-se inicialmente a taxa de juros 
+anual de 6% (seis por cento).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 72. O S.A.S.S.E. fixará 
+anualmente a contribuição obrigatória prevista no artigo 4º,letra <I>a</I>, da 
+Lei nº 3.149, de 21 de maio de 1957, com base nos estudos atuariais que mandar 
+processar.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 73. A administração do 
+S.A.S.S.E., até o dia 1º de outubro de cada ano, organizará o orçamento para o 
+exercício seguinte, consignando-se obrigatóriamente:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) previsões relativas às receitas a 
+arrecadar, aos benefícios e às outras despesas de caráter obrigatório por fôrça 
+da lei ou dêste Regulamento;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) as dotações para as despesas 
+administrativas e saldos de débitos de consignantes falecidos;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) as estatísticas das depreciações e 
+de outros fatos significativos do resultado do exercício;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) dotações para o Conselho Superior e 
+para cada Caixa Ecocômica Federal, constituíndo uma verba para cada grupo, 
+abrangendo a Delegacia Regional e respectivas Agências.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 74. As Delegacias Regionais 
+deverão remeter para a Presidência, até o dia 30 (trinta) de julho as previsões 
+da receita e da despesa do ano seguinte.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 75. O orçamento será 
+enviado a Comissão Deliberativa, nos primeiros dias de novembro, para a devida 
+aprovação, havendo-se como aprovação no caso de falta de comunicação em 
+contrário até o dia 15 (quinze) de dezembro.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 76. O S.A.S.S.E. remeterá 
+anualmente, na época própria, o orçamento ao Ministério da Fazenda, para os 
+devidos fins.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 77. A escrituração das 
+contas de cada exercício deverá estar terminada, o mais tardar, a 31 (trinta e 
+um) de janeiro do ano seguinte procedendo-se, então, ao levantamento do balanço 
+geral e à apuração do respectivo resultado.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 78. As Delegacias deverão 
+remeter à Administração Central até o dia 15 de janeiro do ano seguinte seu 
+balanço e respectivos resultados.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 79. O balanço geral do 
+S.A.S.S.E., após aprovação da Comissão Deliberativa, será remetido ao Ministério 
+a Fazenda, juntamente com relatório geral.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 80. Deverão constar dos 
+Balanços as reservas técnicas dos benefícios concedidos.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 81. O balanço geral e a 
+demonstração do resultado do exercício serão publicados no <I>"Diário 
+Oficial"</I> .</P>
+<P align=center><B>CAPÍTULO IX</B></P>
+<P align=center><I>Da Administração</I></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 82. O S.A.S.S.E. será 
+administrado por um Presidente e por uma Comissão Deliberativa na forma do 
+disposto neste Regulamento e através dos seguintes órgãos:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) Órgãos Centrais;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) Órgãoes Locais;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) Órgãos Auxiliares;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 83. Os órgãos de 
+administração do S.A.S.S.E. são dotados apenas de servidores indispensáveis a 
+execução de seus serviços e constantes de Quadro de funções aprovado pelo 
+Regimento Interno.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 84. A Comissão Deliberativa 
+e composta de um representante do Conselho Superior; um dos Conselhos 
+Administrativos das Caixas Econômicas Federais; dois eleitos pelos segurados e 
+um da Associação do Pessoal da Caixa amparada pela Lei nº 134, de 14 de julho de 
+1950.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 1º O mandato dos Membros da Comissão 
+Deliberativa será de 3 (três) anos.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 2º Serão eleitos suplentes com os 
+respectivos titulares, os quais nos impedimentos dêstes serão convocadas pelo 
+Presidente do S.A.S.S.E.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 3º Só poderão ser votados para a 
+Comissão Deliberativa os associados obrigatórios.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 85. A eleição dos dois 
+membros e seus respectivos suplentes, representantes dos associados na Comissão 
+Deliberativa, será processada por meio de delegados eleitores.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. A escolha dos 
+delegados eleitores obedecerá ao seguinte critério:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) Delegacia até 100 (cem) associados 
+em representante;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) Delegacia de 101 (cento e um) a 500 
+(quinhentos) associados, dois representantes;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) Delegacia 501 (quinhentos e um) a 
+1.000 (mil) associados, três representantes;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) Delegacia 1.001 (mil e um) a 1.500 
+(mil e quinhentos) associados, quatro representantes;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) Delegacia 1.501 (mil quinhentos e 
+um) a 2.000 (dois mil) associados, quatorze representantes;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;f) Delegacia de 2.001 (dois mil e um) a 
+2.500 (dois mil e quinhentos) associados, dezesseis representantes;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;g) Delegacia de 2.501 (dois quinhentos 
+e um) a 3.000 (três mil) associados, dezoito representantes.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 86. 60 (sessenta) dias 
+antes do término dos mandatos dos representantes dos associados na Comissão 
+Deliberativa, será processada nas Delegacias Regionais a eleição do ou dos 
+delegados eleitores.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. 30 (trinta) dias após 
+a escolha dos delegados mencionados neste artigo será processada neste artigo, 
+será processada perante o Presidente do S.A.S.S.E., a eleição dos representantes 
+dos associados na Comissão Deliberativa.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 87. O representante do 
+Conselho Superior e seu suplente serão indicados por êste Órgão.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 88. O Conselho Superior 
+providenciará junto aos Conselhos Administrativos a indicação do representante 
+dêste órgãos e seu suplente.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 89. O representante da 
+Associação do Pessoal da Caixa, amparada pela Lei nº 1.134, de 14 de junho de 
+1950, e seu suplente serão indicados pela referida Associação.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Havendo mais de uma 
+Associação amparada pela Lei nº 1.134, de 14 de junho de 1950, devidamente 
+comprovada, a indicação do representante e do seu respectivo suplente será feita 
+de comum acôrdo entre elas.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 90. A Comissão 
+Deliberativa, presidida pelo Presidente do S.A.S.S.E., se reunirá ordinariamente 
+duas vêzes por semana; e extraordinariamente quando se tornar necessário, 
+mediante convocação do Presidente ou de um dos seus membros.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 91. A Comissão Deliberativa 
+considerará vago o lugar de membro que sem motivo justificado, deixar de 
+comparecer a 4 (quatro) reuniões consecutivas.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. O Presidente convocará 
+dentro do prazo de 10 (dez) dias, o respectivo suplente.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 92. Compete à Comissão 
+Deliberativa:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) resolver sôbre todos os assuntos de 
+importância vital para o S.A.S.S.E.;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) fiscalizar a administração;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) aprovar balanços anuais;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) votar os orçamentos do 
+S.A.S.S.E.;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) autorizar o Presidente a fazer 
+operações de crédito, alienar e adquirir bens;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;f) julgar recursos interpostos de atos 
+do Presidente;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;g) resolver sôbre os casos omissos;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;h) homologar ou não os tos do 
+Presidente que concederem benefícios de empréstimos;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;i) homologar a concessão de 
+aposentadoria;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;j) organizar o seu Regimento 
+Interno.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 93. A Administração Geral, 
+representada pelo Presidente do S.A.S.S.E., é assistida por órgãos 
+auxiliares.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 94. Compete ao 
+Presidente:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) dirigir, fiscalizar e superintender 
+todos os serviços, negócios e operações do S.A.S.S.E.;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) presidir reuniões da Comissão 
+Deliberativa, com direito a voto apenas para desempate;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) prestar contas da administração;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) representar o S.A.S.S.E. em suas 
+relações com terceiros em Juízo ou fora dêle;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) designar e exonerar Delegados 
+Regionais;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;f) requisitar servidores do Conselho 
+Superior e da Caixas Econômicas para os serviços imprescindíveis do S.A.S.S.E. 
+com audiência daqueles órgãos;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;g) submeter todos os casos omissos 
+neste Regulamento e necessários ao bom funcionamento do S.A.S.S.E., à Comissão 
+Deliberativa;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;h) dispensar, conceder férias elogiar, 
+repreender e propor aplicação de panalidades aos servidores postos à disposição 
+do S.A.S.S.E. comunicando-lhe essas providêcias aos Conselhos Superiores e 
+Adminstrativos, para os devidos fins;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;i) conceder ou não, inscrição aos 
+associados;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;j) decidir, em grau de recurso,sôbre a 
+denegação ou concessão, pelos Delegados Regionais de auxílios, benefícios e 
+assistências;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;k) autorizar o pagamento das despesas 
+previstas no orçamento;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;l) expedir instruções, ordens de 
+serviço e operações necessárias à organização e funcionamento do S.A.S.S.E.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 95. O Presidente, em seus 
+impedimentos ocasionais, até 30 (trinta) dias, será substituído pelo membro da 
+Comissão Deliberativa eleito Vice-Presidente. No caso de durar o impedimento 
+mais de 30 (trinta) dias, será designado substituto interino pelo Presidente da 
+República.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 96. Os órgãos locais 
+funcionarão no Conselho Superior e nas Caixas Econômicas Federais, sob a 
+denominação de Delegacias Regionais e em regime de descentralização 
+administrativa.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 97. As Delegacias Regionais 
+compor-se-ão:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) Delegado;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) Conselho Consultivo Regional.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 98. O Delegado Regional é 
+de livre designação do Presidente do S.A.S.S.E., dentre os associados com mais 
+de 5 (cinco) anos de serviço na respectiva instituição.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 99. Compete ao Delegado 
+Regional:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) dirigir e fisclizar diretamente 
+todos os serviços da Delegacia e de suas respectivas Agências;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) contratar ou distratar serviços 
+técnicos ou especializados devidamente autorizado pelo Presidente;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) solicitar da administração da Caixa 
+de elementos necessários à execução dos trabalhos da Delegacia;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) convocar e presidir o Conselho 
+Consultivo Regional;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) conceder benefícios preidenciários 
+depois de ouvir o Conselho Consultivo Regional <I>ad referendum</I> do 
+Presidente do S.A.S.S.E.;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;f) submeter à apreciação do Conselho 
+Consutivo Regional a proposta de previsão orçamentária para o exercício seguinte 
+e encaminhá-la&nbsp;ao Presidente, acompanhada de informação do respectivo 
+Conselho;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;g) autorizar o pagamento das despesas 
+referentes à assistência, fixadas no orçamento;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;h) atender e fazer cumprir as ordens da 
+Administração Central;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;i) submeter ao Presidente os planos de 
+aplicação da receita e dos fundos do S.A.S.S.E., obedecidas as normas em 
+vigor;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;j) solicitar dos Conselhos Superior e 
+Administrativos, por intermédio do Presidente do S.A.S.S.E., a aplicação de 
+penas disciplinares aos associados encarregados dos serviços;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;k) verificar e encaminhar ao Presidente 
+as inscrições dos associados;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;l) apresentar anualmente ao Presidente 
+relatório das atividades da respectiva Delegacia Regional.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 100. O Conselho Consultivo 
+Regional será constituído de 3 (três) membros, sendo um indicado pelo Conselho 
+Administrativo e dois eleitos pelos associados da respectiva Caixa Econômica 
+Federal.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 1º Nas mesmas condições será compôsto 
+aquêle órgão consultivo no Conselho Superior.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 2º Com os titulares do referido 
+Conselho serão indicados ou eleitos os respectivos suplentes, que assumirão as 
+funções em todos os impedimentos dos titulares, mediante convocação do Delegado 
+Regional.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 101. Compete ao Conselho 
+Consultivo Regional:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) sugerir ao Delegado Regional normas 
+técnicas que devem ser observadas nos serviços do S.A.S.S.E. e propor medidas 
+necessárias à sua conveniente execução;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) opinar sôbre a estimativa da despesa 
+e da receita a cargo da Delegacia Regional;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) opinar sôbre sugestões oferecidas 
+pelo Delegado Regional para a organização e funcionamento dos serviços em geral 
+ou sôbre modificação dos planos ou normas em vigor;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) auxiliar, se necessário, o Delegado 
+Regional quanto à distribuição de assistência sempre por solicitação dêste 
+último;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) opinar, obrigatoriamente, nos 
+processos de concessão de benefícios previdenciários.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 102. O Conselho Consultivo 
+Regional se reunirá, ordinariamente, 2 (duas) vêzes por mês e, 
+extraordinariamente, mediante convocação do Delegado Regional ou de qualquer se 
+seus membros e sob sua presidência.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 103. Os membros do Conselho 
+Consultivo Regional exercerão as atribuições constantes dêste Regulamento, sem 
+prejuízo de suas funções na instituição.</P>
+<P align=center><B>capítulo x</B></P>
+<P align=center><I>Dos Recursos das Decisões</I></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 104 Das decisões dos 
+Delegados Regionais, cabe reclamação para o Presidente do S.A.S.S.E. e dos atos 
+dêste, recursos para a Comissão Deliberativa.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 105 As reclamações e os 
+recursos não terão efeito suspensivo, podendo, todavia, a autoridade recorrida, 
+excepcionalmente, recebê-los com aquêle efeito, tendo em vista o interêsse do 
+S.A.S.S.E. ou dos associados.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 106 Os prazos para 
+reclamações e interposição de recursos contar-se-ão a partir da data em que o 
+associado tiver conhecimento da decisão.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 107 - Os prazos serão:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) de 10 (dez) dias para as decisões do 
+Delegado Regional;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) de 30 ( trinta) dias para as 
+decisões do Presidente.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 108. A reclamação dará 
+entrada nos órgãos locais e o recurso nestes ou na Administração Central, 
+devidamente instruídos.</P>
+<P align=center><B>capítulo xi</B></P>
+<P align=center><I>Dos Serviços</I></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 109. Os serviços 
+administrativos e assistenciais do S.A.S.S.E. serão executados, 
+obrigatóriamente, pelos servidores do Conselho Superior e das Caixas Econômicas 
+Federais, sem prejuízos de suas funções.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 110. Quando, entretanto, 
+excepcionalmente, os serviços referidos no artigo anterior exigirem tempo 
+integral de expediente normal, passará o servidor à disposição do S.A.S.S.E., 
+mediante requisição processada nos têrmos do art. 94, alínea <I>f</I>.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. A Administração do 
+S.A.S.S.E. entrará em entendimento com os Conselhos Superiores e Administrativos 
+para a melhor execução dêsses serviços.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 111. Os serviços prestados 
+ao S.A.S.S.E. pelos servidores do Conselho Superior e das Caixas Econômicas 
+Federais, serão considerados relevantes e constarão da fôlha de assentamentos do 
+servidor.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 112. A regulamentação geral 
+dos serviços do S.A.S.S.E. será feita por meio de portarias e instruções do 
+Presidente e ordens de serviço dos Delegados Regionais, homologadas por aquêles, 
+respeitada a competência legal da Comissão Deliberativa.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 113. No caso de não poderem 
+o Conselho Superior e as Caixas Econômicas Federais, por seus servidores, 
+prestar diretamente os serviços de assistência geral, êstes serão, 
+obritòriamente, contratados.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Fica expressamente 
+vedada a criação de cargos ou de funções contratadas, podendo, apenas, 
+prevalecer o princípios da remuneração por serviço prestado em caráter 
+excepcional.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 114. Os serviços do 
+S.A.S.S.E., relativos à Previdência e à Assistência terão preferência nas Caixas 
+Econômicas Federais, tendo em vista o seu alcance altamente social e sua urgente 
+tramitação.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 115. Os servidores do 
+Conselho Superior e das Caixas Econômicas Federais no desempenho dos serviços do 
+S.A.S.S.E., além das responsabilidades decorrentes do exercícios destas funções, 
+estarão, ainda, sujeitos às penalidades constantes dos respectivos Regimentos 
+Internos ou em sua falta às do Estatuto dos Funcionários Públicos Civis da União 
+(Lei nº 1.711, de 28 de outubro de 1952).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 116. Os servidores do 
+Conselho Superior e das Caixas Econômicas Federais no desempenho das suas 
+atribuições no S.A.S.S.E., quando lidarem com valores serão considerados 
+exatores e sujeitos às responsabilidades legais, resultantes dessa situação.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 117. Não poderão exceder a 
+1% (um por cento) da receita do S.A.S.S.E., as despesas com a administração.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 118. Poderá ser instituído 
+um Serviço Social principalmente com finalidade de emancipar o associado ou 
+beneficiário desajustado, adaptando-o na medida do possível às condições normais 
+de vida e visando, também, individualização do benefício para que êste atinja 
+melhor resultado.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 119. O S.A.S.S.E. deverá 
+organizar os seus serviços em regime de descentralização, de modo que fique 
+assegurada em todo o território nacional a pronta e efetiva concessão de 
+benefícios e auxílios.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 120. O Conselho Superior e 
+as Caixas Econômicas deverão prestar ao S.A.S.S.E., as informações e os 
+esclarecimentos necessários atinentes aos seus serviços.</P>
+<P align=center><B>capítulo xii</B></P>
+<P align=center><I>Das Prerrogativas do S.A.S.S.E.</I></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 121. Ao S.A.S.S.E., ficam 
+assegurados os direitos, regalias, isenções e privilégios de que goza a Fazenda 
+Nacional.</P>
+<P align=center><B>capítulo xiii</B></P>
+<P align=center><I>Disposições Gerais</I></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 122. Fica o Presidente do 
+S.A.S.S.E. autorizado, em intervalos máximos de 3 (três) anos, a convocar 
+reunião congressual dos Delegados e Conselhos Regionais, com a participação de 
+delegações de associados do Conselho Superior e das Caixas Econômicas, a fim de 
+discutir os assuntos de Previdências e Assistência Social tendo em vista o 
+aperfeiçoamento dos seus serviços.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 123. As transferências das 
+reservas técnicos de associado só se verificarão no caso dêste passar a prestar, 
+serviços, em caráter definitivo, em estabelecimento submetido ao regime de outro 
+Instituto.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 124. Aos autores de 
+declarações falsas prestadas ao S.A.S.S.E., inclusive os associados ou seus 
+beneficiários, serão aplicadas, além de outras cominações, as penalidades 
+estabelecidas pelo Código Penal.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 125. Cabe à Administração 
+do S.A.S.S.E. promover a imposição de penalidade por violação de penalidade por 
+violação de qualquer dispositivo dêste Regulamento.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 126. O direito de requerer 
+pensão ou de receber as respectivas cotas prescreve em 5 (cinco) anos, contados, 
+no primeiro caso, da data do falecimento do associado e, no segundo da data em 
+que deveriam ser recebidas as cotas.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Em igual prazo 
+prescrevem as cotas de aposentadoria não recebidas.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 127. As importâncias 
+recolhidas pelas Caixas Econômicas Federais, em virtude da Lei nº 159, de 30 de 
+dezembro de 1935, e de leis posteriores, referentes à cota de previdência, serão 
+creditadas ao S.A.S.S.E.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 128. Os Diretores ou 
+servidores do Conselho Superior e das Caixas Econômicas Federais licenciados 
+para exercer funções eletivas ou executivos continuarão, para todos os efeitos 
+associados do S.A.S.S.E., com a obrigatoriedade das contribuições devidas de 
+conformidades com os artigos 6º e 7º dêste Regulamento.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 129. O Ministro da Fazenda 
+poderá a todo o tempo, mandar proceder tôdas e quaisquer verificações nos 
+livros, arquivos e avocar processos do S.A.S.S.E., para exame, quando julgar 
+necessário.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 130. Após a apresentação ao 
+Ministro da Fazenda do relatório anual, êste designará técnicos contabilistas 
+daquele Ministério para procederem à verificação dos balanços gerais.</P>
+<P align=center><B>capítulo xiv</B></P>
+<P align=center><I>Disposições Transitórias</I></P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 131. È fixada em 7% (sete 
+por cento) a contribuição obrigatória estabelecida no art. 4º, letra a da Lei nº 
+3.149, de 21 de maio de 1957 e prevista no artigo 48, dêste Regulamento.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 132. Serão transferidas do 
+Instituto de Aposentadoria e Pensões dos Bancários para o S.A.S.S.E. reservas de 
+benefícios já concedidos e a conceder aos servidores do Conselho Superior e das 
+Caixas Econômicos Federais nas seguintes bases:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) 90% (noventa por cento) de reserva 
+de pensões a conceder,</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b 100% (cem por cento) da reserva de 
+benefícios concedidos;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) 100% (cem por cento) da reserva dos 
+pecúlios a conceder.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 133. As reservas constantes 
+dos itens <I>a e b </I>do artigo anterior serão pagas ao S.A.S.S.E. em moeda 
+corrente e a reserva estabelecida no item <I>c </I>poderá também ser paga pela 
+União descontada de sua dívida para com o Instituto de Aposentadoria e Pensões 
+dos Bancários.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 134. Enquanto não se 
+processar a transferência a que se refere o artigo 132, letra <I>b</I>, 
+continuará o Instituto de Aposentadoria e Pensões dos Bancários a pagar aos 
+associados e beneficiários os auxílios constantes do item <I>b</I> do mesmo 
+artigo.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 135. A comissão de atuários 
+a que se refere o ítem III do artigo 14 da Lei nº 3.149, de 21 de maio de 1957, 
+deverá apresentar dentro do prazo máximo de 90 (noventa) dias a contar da data 
+da publicação do presente Regulamento o valor das reservas constantes do art. 
+133.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 136. Os serviços do 
+Conselho Superior e das Caixas Econômicas Federais que, a partir da Lei nº 
+1.162, de 22 de junho de 1950, e até a data da publicação da Lei nº 3.149, de 21 
+maio de 1957, tenham sido aposentados ou postos em disponibilidade, ou hajam 
+requerido até essa data a sua aposentadoria por satisfazerem os requisitos 
+legais, passarão a receber todos os benefícios sociais por conta daquelas 
+entidades, desde que nesse sentido as mesmas assim convencionem.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 1º As reservas técnicas referentes a 
+êsses servidores e que forem recebidas pelo S.A.S.S.E., do Instituto de 
+Aposentadoria e Pensões dos Bancários serão entregues às Instituições que 
+assumirem as responsabilidades constantes dêste artigo.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 2º Verificada a hipótese prevista no 
+final dêste artigo, o Conselho Superior e as Caixas Econômicas Federais entrarão 
+em entendimento com o S.A.S.S.E., para a transferência para êste da 
+responsabilidade da concessão daqueles benefícios, excetuando o da aposentadoria 
+e disponibilidade.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 137.Se a responsabilidade 
+da concessão de benefícios sociais, excetuada a da aposentadoria e 
+disponibilidade, vier a caber ao S.A.S.S.E., as contribuições dos servidores a 
+que se refere o art. 47 lhe serão pagas, ficando o conselho Superior e as Caixas 
+Econômicas dispensadas da contribuição prevista na letra b do mesmo artigo.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Na hipótese dêste 
+artigo, ficarão com o S:A.S.S.E. 50% (cinqüenta por cento) das reservas técnicas 
+a que se refere o artigo 136, § 1º, devendo os outros 50% (cinqüenta por dentro) 
+serem transferidos para as entidades a que os associados pertençam.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 138. Dentro de 60 
+(sessenta) dias a partir da publicação dêste regulamento, será realizada no 
+Distrito Federal. perante o Presidente do S.A.S.S.E., a eleição dos 
+representantes dos segurados na Comissão deliberativa.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. O Presidente do 
+S.A.S.S.E., deverá baixar instruções necessárias à realização do ato.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 139. Os delegados eleitores 
+deverão ser credenciados pelo Presidente do Conselho Superior e pelos 
+Presidentes dos Conselhos Administrativos das respectivas Caixas Econômicas 
+Federais.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 140. Organizada a Comissão 
+Deliberativa, deverá a mesma ser empossada dentro de 15 (quinze) dias, em data 
+marcada pelo Presidente do S.A.S.S.E.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 141. O S.A.S.S.E., de 
+acôrdo com suas possibilidades já concedidas pelo Instituto de Aposentadoria e 
+Pensões dos Bancários.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 142. Ao atuais empregados 
+das Associações dos Servidores das Caixas Econômicas Federais admitidos até a 
+data da publicação da Lei número 3.149, de 21 de maio de 1957, e que sejam 
+contribuintes do Instituto de Aposentadoria e Pensões dos Bancários, ingressarão 
+no S.A.S.S.E mediante a transferência das suas reservas técnicas, desde que o 
+requeiram no prazo de 30 (trinta) dias a contar da data da publicação dêste 
+Regulamento.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. As Associações 
+contribuirão nas mesmas condições que o Conselho Superior e as Caixas 
+Econômicas.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 143. A responsabilidade do 
+Instituto de Aposentadoria e Pensões dos Bancários na concessão de benefícios, 
+auxílios e assistência aos servidores do conselho Superior e das Caixas 
+Econômicas Federais cessará na data da instalação e funcionamento do 
+S.A.S.S.E.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 144. As contribuições não 
+recolhidas pelo Conselho Superior e pelas Caixas Econômicas Federais ao 
+Instituto de Aposentadoria e Pensões dos Bancários até a data da publicação do 
+presente Regulamento, passarão a pertencer ao S.A.S.S.E., devendo, entretanto, 
+seu valor ser descontado no art. 14 da Lei nº 3.149, de 21 de maio de 1957.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 145. Dentro do prazo de 30 
+(trinta ) dias a contar da data da publicação do presente Regulamento, o 
+Conselho Superior e as Caixas Econômicas Federais serão obrigados a remeter ao 
+S.A.S.S.E. relação completa de todos os seus servidores beneficiados pela Lei nº 
+3.149, de 21 de maio de 1957.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Vencido o prazo fixado 
+neste artigo, nenhum associado poderá ser inscrito no S.A.S.S.E., sem que prove 
+ter os requisitos exigidos pelo presente Regulamento.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 146. Se o Conselho Superior 
+e as Caixas Econômicas preferirem transferir para o S.A.S.S.E. a 
+responsabilidade que lhes cabe dos encargos de aposentadoria e pensão dos seus 
+funcionários recusados pelo Instituto de Aposentadoria e Pensões dos Bancários, 
+poderá essa transferência ser feita, acompanhada das respectivas reservas 
+técnicas.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 147. O S.A.S.S.E., mediante 
+entendimento com os Conselhos Superior e Administrativos, utilizar-se-à das 
+instalações, material e serviços necessários ao seu funcionamento, a partir da 
+data da publicação do presente Regulamento, de maneira que os benefícios não 
+sofram, em relação à sua concessão, solução de continuidade.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 148. A partir da data da 
+publicação do presente Regulamento, os Serviços Médicos e de Saúde das Caixas 
+Econômicas Federais e do Conselho Superior poderão ser transferidos para o 
+S.A.S.S.E., mediante acôrdo entre as respectivas Administrações.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. O S.A.S.S.E., 
+verificada a transferência prevista neste artigo, deverá prestar tôda 
+assistência médica aos seus associados e beneficiários, inclusive serviço 
+domiciliar para justificação de faltas dos funcionários das Caixas Econômicas e 
+do Conselho Superior.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 149. O associado que já 
+tenha contribuído para qualquer Instituto ou Caixa de Aposentadoria e Pensões 
+poderá requerer a transferência de suas contribuições, formando no S.A.S.S.E., 
+um pecúlio adicional.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 150. Aos servidores 
+interinos e contratados do Conselho Superior e das Caixas Econômicas Federais 
+aplicam-se os dispositivos dos artigos 3º e 4º e seu parágrafo único, dêste 
+Regulamento.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 151. O presente regulamento 
+entrará em vigor na data de sua publicação.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;<B>Art</B>. 152. Revogam-se as 
+disposições em contrário.</P>
+<P align=justify>Rio de janeiro, em 19 de junho de 1958. - José Maria 
+Alkmin</P>
+
+
+
+
+
+						</div>
+					    
+				</div>
+				
+
+                                            <br>
+                                            <div class="rodapeTexto">
+                                                <div class="texto">
+                                                    Este texto não substitui o original publicado no Diário Oficial da União - Seção 1 de 19/06/1958
+                                                </div>
+                                            </div>
+
+					<br><br>
+					<div class="publicacoesTI">
+                                            <strong>Publicação:</strong>
+                                            <ul class="listaMarcada">
+                                                    <li>
+                                                        
+                                                        Diário Oficial da União - Seção 1
+                                                         - 19/6/1958, Página 14015      
+                                                        
+                                                        (Publicação Original)
+                                                        
+                                                    </li>
+                                                    <li>
+                                                        
+                                                        Coleção de Leis do Brasil
+                                                         - 1958, Página 464 
+                                                        Vol. 4          
+                                                        (Publicação Original)
+                                                        
+                                                    </li>
+                                            </ul>
+					</div>
+
+
+
+			</div> <!-- content // -->
+		</div> <!-- documentContent // -->
+	</div> <!-- portal-content-wrapper // -->
+</div> <!-- portal-column-content // --> 
+
+<!-- JS do portal-tema: necessário para o botão de compartilhamento -->
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/vendor-bundle.js"></script>
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/camara-bundle.js"></script>
+
+</div></div>
+<div class="js-mmenu-container">
+      
+
+      
+      
+
+      
+
+      <footer role="contentinfo" class="rodape-portal">
+        <!-- Coloque aqui o endere&#231;o e demais informa&#231;&#245;es de assinatura -->
+        <address class="rodape-portal-info">
+          <div class="container">
+            <div class="rodape-portal-info__nome">
+              <p>
+                <strong id="legislaturaRodape">57ª Legislatura - 4ª Sessão Legislativa Ordinária</strong>
+              </p>
+            </div>
+
+            <div class="l-rodape-info">
+              <div class="l-rodape-info__local rodape-portal-info__texto">
+                <span class="rodape-info">Câmara dos Deputados - Palácio do Congresso Nacional - Praça
+                  dos Três Poderes</span>
+                <span class="rodape-info">Brasília - DF - Brasil - CEP 70160-900</span>
+                <span class="rodape-info"><span class="rodape-info__destaque">CNPJ:</span>
+                  00.530.352/0001-59</span>
+              </div>
+
+              <div class="l-rodape-info__telefones rodape-portal-info__texto">
+                <ul class="list-unstyled" aria-label="Número para contato e horário de atendimento">
+                  <li>
+                    <span class="rodape-info__destaque">Disque-Câmara:</span>
+                    <a href="tel:0800-0-619-619">0800-0-619-619</a>, das 8h às
+                    20h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento por WhatsApp:</span>
+                    <a href="https://wa.me//556132160000?text">(61) 3216-0000</a>, das 8h às 19h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento presencial:</span>
+                    das 9h às 19h
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="acesso-provedor text-right">
+              <a title="Autenticar-se no site" href="/login_form">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </address>
+        <!-- Coloque aqui a lista de redes sociais da C&#226;mara -->
+        <div class="rodape-portal-links rodape-portal-links--redes-sociais">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Câmara nas redes sociais">
+              <li class="rodape-portal-links__item">
+                <a href="https://whatsapp.com/channel/0029Va2fexI3gvWgfMs6Fv31" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--whatsapp" aria-hidden="true"></span>
+                  <span class="sr-only">Whatsapp</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://t.me/CamaradosDeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--telegram" aria-hidden="true"></span>
+                  <span class="sr-only">Telegram</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.facebook.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--facebook" aria-hidden="true"></span>
+                  <span class="sr-only">Facebook</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://twitter.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--twitter" aria-hidden="true"></span>
+                  <span class="sr-only">X</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.youtube.com/channel/UC-ZkSRh-7UEuwXJQ9UMCFJA" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--youtube" aria-hidden="true"></span>
+                  <span class="sr-only">Youtube</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://tiktok.com/@camaradosdeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--tiktok" aria-hidden="true"></span>
+                  <span class="sr-only">Tiktok</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.instagram.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--instagram" aria-hidden="true"></span>
+                  <span class="sr-only">Instagram</span>
+                </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://www.threads.com/@camaradosdeputados" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--threads" aria-hidden="true"></span>
+                      <span class="sr-only">Threads</span>
+                  </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://bsky.app/profile/camara.leg.br" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--bluesky" aria-hidden="true"></span>
+                      <span class="sr-only">Bluesky</span>
+                  </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Coloque aqui a lista de links de apoio do rodap&#233; -->
+        <div class="rodape-portal-links rodape-portal-links--apoio">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Links de apoio">
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/sobre-o-portal" class="rodape-portal-links__link">Sobre o portal</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/termo-de-uso-e-politica-de-privacidade" class="rodape-portal-links__link">Termos de uso</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/aplicativos/" class="rodape-portal-links__link">Aplicativos</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.camara.leg.br/extranet" class="rodape-portal-links__link">Extranet</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+
+      <div class="barra-carregando" style="display: none">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Carregando</h5>
+            </div>
+            <div class="modal-body">
+              <p>Por favor, aguarde.</p>
+              <div class="progress">
+                <div class="progress-bar progress-bar-striped active" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="width: 100%">
+                  <span class="sr-only"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

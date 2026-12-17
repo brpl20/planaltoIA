@@ -1,0 +1,1061 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-br" xml:lang="pt-br">
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="apple-itunes-app" content="app-id=1049343067" />
+    <meta name="google-play-app" content="app-id=br.leg.camara.infolegmovel" />
+    <script>
+      (function () {
+        let initialized = false;
+        let loading = false;
+
+        function ensureBody(callback) {
+          if (document.body) {
+            callback();
+          } else {
+            setTimeout(() => ensureBody(callback), 50);
+          }
+        }
+
+        function loadScript() {
+          if (loading || window.VLibras) return;
+          loading = true;
+
+          ensureBody(() => {
+            const s = document.createElement("script");
+            s.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+            s.onload = initVLibras;
+            document.body.appendChild(s);
+          });
+        }
+
+        function initVLibras() {
+          if (initialized || !window.VLibras) return;
+
+          ensureBody(() => {
+            if (!document.querySelector("[vw]")) {
+              const container = document.createElement("div");
+              container.innerHTML = `
+              <div vw class="enabled">
+                <div vw-access-button class="active"></div>
+                <div vw-plugin-wrapper>
+                  <div class="vw-plugin-top-wrapper"></div>
+                </div>
+              </div>
+            `;
+              document.body.appendChild(container);
+            }
+
+            (new window.VLibras.Widget(
+              "https://vlibras.gov.br/app",
+              "https://vlibras.gov.br/config/camara.json",
+            ),
+              $("body").append(
+                '<aside><div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div></aside>',
+              ));
+            initialized = true;
+
+            injectCSS();
+            if (!window.location.pathname.includes("/comissoes")) {
+              bindButton();
+            }
+          });
+        }
+
+        function injectCSS() {
+          if (document.getElementById("vlibras-style")) return;
+          const style = document.createElement("style");
+          style.id = "vlibras-style";
+          style.innerHTML = `
+          [vw-access-button] { display: none !important; }
+          div[vw] { z-index: 999999 !important; }
+        `;
+          document.head.appendChild(style);
+        }
+
+        function bindButton() {
+          const btn = document.getElementById("meu-botao-vlibras");
+          if (!btn) {
+            setTimeout(bindButton, 300);
+            return;
+          }
+
+          btn.onclick = function (e) {
+            e.preventDefault();
+            const original = document.querySelector("[vw-access-button]");
+            if (original) original.click();
+          };
+        }
+
+        // OBSERVA MUTA&#199;&#213;ES DO DOM (ESSENCIAL NO PLONE)
+        const observer = new MutationObserver(() => {
+          if (!document.querySelector("[vw]") && !initialized) {
+            loadScript();
+          }
+        });
+
+        observer.observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        });
+
+        window.addEventListener("load", loadScript);
+      })();
+    </script>
+
+    <title>Portal da Câmara dos Deputados</title>
+  <style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/member-cachekey-46bb2e0fc9968a457e63f356c0ff3900.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/portlets-cachekey-8a45f49b338591ae0c9c8a91f261dc78.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/deprecated-cachekey-32595b622b36f2eee9478f07796d4f67.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/resourceplone.app.discussion.stylesheetsdiscussion-cachekey-5b23f388acd88bdb65020b51a5a278fb.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/elements-cachekey-57e40a70bd8192a6f63782abff5c2748.css);</style><style type="text/css" media="all">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/ploneCustom-cachekey-7fb44e17264e070fccf4e31d9f2ada1c.css);</style><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/themecamara.leg.viradadigitalcsslibsbootstrap-datetimepicker.min-cachekey-ab2d257c1b49d2d194633e2ecb4564a2.css" /><link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" /><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/++theme++camara.leg.viradadigital/css/all.min.css" /><link rel="apple-touch-icon" sizes="180x180" href="https://www.camara.leg.br/tema/apple-touch-icon.png" /><link rel="icon" type="image/png" sizes="32x32" href="https://www.camara.leg.br/tema/favicon-32x32.png" /><link rel="icon" type="image/png" sizes="16x16" href="https://www.camara.leg.br/tema/favicon-16x16.png" /><link rel="manifest" href="https://www.camara.leg.br/tema/site.webmanifest" /><link rel="mask-icon" href="https://www.camara.leg.br/tema/safari-pinned-tab.svg" color="#009e49" /><link rel="search" href="http://www2.camara.leg.br/busca-geral" title="Buscar neste site" /><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/resourceplone.app.jquery-cachekey-3fa72abea58e1799bd3b0bc237335d45.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/styleswitcher-cachekey-9178d2d1bc80488214ac8d40a46c7bdf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/impressaoIframes-cachekey-7de901cf3c737563606c12fa53b7a321.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/GoogleAnalyticsTracker.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/kss-bbb-cachekey-df10a37e7aa4176c3b122c2e3b0ee128.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/inline_validation-cachekey-35d4d75a94cdb17b403a636871dd92cb.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsbootstrap.min-cachekey-c15df71e2ec454087fe4c4eab0ce9d3e.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment.min-cachekey-860514b918ea422f7e82fa48125015c4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment-pt-br-cachekey-0aafba4fb000126f1ed0f6701186de00.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsbootstrap-datetimepicker.min-cachekey-fac2884b384d9c99236b26d0746facc4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsjquery.maskedinput.min-cachekey-e2f8b2523378532cc132594675b6dc6f.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsacoes-tema-cachekey-a0084cf69f1785571a18f6a58a4986ac.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljscorrecoes-bootstrap-tema-cachekey-bd4c19550531506aa59d8b0aa7e8d6c5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitalvendorjquery.mmenu.all-cachekey-f0e297313e30d6b2b2c2588ef23b5ef2.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsvd_correcoes-cachekey-52a3614631388ad9e07bf35264bc73d5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsmmenu-correcoes-cachekey-8e45cc1e451978774afbfe2f5f1e95cf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsselecao-idioma-cachekey-998dbb210e1353a5d7f94011740ee16c.js"></script><meta name="msapplication-TileColor" content="#00a300" /><meta name="msapplication-TileImage" content="https://www.camara.leg.br/tema/mstile-144x144.png" /><meta name="theme-color" content="#009e49" /><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" /><link rel="canonical" href="" /><script type="text/javascript">
+          $("link[rel='canonical']").attr("href", window.location.href);
+        </script>
+
+
+
+
+
+
+
+<title>DECRETO Nº 56.826, DE 2 DE SETEMBRO DE 1965 - Publicação Original - Portal Câmara dos Deputados</title>
+
+<meta name="description" content="Publicação de Decreto: Promulga a Convenção sôbre a prestação de alimentos no estrangeiro. " />
+
+<!-- CSS do portal-tema: necessário para o botão de compartilhamento -->
+<link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" />
+
+<!-- Coloque aqui sua referência ao CSS local -->
+<link rel="stylesheet" type="text/css" href="../../../_css/legislacao-v1.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NRZN7V');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Coloque aqui seu javascript -->
+<!-- script type="text/javascript" src="caminho-e-nome-do-arquivo.js"></script -->
+
+</head>
+<body>
+    <header class="l-cabecalho-portal" role="banner" id="portal-header">
+        <ul aria-label="Acesso direto" class="acesso-direto">
+          <!-- Links para saltar diretamente para &#225;reas importantes da p&#225;gina accesskey 2 = conte&#250;do e 3 = navega&#231;&#227;o -->
+          <li>
+            <a class="acesso-direto__link" href="#main-content" accesskey="2">Ir ao conteúdo</a>
+          </li>
+          <li>
+            <a class="acesso-direto__link" href="#main-nav" accesskey="3">Ir à navegação principal</a>
+          </li>
+        </ul>
+
+        <!--[if lte IE 9]>
+          <p class="browserupgrade">
+            Voc&#234; est&#225; usando um navegador <strong>defasado</strong>. Por favor,
+            <a href="https://browsehappy.com/">atualize seu navegador</a> para
+            melhorar sua experi&#234;ncia e sua seguran&#231;a.
+          </p>
+        <![endif]-->
+
+        <div class="nav-top">
+          <div class="container nav-top--container">
+            <a href="https://www2.camara.leg.br" class="logo-camara" accesskey="1"><span class="sr-only">Página inicial</span></a>
+
+            <div class="nav-top__palacio"></div>
+
+            <div class="nav-top__menu-superior">
+              <ul aria-label="Ferramentas de apoio" class="links-apoio">
+                <li class="links-apoio__item links-apoio__item--vlibras">
+                  <a id="meu-botao-vlibras" href="javascript:void(0);">
+                    <span>
+                      <img src="https://www.camara.leg.br/tema/assets/images/ico-vlibras-branco.png" alt="Ativar VLibras" width="28px" height="30px" />
+                    </span>
+                  </a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--acessibilidade">
+                  <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--faleconosco">
+                  <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+                </li>
+              </ul>
+
+              <ul class="orgaos-parceiros" aria-label="Órgãos parceiros">
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--congresso">
+                  <a href="http://www.congressonacional.leg.br"><span>Congresso</span></a>
+                </li>
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--senado">
+                  <a href="http://www.senado.leg.br"><span>Senado</span></a>
+                </li>
+              </ul>
+
+              <div class="lista-idiomas">
+                <button class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                  <span class="botao-idioma-topo__sigla">PT</span>
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-right l-lista-idiomas" aria-label="Idioma">
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">English</span>
+                      <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                  </li>
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">Español</span>
+                      <span class="idioma-topo__sigla">ES</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="home-camara-menu">
+    <nav class="menu-global navbar navbar-expand-lg" role="navigation" aria-label="Navegação principal" id="menuglobal">
+      <div class="container menu-global--container">
+      
+
+        <a href="https://www.camara.leg.br" class="logo-camara" accesskey="1">
+          <span class="sr-only">Página inicial</span>
+        </a>
+
+      
+        
+        <!-- icone menu -->
+        <button class="menu-global--btnmenu navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarportal" aria-controls="navbarportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="menu-global--icon"></span>
+        </button>
+
+        <!-- icone busca -->
+        <button class="menu-global--btnsearch" type="button" data-toggle="collapse" data-target="#buscaportal" aria-controls="buscaportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="fa fa-search"></span>
+        </button>
+
+        <div class="navbar-collapse hidden-sm hidden-md hidden-xs" id="navbarportal">
+          <ul title="Navegação Principal" id="main-nav" class="navbar-nav">
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-temas nav-link dropdown-toggle" id="temas">Assuntos</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="temas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/agropecuaria">Agropecuária</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/cidades-e-transportes">Cidades e transportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/ciencia-tecnologia-e-comunicacoes">Ciência, tecnologia e comunicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/consumidor">Consumidor</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/direitos-humanos">Direitos humanos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/economia">Economia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/educacao-cultura-e-esportes">Educação, cultura e esportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/meio-ambiente-e-energia">Meio ambiente e energia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/politica-e-administracao-publica">Política e administração pública</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/relacoes-exteriores">Relações exteriores</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/saude">Saúde</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/seguranca">Segurança</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/trabalho-previdencia-e-assistencia">Trabalho, previdência e assistência</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-institucional nav-link dropdown-toggle" id="institucional">Institucional</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="institucional">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/agenda">Agenda</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/servicos-ao-cidadao">Serviços</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/estruturaadm/mesa/presidencia">Presidência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/biblioteca-e-publicacoes/">Biblioteca e publicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/escola-da-camara/">Escola da Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/papel-e-estrutura/">Papel e estrutura</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/historia-e-arquivo/">História e arquivo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/visiteacamara">Visite</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-deputados nav-link dropdown-toggle" id="deputados">Deputados</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="deputados">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/quem-sao">Quem são</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/liderancas-e-bancadas-partidarias">Lideranças e bancadas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/deputados/frentes-e-grupos-parlamentares">Frentes e grupos parlamentares</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-atvlegislativa nav-link dropdown-toggle" id="atvlegislativa">Atividade Legislativa</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="atvlegislativa">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/busca-portal/proposicoes/pesquisa-simplificada">Propostas legislativas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/plenario">Plenário</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comissoes">Comissões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/sessoesereunioes">Sessões e reuniões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/estudos-e-notas-tecnicas">Estudos legislativos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/orcamento-da-uniao">Orçamento da União</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/legislacao">Legislação</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/entenda-o-processo-legislativo/">Entenda o processo legislativo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/participe">Participe</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-comunicacao nav-link dropdown-toggle" id="comunicacao">Comunicação</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="comunicacao">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/noticias">Agência Câmara de Notícias</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/radio">Rádio Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/tv">TV Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/banco-imagens">Banco de Imagens</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assessoria-de-imprensa">Assessoria de Imprensa</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comprove">Comprove uma notícia</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-transprestcontas nav-link dropdown-toggle" id="transprestcontas">Transparência e prestação de contas</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="transprestcontas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/transparencia/">Transparência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/prestacao-de-contas">Prestação de contas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://dadosabertos.camara.leg.br/">Dados abertos</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+          </ul>
+          <div class="outras-opcoes-menu-usuario hidden-md hidden-lg">
+            <ul aria-label="Ferramentas de apoio" class="links-apoio links-apoio--menu-mobile">
+              <li class="links-apoio__item links-apoio__item--acessibilidade">
+                <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+              </li>
+              <li class="links-apoio__item links-apoio__item--faleconosco">
+                <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+              </li>
+            </ul>
+          </div>
+          <div class="lista-idiomas hidden-md hidden-lg">
+            <button id="botao-idioma-topo" class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                <span class="botao-idioma-topo__sigla">PT</span>
+            </button>
+        
+            <ul class="dropdown-menu-right l-lista-idiomas " aria-label="Idioma">
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">English</span>
+                        <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                </li>
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">Español</span>
+                        <span class="idioma-topo__sigla">ES</span>            
+                    </a>
+                </li>
+            </ul>
+        </div>
+        </div>
+
+
+        <div class="collapse box-search" id="buscaportal">
+          <form role="search" accesskey="4" class="box-search__busca form-inline" action="https://www.camara.leg.br/busca-geral">
+            <label for="termo" class="sr-only box-search__label">Pesquise no Portal da Câmara</label>
+            <input class="form-control box-search__campo" type="search" name="termo" id="termo" placeholder="Buscar" aria-label="Search" />
+          </form>
+        </div>
+      </div>
+    </nav>
+  </div>
+      </header>
+
+    <div class="breadcrumbs-marcacao">
+        <div class="container">
+            <nav aria-label="Onde estou">
+                <ol class="breadcrumb portal-breadcrumbs">
+                    <li class="breadcrumb-item"><a href="//www.camara.leg.br">Início</a></li>
+                    
+	<li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa'>Atividade Legislativa</a></li>
+    <li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa/legislacao'>Legislação</a></li>
+
+                    <li class="breadcrumb-item active" aria-current="page">Esta página</li>
+                </ol>
+            </nav>
+        </div>
+        
+        <div class="container-fluid p-0">
+            <div id="menu-secoes-internas" class="menu-secoes-internass">
+                <div id="portal-mainsection">
+                    <div class="l-identificacao-landing">
+                        <div class="container">
+                            <h1 class="titulo-landing">Legislação</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="marcacao-conteudo-portal" class="conteudo-portal container nopadding-right nopadding-left">
+        <div class="coluna-centro col-md-12">
+
+
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NRZN7V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div id="portal-column-content">
+	<div id="portal-content-wrapper">
+		<div class="documentContent">
+			<div id="content">
+	
+				<h2 class="documentFirstHeading">Legislação Informatizada - DECRETO Nº 56.826, DE 2 DE SETEMBRO DE 1965 - Publicação Original</h2>
+
+			<div class="g-contexto-compartilhamento g-contexto-compartilhamento--extendido g-impressao">
+				<!-- Elemento propositalmente vazio, preenchido pelo JS de compartilhamento do portal -->
+			</div>
+				<div class="vejaTambem">
+			    	<p>Veja também:</p>
+			    	<ul>
+                                    <li>
+                                        <a href="decreto-56826-2-setembro-1965-397343-norma-pe.html">Dados da Norma</a>
+                                    </li>
+                                </ul>
+			    </div>	
+                                
+
+					<h1>DECRETO Nº 56.826, DE 2 DE SETEMBRO DE 1965</h1>
+				
+				<div class="textoNorma">
+				
+						<p class="ementa">
+							Promulga a Convenção sôbre a prestação de alimentos no estrangeiro. 
+						</p>
+				
+						<div class="texto">
+							
+
+
+<P>O PRESIDENTE DA REPÚBLICA, havendo o Congresso Nacional aprovado pelo Decreto 
+Legislativo número 10, de 1958, a Convenção sôbre prestação de alimentos no 
+estrangeiro, assinada pelo Brasil a 31 de dezembro de 1956; </P>
+<P>Havendo a referida Convenção entrado em vigor, para o Brasil em 14 de 
+dezembro de 1960, trinta dias após o depósito do instrumento brasileiro de 
+ratificação junto ao Secretário Geral das Nações Unidas realizado a 14 de 
+novembro de 1960; </P>
+<P>E havendo a Procuradoria Geral do Distrito Federal assumido no Brasil as 
+funções de Autoridade Remetente e Instituição Intermediária, previstos nos 
+parágrafos 1 e 2 do artigo 2 da Convenção, </P>
+<P>DECRETA: </P>
+<P>Que a mesma apensa por cópia ao presente decreto, seja executada e cumprida 
+tão inteiramente como nela se contém. </P>
+<P>Brasília, 2 de setembro de 1965; 144º da Independência e 77º da República. 
+</P>
+<P>H. CASTELLO BRANCO <BR>Vasco da Cunha </P>
+<P></P>
+<P align=center><STRONG>CONVENÇÃO SÔBRE A PRESTAÇÃO DE ALIMENTOS NO 
+ESTRANGEIRO</STRONG><B> </B></P>
+<P align=left>Preâmbulo</P>
+<P align=left>Considerando a urgência de uma solução para o problema humanitário 
+surgido pela situação das pessoas sem recursos que dependem, para o seu 
+sustento, de pessoas no estrangeiro, </P>
+<P align=left>Considerando que, no estrangeiro, a execução de ações sôbre 
+prestação de alimentos ou o cumprimento de decisões relativas ao assunto suscita 
+sérias dificuldades legais e práticas, </P>
+<P align=left>Dispostas a prover os meios que permitam resolver êstes problemas 
+e vencer estas dificuldades, </P>
+<P align=left>As Partes Contratantes convieram nas seguintes disposições: </P>
+<P align=center>ARTIGO I <BR>Objeto de Convenção </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. A presente Convenção tem como objeto 
+facilitar a uma pessoa, doravante designada como demandante, que se encontra no 
+território de uma das Partes Contratantes, a obtenção de alimentos aos quais 
+pretende ter direito por parte de outra pessoa, doravante designada como 
+demandado, que se encontra sob jurisdição de outra Parte Contratante. Os 
+organismos utilizados para êste fim serão doravante designados como Autoridades 
+Remetentes e Instituições Intermediárias. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. Os meios jurídicos previstos na 
+presente Convenção completarão, sem os substituir, quaisquer outros meios 
+jurídicos existentes em direito interno ou internacional. </P>
+<P align=center>ARTIGO II <BR>Designação das Instituições </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. Cada Parte Contratante designará, no 
+momento do depósito do instrumento de ratificação ou de adesão, uma ou mais 
+autoridades administrativas ou judiciárias que exercerão em seu território as 
+funções de Autoridades Remetentes. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. Cada Parte Contratante designará, no 
+momento do depósito do instrumento de ratificação ou adesão, um organismo 
+público ou particular que exercerá em seu território as funções de Instituição 
+Intermediária. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. Cada Parte Contratante comunicará, sem 
+demora, ao Secretário Geral das Nações Unidas, as designações feitas de acôrdo 
+com as disposições dos parágrafos 1 e 2, bem como qualquer modificação a 
+respeito. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 4. As Autoridades Remetentes e as 
+Instituições Intermediárias poderão entrar em contato direto com as Autoridades 
+Remetentes e as Instituições Intermediárias das outras Partes Contratantes. </P>
+<P align=center>ARTIGO III <BR>Apresentação do Pedido à Autoridades Remetente 
+</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. Se o demandante se encontrar no 
+território de uma Parte Contratante, doravante designada como o Estado do 
+demandante, e o demandante se encontrar sob a jurisdição de outra Parte 
+Contratante, doravante designada como o Estado do demandado, o primeiro poderá 
+encaminhar um pedido a uma Autoridade Remetente do Estado onde se encontrar para 
+obter alimentos da parte do demandado. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. Cada Parte Contratante informará o 
+Secretário Geral dos elementos de prova normalmente exigidos pela lei do Estado 
+da Instituíção Intermediária para justificar os pedidos de prestação de 
+alimentos, assim como das condições em que êstes elementos devem ser 
+apresentados para serem admissívéis e das outras condições estabelecidas por 
+lei. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. O pedido deverá ser acompanhado de 
+todos os documentos pertinentes, inclusive, se necessário fôr, de uma procuração 
+que autorize a Instituição Intermediária a agir em nome do demandante ou a 
+designar uma pessoa habilitada para o fazer; deverá ser igualmente, acompanhado 
+de uma fotografia do demandante e, se possível, de uma fotografia do demandado. 
+</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 4. A Autoridade Remetente tomará tôdas as 
+medidas que estiverem ao seu alcance para assegurar o cumprimento dos requisitos 
+exigidos pela lei do Estado da Instituição Intermediária; ressalvadas as 
+disposições desta lei, o pedido incluirá as seguintes informações: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) Nome e prenomes, enderêços, data de 
+nascimento, nacionalidade e profissão do demandante, bem como, se necessário 
+fôr, nome e enderêço de seu representante 
+legal;&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp; b) Nome e prenomes do demandado e, na 
+medida em que o demandante dêles tiver conhecimento, os seus enderêços 
+sucessivos durante os cinco últimos anos, sua data de nascimento, sua 
+nascionalidade e sua profissão;&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp; c) Uma 
+exposição pormenorizada dos motivos nos quais fôr baseado o pedido, o objeto 
+dêste e quaisquer outras informações pertinentes, inclusive as relativas à 
+situação econômica e familiar do demandante e do demandado. </P>
+<P align=center>ARTIGO IV <BR>Transmissão de documentos </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. A Autoridade Remetente transmitirá os 
+documentos à Instituição Intermediária designada pelo Estado do demandado, a 
+menos que considere que o pedido não foi formulado de boa-fé. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. Antes de transmitir os documentos a 
+Autoridade Remetente certificar-se-á de que êstes últimos se encontram, pela lei 
+do Estado do demandante, em boa e devida forma. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. A Autoridade Remetente poderá 
+manifestar a Instituição Intermediária sua opinião sôbre o mérito do pedido e 
+recomendar que se conceda ao demandante assistência judiciária gratuita e 
+isenção de custos. </P>
+<P align=center>ARTIGO V <BR>Transmissão de Sentenças e outros Atos Judiciários 
+</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. A Autoridade Remetente transmitirá, a 
+pedido do demandante e em conformidade com as disposições com o artigo IV, 
+qualquer decisão, em matéria de alimento, provisória ou definitiva ou qualquer 
+outro ato judiciário emanado, em favor do demandante, de tribunal competente de 
+uma das Partes Contratantes, e, se necessário e possível, o relatório dos 
+debates durante os quais esta decisão tenha sido tomada. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. As decisões e atos judiciários 
+referidos no parágrafo precedente poderão substituir ou completar os documentos 
+mencionados no artigo III. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. O procedimento previsto no artigo VI 
+poderá incluir, conforme a lei do Estado do demandado, o exequatur ou o 
+registro, ou ainda uma nova ação, baseada na decisão transmitida em virtude das 
+disposições do parágrafo 1. </P>
+<P align=center>ARTIGO VI <BR>Funções da Instituição Intermediária </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. A Instituição Intermediária, atuando 
+dentro dos limites dos podêres conferidos pelo demandante, tomará, em nome 
+dêste, quaisquer medidas apropriadas para assegurar a prestação dos alimentos. 
+Ela poderá, igualmente, transigir e, quando necessário, iniciar e prosseguir uma 
+ação alimentar e fazer executar qualquer setença, decisão ou outro ato 
+judiciário. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. A Instituição Intermediária manterá a 
+Autoridade Remetente informada e, se não puder atuar, a notificará das razões e 
+lhe devolverá a documentação. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. Não obstante qualquer disposição da 
+presente Convenção, a lei que regerá as ações mencionadas e qualquer questão 
+conexa será a do Estado do demandado, inclusive em matéria de direito 
+internacional privado. </P>
+<P align=center>ARTIGO VII <BR>Cartas Rogatórias </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; Se a lei das duas Partes Contratantes 
+interessadas admitir cartas rogatórias serão aplicáveis as seguintes 
+disposições: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) O tribunal ao qual tiver sido 
+submetida a ação alimentar poderá, para obter documentos ou outras provas, pedir 
+a execução de uma carta rogatória, seja ao tribunal competente da outra Parte 
+Contratante em cujo território a carta deverá ser 
+executada.&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp; b) A fim de que as Partes possam 
+assistir a êste procedimento ou nêle se fazer representar, a autoridade referida 
+deverá informar a Autoridade Remetente e a Instituição Intermediária 
+interessadas, bem como o demandado, da data e do lugar em que se procederá à 
+medida solicitada.&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp; c) A carta rogatória deverá 
+ser executada com toda a diligência desejada; se não houver sido executada 
+dentro de um período de quatro meses a partir da data do recebimento da carta 
+pela autoridade requerida, a autoridade requerente deverá ser informada das 
+razões da não-execução ou do atraso.&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp; d) A 
+execução da carta rogatória não poderá dar lugar ao reembôlso de taxas ou de 
+despesas de qualquer natureza.&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp; e) Só poderá 
+negar se a execução da carta rogatória: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1) Se a autenticidade do documento não 
+tiver sido provada. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2) Se a Parte Contratante em cujo 
+território a carta rogatória deverá ser executada, julgar que esta última 
+comprometeria a sua soberania ou a sua segurança. </P>
+<P align=center>ARTIGO VIII <BR>Modificação das Decisões Judiciárias </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; As disposições da presente Convenção 
+serão igualmente aplicáveis aos pedidos de modificação das decisões judiciárias 
+sôbre prestação de alimentos. </P>
+<P align=center>ARTIGO IX <BR>Isenções e Facilidades </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. Nos procedimentos previstos na 
+presente Convenção, os demandantes gozarão do tratamento e das isenções de 
+custos e de despesas concedidas aos demandantes residentes no Estado em cujo 
+território fôr proposta a ação. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. Dos demandantes estrangeiros ou não 
+residentes não poderá ser exigida uma caução " <I>judicatum</I> <I>solvi</I> ", 
+ou qualquer outro pagamento ou depósito para garantir a cobertura das despesas. 
+</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. As autoridades remetentes e as 
+Instituições intermediárias não poderão perceber remuneração alguma pelos 
+serviços que prestarem em conformidade com as disposições da presente Convenção. 
+</P>
+<P align=center>ARTIGO X <BR>Transferência de Fundos </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; As Partes Contratantes cuja lei imponha 
+restrições à transferência de fundos para o estrangeiro, concederão a máxima 
+prioridade à transferência de fundos destinados ao pagamento de alimentos ou à 
+cobertura das despesas ocasionadas por qualquer procedimento judicial previsto 
+na presente Convenção. </P>
+<P align=center>ARTIGO XI <BR>Cláusula Federal </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; No caso de um Estado Federal ou não 
+unitário, serão aplicadas as seguintes disposições: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) No que concerne aos artigos da 
+presente Convenção cuja execução dependa da ação legislativa do poder 
+legislativo federal, as obrigações do Govêrno Federal serão, nesta medida, as 
+mesmas que as das Partes que não são Estados federais; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) No que concerne aos artigos da 
+presente Convenção cuja a aplicação dependa da ação legislativa de cada um dos 
+Estados, províncias ou cantões constitutivos e que não estejam, em virtude do 
+sistema constituicional da Federação, obrigados a tomar medidas legislativas, o 
+Govêrno Federal levará, no mais breve possível e com parecer favorável, os 
+artigos mencionados ao conhecimento das autoriades competentes dos Estados 
+províncias ou cantões; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; c) Todo Estado federal que seja Parte na 
+Presente Convenção fornecerá, a pedido de qualquer outra Parte Contratante lhe 
+tenha sido transmitido pelo Secretário Geral, um relato da legislação e das 
+práticas em vigor na Federação e nas suas unidades constitutivas, no que 
+concerne a determinada disposição da Convenção, indicando a medida em que, por 
+uma ação legislativa ou outra, tal disposição tenha sido aplicada. </P>
+<P align=center>ARTIGO XII <BR>Aplicação Territorial </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; As disposições da presente Convenção 
+serão aplicadas, nas mesmas condições, aos territórios não autônomos, sob tutela 
+e a qualquer território representado, no plano internacional, por uma Parte 
+Contratante a menos que esta última, ao ratificar a presente Convenção ou a ela 
+aderir, declare que esta não se aplicará a determinado território ou territórios 
+que estejam nestas condições. Qualquer Parte Contratante que tenha feito esta 
+declaração poderá ulteriormente, a qualquer momento, por notificação ao 
+Secretário Geral, estender a aplicação da Convenção aos territórios assim 
+excluídos ou a qualquer um dentre êles. </P>
+<P align=center>ARTIGO XIII <BR>Assinatura, Ratificação e Adesão </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. A presente Convenção ficará aberta, 
+até 31 de dezembro de 1956, à assinatura de qualquer Estado Membro da 
+Organização das Nações Unidas, de qualquer Estado não-membro que seja Parte no 
+Estatuto da Côrte Internacional de Justiça ou membro de uma agência 
+especializada assim de como qualquer outro Estado não membro convidado, pelo 
+Conselho Econômico e Social, a se tornar parte na Convenção. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. A presente Convenção será ratificada. 
+Os instrumentos de ratificação serão depositados em poder do Secretário Geral. 
+</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. Qualquer um dos Estados mencionados no 
+parágrafo 1 do presente artigo poderá, a qualquer momento, aderir à presente 
+Convenção. Os instrumentos de adesão serão depositados em poder do Secretário 
+Geral. </P>
+<P align=center>ARTIGO XIV <BR>Entrada em Vigor </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. A presente Convenção entrará em vigor 
+no trigésimo dia seguinte à data do depósito do terceiro instrumento de 
+ratificação ou de adesão, efetuado em conformidade com as disposições do art. 
+XIII. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. Para cada um dos Estados que 
+ratificarem ou que a ela aderirem depois do depósito do terceiro instrumento de 
+ratificação ou de adesão, a Convenção entrará em vigor no trigésimo dia seguinte 
+à data do depósito, por êste Estado, do seu instrumento de ratificação ou de 
+adesão. </P>
+<P align=center>ARTIGO XV <BR>Denúncia</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. Qualquer Parte Contratante poderá 
+denunciar a presente Convenção, por notificação dirigida ao Secretário Geral. A 
+denúncia poderá igualmente se aplicar a todos ou a um dos territórios 
+mencionados no art.XII. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. A denúncia entrará em vigor um ano 
+após a data em que o Secretário Geral tiver recebido a notificação, com exceção 
+das questões que estiverem sendo tratadas no momento em que ela se tornar 
+efetiva. </P>
+<P align=center>ARTIGO XVI <BR>Solução de Controvérsias </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; Se surgir entre quaisquer das Partes 
+Contratantes uma controvérsia relativa a interpretação ou à aplicação da 
+presente Convenção, e se esta controvérsia não tiver sido resolvida por outros 
+meios, será submetida à Côrte Internacional da Justiça, seja por notificação de 
+um acôrdo especial, seja a pedido de uma das partes na controvérsia. </P>
+<P align=center>ARTIGO XVII <BR>Reservas</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. Se, no momento da assinatura, da 
+ratificação ou da adesão, um Estado fizer uma reserva a um dos artigos da 
+presente Convenção, o Secretário Geral comunicará o texto da reserva às demais 
+Partes Contratantes e aos outros Estados referidos no art.XIII; Qualquer Parte 
+Contratante que não aceitar a reserva mencionada poderá, num prazo de noventa 
+dias a contar da data desta comunicação, notificar ao Secretário Geral que não 
+aceita a reserva e neste caso, a convenção não entrará em vigor entre o Estado 
+que apresentar a objeção e o Estado autor da reserva. Qualquer Estado que 
+posteriormente, aderir à Convenção poderá, no momento do depósito do instrumento 
+de adesão, efetuar uma notificação dêste gênero. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. Uma Parte Contratante poderá, a 
+qualquer momento, retirar uma reserva que tenha formulado anteriormente, e 
+deverá notificar esta decisão ao Secretário Geral. </P>
+<P align=center>ARTIGO XVIII <BR>Reciprocidade</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; Uma Parte Contratante poderá invocar as 
+disposições da presente Convenção contra outras Partes Contratantes sòmente na 
+medida em que ela mesma estiver obrigada pela Convenção. </P>
+<P align=center>ARTIGO XIX <BR>Notificações do Secretário Geral </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; O Secretário Geral notificará a todos os 
+Estados Membros das Nações Unidas e aos Estados não membros referidos no art. 
+XIII: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) As comunicações previstas no § 3º do 
+art. II;&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp; b) As informações recebidas em 
+conformidade com as disposições do § 2º do 
+art.III;&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp; c) As declarações e notificações 
+feitas em conformidade com as disposições do art. 
+XII;&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp; d) As assinaturas, ratificações e adesões 
+feitas em conformidade com as disposições do art. 
+XIII;&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp; e) A data na qual a Convenção entrou em 
+vigor, em conformidade com o § 1º do art.XIV;&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp; 
+f) As denúncias feitas em conformidade com as disposições do§ 1º do art. 
+XV;&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp; g) As reservas e notificações feitas em 
+conformidade com as disposições do art. XVII. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. O Secretário-Geral notificará a tôdas 
+as partes Contratantes os pedidos de revisão, bem como as respostas aos mesmos, 
+enviadas em virtude do art.XX. </P>
+<P align=center>ARTIGO XX </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. Qualquer Parte Contratante poderápedir 
+a qualquer momento por notificação dirigida ao Secretário Geral, a revisão da 
+presente Convenção. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. O Secretário Geral transmitirá esta 
+notificação a cada uma das Partes Contratantes, pedindo-lhes que lhe comuniquem, 
+dentro de um prazo de quatro meses, se desejam a reunião de uma conferência para 
+examinar a revisão proposta. Se a maioria da Partes Contratantes responder 
+afirmativamente, o Secretário Geral convocará esta conferência. </P>
+<P align=center>ARTIGO XXI <BR>Depósito da Convenção e Línguas </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; O original da presente Convenção, cujos 
+textos nas línguas inglesa, chinesa, espanhola, francesa e russa fazem 
+igualmente fé, será depositado em poder do Secretário Geral que enviará cópias 
+autenticadas a todos os Estados referidos no art. XIII.</P>
+
+						</div>
+					    
+				</div>
+				
+
+                                            <br>
+                                            <div class="rodapeTexto">
+                                                <div class="texto">
+                                                    Este texto não substitui o original publicado no Diário Oficial da União - Seção 1 de 08/09/1965
+                                                </div>
+                                            </div>
+
+					<br><br>
+					<div class="publicacoesTI">
+                                            <strong>Publicação:</strong>
+                                            <ul class="listaMarcada">
+                                                    <li>
+                                                        
+                                                        Diário Oficial da União - Seção 1
+                                                         - 8/9/1965, Página 9151 
+                                                        
+                                                        (Publicação Original)
+                                                        
+                                                    </li>
+                                                    <li>
+                                                        
+                                                        Coleção de Leis do Brasil
+                                                         - 1965, Página 394 
+                                                        Vol. 6          
+                                                        (Publicação Original)
+                                                        
+                                                    </li>
+                                            </ul>
+					</div>
+
+
+
+			</div> <!-- content // -->
+		</div> <!-- documentContent // -->
+	</div> <!-- portal-content-wrapper // -->
+</div> <!-- portal-column-content // --> 
+
+<!-- JS do portal-tema: necessário para o botão de compartilhamento -->
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/vendor-bundle.js"></script>
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/camara-bundle.js"></script>
+
+</div></div>
+<div class="js-mmenu-container">
+      
+
+      
+      
+
+      
+
+      <footer role="contentinfo" class="rodape-portal">
+        <!-- Coloque aqui o endere&#231;o e demais informa&#231;&#245;es de assinatura -->
+        <address class="rodape-portal-info">
+          <div class="container">
+            <div class="rodape-portal-info__nome">
+              <p>
+                <strong id="legislaturaRodape">57ª Legislatura - 4ª Sessão Legislativa Ordinária</strong>
+              </p>
+            </div>
+
+            <div class="l-rodape-info">
+              <div class="l-rodape-info__local rodape-portal-info__texto">
+                <span class="rodape-info">Câmara dos Deputados - Palácio do Congresso Nacional - Praça
+                  dos Três Poderes</span>
+                <span class="rodape-info">Brasília - DF - Brasil - CEP 70160-900</span>
+                <span class="rodape-info"><span class="rodape-info__destaque">CNPJ:</span>
+                  00.530.352/0001-59</span>
+              </div>
+
+              <div class="l-rodape-info__telefones rodape-portal-info__texto">
+                <ul class="list-unstyled" aria-label="Número para contato e horário de atendimento">
+                  <li>
+                    <span class="rodape-info__destaque">Disque-Câmara:</span>
+                    <a href="tel:0800-0-619-619">0800-0-619-619</a>, das 8h às
+                    20h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento por WhatsApp:</span>
+                    <a href="https://wa.me//556132160000?text">(61) 3216-0000</a>, das 8h às 19h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento presencial:</span>
+                    das 9h às 19h
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="acesso-provedor text-right">
+              <a title="Autenticar-se no site" href="/login_form">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </address>
+        <!-- Coloque aqui a lista de redes sociais da C&#226;mara -->
+        <div class="rodape-portal-links rodape-portal-links--redes-sociais">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Câmara nas redes sociais">
+              <li class="rodape-portal-links__item">
+                <a href="https://whatsapp.com/channel/0029Va2fexI3gvWgfMs6Fv31" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--whatsapp" aria-hidden="true"></span>
+                  <span class="sr-only">Whatsapp</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://t.me/CamaradosDeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--telegram" aria-hidden="true"></span>
+                  <span class="sr-only">Telegram</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.facebook.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--facebook" aria-hidden="true"></span>
+                  <span class="sr-only">Facebook</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://twitter.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--twitter" aria-hidden="true"></span>
+                  <span class="sr-only">X</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.youtube.com/channel/UC-ZkSRh-7UEuwXJQ9UMCFJA" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--youtube" aria-hidden="true"></span>
+                  <span class="sr-only">Youtube</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://tiktok.com/@camaradosdeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--tiktok" aria-hidden="true"></span>
+                  <span class="sr-only">Tiktok</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.instagram.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--instagram" aria-hidden="true"></span>
+                  <span class="sr-only">Instagram</span>
+                </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://www.threads.com/@camaradosdeputados" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--threads" aria-hidden="true"></span>
+                      <span class="sr-only">Threads</span>
+                  </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://bsky.app/profile/camara.leg.br" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--bluesky" aria-hidden="true"></span>
+                      <span class="sr-only">Bluesky</span>
+                  </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Coloque aqui a lista de links de apoio do rodap&#233; -->
+        <div class="rodape-portal-links rodape-portal-links--apoio">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Links de apoio">
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/sobre-o-portal" class="rodape-portal-links__link">Sobre o portal</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/termo-de-uso-e-politica-de-privacidade" class="rodape-portal-links__link">Termos de uso</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/aplicativos/" class="rodape-portal-links__link">Aplicativos</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.camara.leg.br/extranet" class="rodape-portal-links__link">Extranet</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+
+      <div class="barra-carregando" style="display: none">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Carregando</h5>
+            </div>
+            <div class="modal-body">
+              <p>Por favor, aguarde.</p>
+              <div class="progress">
+                <div class="progress-bar progress-bar-striped active" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="width: 100%">
+                  <span class="sr-only"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

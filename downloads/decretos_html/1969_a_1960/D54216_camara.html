@@ -1,0 +1,1259 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-br" xml:lang="pt-br">
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="apple-itunes-app" content="app-id=1049343067" />
+    <meta name="google-play-app" content="app-id=br.leg.camara.infolegmovel" />
+    <script>
+      (function () {
+        let initialized = false;
+        let loading = false;
+
+        function ensureBody(callback) {
+          if (document.body) {
+            callback();
+          } else {
+            setTimeout(() => ensureBody(callback), 50);
+          }
+        }
+
+        function loadScript() {
+          if (loading || window.VLibras) return;
+          loading = true;
+
+          ensureBody(() => {
+            const s = document.createElement("script");
+            s.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+            s.onload = initVLibras;
+            document.body.appendChild(s);
+          });
+        }
+
+        function initVLibras() {
+          if (initialized || !window.VLibras) return;
+
+          ensureBody(() => {
+            if (!document.querySelector("[vw]")) {
+              const container = document.createElement("div");
+              container.innerHTML = `
+              <div vw class="enabled">
+                <div vw-access-button class="active"></div>
+                <div vw-plugin-wrapper>
+                  <div class="vw-plugin-top-wrapper"></div>
+                </div>
+              </div>
+            `;
+              document.body.appendChild(container);
+            }
+
+            (new window.VLibras.Widget(
+              "https://vlibras.gov.br/app",
+              "https://vlibras.gov.br/config/camara.json",
+            ),
+              $("body").append(
+                '<aside><div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div></aside>',
+              ));
+            initialized = true;
+
+            injectCSS();
+            if (!window.location.pathname.includes("/comissoes")) {
+              bindButton();
+            }
+          });
+        }
+
+        function injectCSS() {
+          if (document.getElementById("vlibras-style")) return;
+          const style = document.createElement("style");
+          style.id = "vlibras-style";
+          style.innerHTML = `
+          [vw-access-button] { display: none !important; }
+          div[vw] { z-index: 999999 !important; }
+        `;
+          document.head.appendChild(style);
+        }
+
+        function bindButton() {
+          const btn = document.getElementById("meu-botao-vlibras");
+          if (!btn) {
+            setTimeout(bindButton, 300);
+            return;
+          }
+
+          btn.onclick = function (e) {
+            e.preventDefault();
+            const original = document.querySelector("[vw-access-button]");
+            if (original) original.click();
+          };
+        }
+
+        // OBSERVA MUTA&#199;&#213;ES DO DOM (ESSENCIAL NO PLONE)
+        const observer = new MutationObserver(() => {
+          if (!document.querySelector("[vw]") && !initialized) {
+            loadScript();
+          }
+        });
+
+        observer.observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        });
+
+        window.addEventListener("load", loadScript);
+      })();
+    </script>
+
+    <title>Portal da Câmara dos Deputados</title>
+  <style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/member-cachekey-46bb2e0fc9968a457e63f356c0ff3900.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/portlets-cachekey-8a45f49b338591ae0c9c8a91f261dc78.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/deprecated-cachekey-32595b622b36f2eee9478f07796d4f67.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/resourceplone.app.discussion.stylesheetsdiscussion-cachekey-5b23f388acd88bdb65020b51a5a278fb.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/elements-cachekey-57e40a70bd8192a6f63782abff5c2748.css);</style><style type="text/css" media="all">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/ploneCustom-cachekey-7fb44e17264e070fccf4e31d9f2ada1c.css);</style><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/themecamara.leg.viradadigitalcsslibsbootstrap-datetimepicker.min-cachekey-ab2d257c1b49d2d194633e2ecb4564a2.css" /><link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" /><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/++theme++camara.leg.viradadigital/css/all.min.css" /><link rel="apple-touch-icon" sizes="180x180" href="https://www.camara.leg.br/tema/apple-touch-icon.png" /><link rel="icon" type="image/png" sizes="32x32" href="https://www.camara.leg.br/tema/favicon-32x32.png" /><link rel="icon" type="image/png" sizes="16x16" href="https://www.camara.leg.br/tema/favicon-16x16.png" /><link rel="manifest" href="https://www.camara.leg.br/tema/site.webmanifest" /><link rel="mask-icon" href="https://www.camara.leg.br/tema/safari-pinned-tab.svg" color="#009e49" /><link rel="search" href="http://www2.camara.leg.br/busca-geral" title="Buscar neste site" /><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/resourceplone.app.jquery-cachekey-3fa72abea58e1799bd3b0bc237335d45.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/styleswitcher-cachekey-9178d2d1bc80488214ac8d40a46c7bdf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/impressaoIframes-cachekey-7de901cf3c737563606c12fa53b7a321.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/GoogleAnalyticsTracker.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/kss-bbb-cachekey-df10a37e7aa4176c3b122c2e3b0ee128.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/inline_validation-cachekey-35d4d75a94cdb17b403a636871dd92cb.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsbootstrap.min-cachekey-c15df71e2ec454087fe4c4eab0ce9d3e.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment.min-cachekey-860514b918ea422f7e82fa48125015c4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment-pt-br-cachekey-0aafba4fb000126f1ed0f6701186de00.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsbootstrap-datetimepicker.min-cachekey-fac2884b384d9c99236b26d0746facc4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsjquery.maskedinput.min-cachekey-e2f8b2523378532cc132594675b6dc6f.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsacoes-tema-cachekey-a0084cf69f1785571a18f6a58a4986ac.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljscorrecoes-bootstrap-tema-cachekey-bd4c19550531506aa59d8b0aa7e8d6c5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitalvendorjquery.mmenu.all-cachekey-f0e297313e30d6b2b2c2588ef23b5ef2.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsvd_correcoes-cachekey-52a3614631388ad9e07bf35264bc73d5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsmmenu-correcoes-cachekey-8e45cc1e451978774afbfe2f5f1e95cf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsselecao-idioma-cachekey-998dbb210e1353a5d7f94011740ee16c.js"></script><meta name="msapplication-TileColor" content="#00a300" /><meta name="msapplication-TileImage" content="https://www.camara.leg.br/tema/mstile-144x144.png" /><meta name="theme-color" content="#009e49" /><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" /><link rel="canonical" href="" /><script type="text/javascript">
+          $("link[rel='canonical']").attr("href", window.location.href);
+        </script>
+
+
+
+
+
+
+
+<title>DECRETO Nº 54.216, DE 27 DE AGOSTO DE 1964 - Publicação Original - Portal Câmara dos Deputados</title>
+
+<meta name="description" content="Publicação de Decreto: Promulga a Convenção Única sobre Entorpecentes. " />
+
+<!-- CSS do portal-tema: necessário para o botão de compartilhamento -->
+<link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" />
+
+<!-- Coloque aqui sua referência ao CSS local -->
+<link rel="stylesheet" type="text/css" href="../../../_css/legislacao-v1.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NRZN7V');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Coloque aqui seu javascript -->
+<!-- script type="text/javascript" src="caminho-e-nome-do-arquivo.js"></script -->
+
+</head>
+<body>
+    <header class="l-cabecalho-portal" role="banner" id="portal-header">
+        <ul aria-label="Acesso direto" class="acesso-direto">
+          <!-- Links para saltar diretamente para &#225;reas importantes da p&#225;gina accesskey 2 = conte&#250;do e 3 = navega&#231;&#227;o -->
+          <li>
+            <a class="acesso-direto__link" href="#main-content" accesskey="2">Ir ao conteúdo</a>
+          </li>
+          <li>
+            <a class="acesso-direto__link" href="#main-nav" accesskey="3">Ir à navegação principal</a>
+          </li>
+        </ul>
+
+        <!--[if lte IE 9]>
+          <p class="browserupgrade">
+            Voc&#234; est&#225; usando um navegador <strong>defasado</strong>. Por favor,
+            <a href="https://browsehappy.com/">atualize seu navegador</a> para
+            melhorar sua experi&#234;ncia e sua seguran&#231;a.
+          </p>
+        <![endif]-->
+
+        <div class="nav-top">
+          <div class="container nav-top--container">
+            <a href="https://www2.camara.leg.br" class="logo-camara" accesskey="1"><span class="sr-only">Página inicial</span></a>
+
+            <div class="nav-top__palacio"></div>
+
+            <div class="nav-top__menu-superior">
+              <ul aria-label="Ferramentas de apoio" class="links-apoio">
+                <li class="links-apoio__item links-apoio__item--vlibras">
+                  <a id="meu-botao-vlibras" href="javascript:void(0);">
+                    <span>
+                      <img src="https://www.camara.leg.br/tema/assets/images/ico-vlibras-branco.png" alt="Ativar VLibras" width="28px" height="30px" />
+                    </span>
+                  </a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--acessibilidade">
+                  <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--faleconosco">
+                  <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+                </li>
+              </ul>
+
+              <ul class="orgaos-parceiros" aria-label="Órgãos parceiros">
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--congresso">
+                  <a href="http://www.congressonacional.leg.br"><span>Congresso</span></a>
+                </li>
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--senado">
+                  <a href="http://www.senado.leg.br"><span>Senado</span></a>
+                </li>
+              </ul>
+
+              <div class="lista-idiomas">
+                <button class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                  <span class="botao-idioma-topo__sigla">PT</span>
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-right l-lista-idiomas" aria-label="Idioma">
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">English</span>
+                      <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                  </li>
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">Español</span>
+                      <span class="idioma-topo__sigla">ES</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="home-camara-menu">
+    <nav class="menu-global navbar navbar-expand-lg" role="navigation" aria-label="Navegação principal" id="menuglobal">
+      <div class="container menu-global--container">
+      
+
+        <a href="https://www.camara.leg.br" class="logo-camara" accesskey="1">
+          <span class="sr-only">Página inicial</span>
+        </a>
+
+      
+        
+        <!-- icone menu -->
+        <button class="menu-global--btnmenu navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarportal" aria-controls="navbarportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="menu-global--icon"></span>
+        </button>
+
+        <!-- icone busca -->
+        <button class="menu-global--btnsearch" type="button" data-toggle="collapse" data-target="#buscaportal" aria-controls="buscaportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="fa fa-search"></span>
+        </button>
+
+        <div class="navbar-collapse hidden-sm hidden-md hidden-xs" id="navbarportal">
+          <ul title="Navegação Principal" id="main-nav" class="navbar-nav">
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-temas nav-link dropdown-toggle" id="temas">Assuntos</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="temas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/agropecuaria">Agropecuária</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/cidades-e-transportes">Cidades e transportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/ciencia-tecnologia-e-comunicacoes">Ciência, tecnologia e comunicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/consumidor">Consumidor</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/direitos-humanos">Direitos humanos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/economia">Economia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/educacao-cultura-e-esportes">Educação, cultura e esportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/meio-ambiente-e-energia">Meio ambiente e energia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/politica-e-administracao-publica">Política e administração pública</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/relacoes-exteriores">Relações exteriores</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/saude">Saúde</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/seguranca">Segurança</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/trabalho-previdencia-e-assistencia">Trabalho, previdência e assistência</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-institucional nav-link dropdown-toggle" id="institucional">Institucional</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="institucional">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/agenda">Agenda</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/servicos-ao-cidadao">Serviços</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/estruturaadm/mesa/presidencia">Presidência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/biblioteca-e-publicacoes/">Biblioteca e publicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/escola-da-camara/">Escola da Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/papel-e-estrutura/">Papel e estrutura</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/historia-e-arquivo/">História e arquivo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/visiteacamara">Visite</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-deputados nav-link dropdown-toggle" id="deputados">Deputados</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="deputados">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/quem-sao">Quem são</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/liderancas-e-bancadas-partidarias">Lideranças e bancadas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/deputados/frentes-e-grupos-parlamentares">Frentes e grupos parlamentares</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-atvlegislativa nav-link dropdown-toggle" id="atvlegislativa">Atividade Legislativa</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="atvlegislativa">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/busca-portal/proposicoes/pesquisa-simplificada">Propostas legislativas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/plenario">Plenário</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comissoes">Comissões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/sessoesereunioes">Sessões e reuniões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/estudos-e-notas-tecnicas">Estudos legislativos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/orcamento-da-uniao">Orçamento da União</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/legislacao">Legislação</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/entenda-o-processo-legislativo/">Entenda o processo legislativo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/participe">Participe</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-comunicacao nav-link dropdown-toggle" id="comunicacao">Comunicação</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="comunicacao">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/noticias">Agência Câmara de Notícias</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/radio">Rádio Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/tv">TV Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/banco-imagens">Banco de Imagens</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assessoria-de-imprensa">Assessoria de Imprensa</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comprove">Comprove uma notícia</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-transprestcontas nav-link dropdown-toggle" id="transprestcontas">Transparência e prestação de contas</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="transprestcontas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/transparencia/">Transparência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/prestacao-de-contas">Prestação de contas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://dadosabertos.camara.leg.br/">Dados abertos</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+          </ul>
+          <div class="outras-opcoes-menu-usuario hidden-md hidden-lg">
+            <ul aria-label="Ferramentas de apoio" class="links-apoio links-apoio--menu-mobile">
+              <li class="links-apoio__item links-apoio__item--acessibilidade">
+                <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+              </li>
+              <li class="links-apoio__item links-apoio__item--faleconosco">
+                <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+              </li>
+            </ul>
+          </div>
+          <div class="lista-idiomas hidden-md hidden-lg">
+            <button id="botao-idioma-topo" class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                <span class="botao-idioma-topo__sigla">PT</span>
+            </button>
+        
+            <ul class="dropdown-menu-right l-lista-idiomas " aria-label="Idioma">
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">English</span>
+                        <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                </li>
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">Español</span>
+                        <span class="idioma-topo__sigla">ES</span>            
+                    </a>
+                </li>
+            </ul>
+        </div>
+        </div>
+
+
+        <div class="collapse box-search" id="buscaportal">
+          <form role="search" accesskey="4" class="box-search__busca form-inline" action="https://www.camara.leg.br/busca-geral">
+            <label for="termo" class="sr-only box-search__label">Pesquise no Portal da Câmara</label>
+            <input class="form-control box-search__campo" type="search" name="termo" id="termo" placeholder="Buscar" aria-label="Search" />
+          </form>
+        </div>
+      </div>
+    </nav>
+  </div>
+      </header>
+
+    <div class="breadcrumbs-marcacao">
+        <div class="container">
+            <nav aria-label="Onde estou">
+                <ol class="breadcrumb portal-breadcrumbs">
+                    <li class="breadcrumb-item"><a href="//www.camara.leg.br">Início</a></li>
+                    
+	<li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa'>Atividade Legislativa</a></li>
+    <li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa/legislacao'>Legislação</a></li>
+
+                    <li class="breadcrumb-item active" aria-current="page">Esta página</li>
+                </ol>
+            </nav>
+        </div>
+        
+        <div class="container-fluid p-0">
+            <div id="menu-secoes-internas" class="menu-secoes-internass">
+                <div id="portal-mainsection">
+                    <div class="l-identificacao-landing">
+                        <div class="container">
+                            <h1 class="titulo-landing">Legislação</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="marcacao-conteudo-portal" class="conteudo-portal container nopadding-right nopadding-left">
+        <div class="coluna-centro col-md-12">
+
+
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NRZN7V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div id="portal-column-content">
+	<div id="portal-content-wrapper">
+		<div class="documentContent">
+			<div id="content">
+	
+				<h2 class="documentFirstHeading">Legislação Informatizada - DECRETO Nº 54.216, DE 27 DE AGOSTO DE 1964 - Publicação Original</h2>
+
+			<div class="g-contexto-compartilhamento g-contexto-compartilhamento--extendido g-impressao">
+				<!-- Elemento propositalmente vazio, preenchido pelo JS de compartilhamento do portal -->
+			</div>
+				<div class="vejaTambem">
+			    	<p>Veja também:</p>
+			    	<ul>
+                                            <li>  	
+                                                <a href="decreto-54216-27-agosto-1964-394342-retificacao-49188-pe.html">Retificação</a>
+                                            </li>
+                                            <li>  	
+                                                <a href="decreto-54216-27-agosto-1964-394342-retificacao-50024-pe.html">Retificação</a>
+                                            </li>
+                                    <li>
+                                        <a href="decreto-54216-27-agosto-1964-394342-norma-pe.html">Dados da Norma</a>
+                                    </li>
+                                </ul>
+			    </div>	
+                                
+
+					<h1>DECRETO Nº 54.216, DE 27 DE AGOSTO DE 1964</h1>
+				
+				<div class="textoNorma">
+				
+						<p class="ementa">
+							Promulga a Convenção Única sobre Entorpecentes. 
+						</p>
+				
+						<div class="texto">
+							<P>O PRESIDENTE DA REPÚBLICA,</P>
+<P>&nbsp;&nbsp;&nbsp;&nbsp; HAVENDO o Congresso Nacional aprovado, pelo Decreto Legislativo nº 5, de 1964, a Convenção Única sôbre Entorpecentes, assinada em Nova York, a 30 de março de 1961; e</P>
+<P>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; HAVENDO sido depositado o respectivo Instrumento de ratificação, junto ao Secretário-Geral da Organização da Nações Unidas, em 18 de junho de 1964,</P>
+<P>DECRETA:</P>
+<P>Que a mesma, apensa por cópia ao presente decreto, seja executada e cumprida tão inteiramente como nela se contém.</P>
+<P>Brasília, 27 de agôsto de 1964; 143º da Independência e 76º da República.</P>
+<P>H. CASTELLO BRANCO<BR>Vasco da Cunha</P>
+<P align=center><B></B>&nbsp;</P>
+<P align=center><B>CONVENÇÃO ÚNICA SÔBRE ENTORPECENTES, DE 1961</B></P>
+<P align=center>Preâmbulo</P>
+<P align=justify>As Partes,</P>
+<P align=justify>Preocupadas com a saúde física e moral da humanidade,</P>
+<P align=justify>Reconhecendo que o uso médico dos entorpecentes continua indispensável para o alívio da dor e do sofrimento e que medidas adequadas devem ser tomadas para garantir a disponibilidade de entorpecentes para tais fins,</P>
+<P align=justify>Reconhecendo que a toxicomania é um grave mal para o indivíduo e constitui um perigo social e econômico para a humanidade,</P>
+<P align=justify>Conscientes de seu dever de prevenir e combater êsse mal.</P>
+<P align=justify>Considerando que as medias contra o uso indébito de entorpecentes, para serem eficazes, exigem uma ação conjunta e universal.</P>
+<P align=justify>Julgando que essa atuação universal exige uma cooperação internacional, orientada por princípios idênticos e objetivos comuns,</P>
+<P align=justify>Reconhecendo a competência das Nações Unidas em matéria de contrôle de entorpecentes e desejosas de que os órgãos internacionais a êle afetos estejam enquadrados nessa Organização,</P>
+<P align=justify>Desejando concluir uma convenção internacional que tenha aceitação geral e venha substituir os tratados existentes sôbre entorpecentes, limitando-se nela o uso dessas substâncias a fins médicos e científicos e estabelecendo uma cooperação&nbsp;e uma fiscalização internacionais permanentes para a consecução de tais finalidades e objetivos,</P>
+<P align=justify>Concordam, pela presente, no seguinte:</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 1</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Definições</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. Salvo indicação expressa em contrário, ou onde o contexto exigir outra interpretação, as seguintes definições serão aplicadas na presente Convenção:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) "Órgão" é o Órgão Internacional de Contrôle de Entorpecentes.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) O têrmo "canabis" designa as extremidades floridas ou com fruto da planta da canabis, qualquer que seja o nome que tenham das quais não foi extraída a resina (com exclusão das sementes e fôlhas não unidas às extremidades).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) "Planta de canabis" é tôda planta do gênero canabis.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) "Resina de canabis" é a resina separada, em bruto ou purificada, obtida da planta de canabis.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) "Arbusto de coca" é tôda planta do gênero erythroxilon.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;f) "Fôlha de coca" é a fôlha do arbusto de coca da qual tôda a ecgonina, a cocaína ou qualquer outro alcalóide da ecgonina não tenham sido retirados.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;g) "Comissão" é a Comissão de Entorpecentes do Conselho.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;h) "Conselho" é o Conselho Econômico e Social das Nações Unidas.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;i) "Cultivo" é o cultivo da papoila que produz o ópio, do arbusto da coca ou da planta da canabis.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;j) "Entorpecente" é tôda substância natural ou sintética que figure nas listas I e II.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;k) "Assembléia Geral" é a Assembléia Geral das Nações Unidas.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;l) "Tráfico ilícito" é o cultivo ou qualquer tráfico de entorpecentes que contrariem as disposições da presente Convenção.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;m) "Importação" e "exportação" significam, cada têrmo tomado em seu sentido particular, o transporte material de entorpecentes de um para outro Estado, ou de um para outro território de um mesmo Estado.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;n) "Fabricação" é qualquer processo que não seja de produção e que permita obter entorpecentes, inclusive a refinação e a transformação de um entorpecente em outro.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;o) "Ópio medicinal" é o ópio que sofreu a preparação necessária a seu uso médico.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;p) "Ópio" é a seiva coagulada da dormideira.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;q) "Dormideira" é a planta da espécie Papaver somniferum L.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;r) "Palha de dormideira" significa tôdas as partes (com exceção das sementes) da planta da dormideira depois de cortada.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;s) "Preparado" é a mistura, sólida ou líquida, que contenha entorpecentes.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;t) "Produção" é a separação do ópio das fôlhas de coca, de canabis e sua resina das plantas de que se obtém.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;u) "Lista I", "Lista II", "Lista III" e "Lista IV" são as listas de entorpecentes ou preparados que, com essa numeração, se anexam à presente Convenção, com as modificações que se lhe introduzam periodicamente segundo o disposto no Artigo 3.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;v) "Secretário-Geral" é o Secretário-Geral das Nações Unidas.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;w) "Estoques especiais" são as quantidades de entorpecentes conservados num país ou território na posse do Govêrno dêsse país ou território para fins oficiais&nbsp;especiais e para fazer face a circunstâncias excepcionais; e da mesma forma se deve entender a expressão "fins especiais".</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;x) "Estoques" são as quantidades de entorpecentes mantidas num país ou território e que se destinam:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;I) Ao consumo no país ou território para fins médicos e científicos;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;II) À utilização no país ou território para fabricação ou preparo de entorpecentes e outras substâncias;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;III) À exportação, com exclusão, entretanto, das quantidades que no país ou território, se encontram no poder de</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;IV) Farmacêuticos ou outros distribuidores varejistas autorizados e de instituições ou pessoas qualificadas para o exercício devidamente autorizado de funções terapêuticas ou científicas; ou</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;V) Como "estoques especiais".</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;y) "Território" é qualquer porção de um Estado considerada distinta parar os efeitos da aplicação do sistema de certificados de importação e autorizações de exportação a que se refere o Artigo 31. Esta definição não se aplica ao têrmo "território" usado nos artigos 42 e 46.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. Para os fins desta Convenção, considera-se "consumido" o entorpecente entregue a uma pessoa ou emprêsa para distribuição no varejo, para uso médico ou pesquisa científica; e no mesmo sentido se entenderá a palavra "consumo".</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 2</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Substâncias sujeitas à fiscalização</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. Com exceção das medidas de fiscalização que se limitam a determinados entorpecentes as substâncias da Lista I estarão sujeitas a tôdas as medidas de fiscalização aplicáveis aos entorpecentes em virtude da presente Convenção e, em particular às previstas nos artigos 4 (<I>c</I>) 19 - 20 - 21 - 29 - 30 - 31 - 32 - 33 - 34 e 37.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. Os entorpecentes da Lista II estarão sujeitos às mesmas medidas de fiscalização dos da Lista I com exceção das medidas previstas no artigo 30 parágrafo 2 e 5 no que se refere ao comércio à varejo.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. Os preparados não incluídos na Lista III estarão sujeitos à mesma fiscalização que os entorpecentes nêles contidos mas as estimativas (artigo 19) e as estatísticas (artigo 20) que não se referirem a êsses entorpecentes não serão exigidas com relação aos referidos preparados nem lhe serão aplicados os dispositivos do artigo 29 (parágrafo 2. <I>c</I>), do artigo 30 (parágrafo 1º <I>b</I>, II).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;4. Os preparados da Lista III estarão sujeitos às mesmas medidas de fiscalização que os que contenham entorpecentes da Lista II. Não se lhes aplicarão, entretanto, as disposições do artigo 31, parágrafos 1 (<I>b</I>) e 4 a 15, e para os fins de estimativa (artigo 19) e de estatística artigo 20) a informação exigida se restringirá às quantidades de entorpecentes usados em sua fabricação.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;5. Os entorpecentes da Lista IV serão também incluídos na Lista I e estarão sujeitos a tôdas as medidas de fiscalização aplicáveis aos entorpecentes que figuram nesta última Lista, e mais as seguintes:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) as Partes adotarão tôdas as medidas especiais de fiscalização que julguem necessárias em vista das propriedades particularmente perigosas dos entorpecentes visados; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) as Partes proibirão a produção, fabricação, exportação e importação, comércio, posse ou uso de tais entorpecentes, se, no seu conceito pelas condições existentes em seu país este é o meio mais eficaz de proteger a saúde e bem-estar público. Êsse dispositivo não se aplicará às quantidades necessárias para pesquisa médica e científica apenas, incluídas as experiências clínicas com tais entorpecentes feitas sob ou sujeitas à supervisão e fiscalização das ditas Partes.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;6. Além das medidas de fiscalização aplicáveis a todos os entorpecentes da Lista I, o ópio estará sujeito às disposições dos artigos 23 e 24; a fôlha de coca às dos artigos 26 e 27 e a canabis às do artigo 28.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;7. A dormideira, o arbusto de coca e a planta de canabis, a palha da dormideira e as fôlhas de canabis estarão sujeitos, às medidas de fiscalização prescritas nos artigos 22 a 24; 22, 26 e 27; 22 e 28; 25 e 28, respectivamente.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;8. As Partes farão todo o possível para aplicar medidas práticas de fiscalização a substâncias não sujeitas às disposições desta Convenção, mas que podem ser utilizadas na fabricação ilícita de entorpecentes.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;9. As Partes não estarão obrigadas à aplicação das disposições da presente Convenção aos entorpecentes comumente usados na indústria para fins não médicos ou científicos desde que:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) assegurem, por apropriado método de desnaturação ou por outros meios, que os entorpecentes dessa forma usados não venham prestar-se o uso indébito ou produzir efeitos nocivos artigo 3, parágrafo 3) e que as substâncias perigosas não possam ser pràticamente recuperadas; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) incluam nos dados estatísticos (artigo 20) fornecidos as quantidades de cada entorpecente desta forma utilizado.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 3</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Modificações da esfera de aplicação da fiscalização</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. Se uma das Partes ou a Organização Mundial de Saúde estiver de posse de informação que, na sua opinião, torne conveniente uma modificação em qualquer das Listas notificará o Secretário-Geral, fornecendo-lhe todos os dados em apoio de sua notificação.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. O Secretário-Geral transmitirá tal notificação, e tôda informação que considere importante às Partes, à Comissão e, se a notificação é feita por uma das Partes à Organização Mundial de Saúde.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. Quando a notificação se referir a uma substância ainda não incluída nas Listas I ou II:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;I - as Partes examinarão, à luz das informações obtidas, a possibilidade de aplicação provisória, a substância em aprêço de tôdas as medidas de fiscalização aplicáveis aos entorpecentes da Lista I;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;II - Enquanto não der sua decisão, de acôrdo com o subparágrafo III do presente parágrafo, a Comissão poderá determinar que as Partes apliquem provisòriamente à tal substância, tôdas as medidas de fiscalização aplicáveis aos entorpecentes da Lista I. As Partes aplicarão provisòriamente tais medidas à Substância em questão.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;III - Se a Organização Mundial de Saúde constatar que a substância se presta a similar abusos e pode produzir efeitos nocivos semelhantes aos entorpecentes das Listas I e II ou ser transformada em entorpecente, comunicará isso à Comissão, a qual, de acôrdo com a recomendação da Organização Mundial de Saúde, poderá decidir que a substância seja incluída nas Listas I e II.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;4. Se a Organização Mundial de Saúde achar que um preparado, dadas as substâncias que contém, não se presta a uso indevido e não pode produzir efeitos nocivos (parágrafo 3) e que o entorpecente nêle contido não é fàcilmente recuperável, a Comissão poderá, de acôrdo com recomendação da Organização Mundial de Saúde, incluir êste entorpecente na Lista III.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;5. Se a Organização Mundial de Saúde achar que um entorpecente da Lista I é particularmente suscetível de uso indevido e de produzir efeitos nocivos (parágrafo 3) e que tal suscetibilidade não é compensada por apreciáveis vantagens terapêuticas só possuídas pelos entorpecentes da Lista IV, a Comissão poderá, de acôrdo com a recomendação da Organização Mundial de Saúde incluir êste entorpecente na Lista IV.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;6. Quando uma notificação se referir a um entorpecente já incluído nas Listas I ou II ou a um preparado da Lista III, a Comissão, além das medidas previstas no parágrafo 5, poderá de acôrdo com a recomendação da Organização Mundial de Saúde, modificar qualquer Lista:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) transferindo um entorpecente da Lista I para a Lista II ou da Lista II para a Lista I; ou</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) retirando um entorpecente ou um preparado conforme o caso, de uma das Listas.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;7. Tôda decisão tomada pela comissão de acôrdo com êste artigo, será comunicada pelo Secretário-Geral a todos os Estados-membros das Nações Unidas; aos Estados não membros que sejam Partes na Convenção; à Organização Mundial de Saúde e ao Órgão. A referida decisão entrará em vigor com relação a cada uma das Partes, na data de recebimento de tal comunicação, e as Partes adotarão então as medidas necessárias, de acôrdo com esta Convenção.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;8. a) As decisões da Comissão, que modifiquem quaisquer das Listas estarão sujeitas à revisão pelo Conselho, por solicitação de qualquer das Partes apresentada dentro de noventa dias a partir da data de recebimento da notificação da decisão. O pedido de revisão será apresentado ao Secretário-Geral, juntamente com tôdas as informações cabíveis em apoio ao pedido.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) O Secretário-Geral transmitirá cópia do pedido de revisão e das informações, à Comissão, à Organização Mundial de Saúde e a tôda as Partes e pedirá que formulem suas observações dentro de noventa dias. Tôdas as observações recebidas serão submetidas à consideração do Conselho.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) O Conselho poderá confirmar, modificar ou revogar a decisão da Comissão, e a decisão do Conselho será definitiva. A decisão do Conselho será transmitida aos Estados-membros das Nações Unidas, aos Estados não membros Partes na Convenção, à Comissão, à Organização Mundial de Saúde e ao Órgão.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) Durante os trâmites da revisão, vigorará a decisão da Comissão.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;9. As decisões da Comissão, adotadas de acôrdo com êste artigo não estarão sujeitas ao processo de revisão previsto no artigo 7.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 4</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Obrigações Gerais</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;As Partes adotarão tôdas as medidas legislativas e administrativas que possam ser necessárias:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a)&nbsp;à entrada em vigor e ao cumprimento das disposições da presente Convenção em seus respectivos territórios;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) à cooperação com os demais Estados na execução das disposições da presente Convenção;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) à limitação exclusiva&nbsp;à fins médicos e científicos, da produção, fabricação, exportação, importação, distribuição, comércio, uso e posse de entorpecentes, dentro dos dispositivos da presente Convenção.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 5</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Órgãos internacionais de fiscalização</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;As Partes, reconhecendo a competência das Nações Unidas em matéria de fiscalização internacional de entorpecentes, concordam em conferir à Comissão de Entorpecentes do Conselho Econômico e Social e ao Órgão Internacional de Fiscalização de Entorpecentes, respectivamente, as funções que a presente Convenção lhes confere.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 6</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Despesas dos órgãos Internacionais de fiscalização</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;As despesas da Comissão e do Órgão serão custeadas pelas Nações Unidas na forma que venha decidir a Assembléia Geral. As Partes que não sejam membros das Nações Unidas contribuirão com as importâncias que a Assembléia Geral considere equitativas e fixe periòdicamente, após consulta aos govêrnos dessas Partes.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 7</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Revisão das Decisões e Recomendações da Comissão</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Excetuadas as decisões tomadas de acôrdo com o artigo 3, tôda decisão ou recomendação adotada pela Comissão estará sujeita à aprovação ou modificação por parte do Conselho ou da Assembléia Geral da mesma forma que as demais decisões ou recomendações da Comissão.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 8</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Funções da Comissão</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;A Comissão está autorizada a estudar tôdas as questões relacionadas com os objetivos desta Convenção, e, em particular:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) modificar as listas de acôrdo com o artigo 3;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) pedir a atenção do Órgão para quaisquer assuntos, que possam interessar às suas funções;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) fazer recomendações para a execução das finalidades e dispositivos desta Convenção, inclusive de programas de investigação científica e troca de informações de natureza técnica e científica; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) pedir a atenção dos Estados não Partes para decisões ou recomendações que venha a adotar nos têrmos da presente Convenção, a fim de que os referidos Estados examinem a possibilidade de tomar medidas de acôrdo com tais decisões e recomendações.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 9</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Composição do Órgão</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. O Órgão se comporá de onze membros, eleitos pelo Conselho na seguinte forma:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) Três membros que possuam experiência médica, farmacológica ou farmacêutica, escolhidos de uma lista de pelo menos, cinco pessoas indicadas pela Organização Mundial de Saúde;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) Oito membros escolhidos de uma lista de pessoas indicadas pelos Estados Membros das Nações Unidas as e pelas Partes que não sejam membros das Nações Unidas.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. Os membros do Órgão deverão ser pessoas que, por sua competência, imparcialidade e desinterêsse, inspirem confiança geral. Durante seu mandato não poderão ocupar qualquer cargo, nem exercer qualquer atividade que possa prejudicar sua imparcialidade no desempenho de sua funções. O Conselho, de acôrdo com o Órgão, tomará tôdas as medidas necessárias para garantir a total independência técnica do Órgão no desempenho de suas atribuições.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. O Conselho, tendo na devida conta o princípio da representação geográfica equitativa, estudará a conveniência de que tomem parte no Órgão, em proporção equitativa, pessoas que conheçam a situação em matéria de entorpecentes nos países produtores, fabricantes e consumidores e vinculados a êsses países.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 10</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Duração do mandato e remuneração dos membros do Órgão</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. Os membros do Órgão exercerão suas funções durante três anos e poderão ser reeleitos.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. O mandato de cada membro do órgão expirará na véspera da primeira sessão do Órgão da qual o seu sucessor tenha o direito de participar.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. O membro do Órgão que deixar de assistir a três sessões consecutivas, será considerado como havendo renunciado.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;4. O Conselho, por recomendação do Órgão, poderá destituir um membro do órgão que haja deixado de possuir as condições necessárias para dêle fazer parte conforme o parágrafo 2 do art. 9. A referida recomendação deverá ser feita pelo voto afirmativo de 8 membros do Órgão.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;5. Se durante o mandato de um membro se verificar a vacância do cargo, o Conselho preencherá o mesmo com a maior brevidade possível e de acôrdo com as disposições do artigo 9 que couberem, elegendo outro membro para completar o tempo que resta do mandato.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;6. Os membros do Órgão perceberão uma remuneração adequada, fixada pela Assembléia Geral.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 11</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Regulamento interno do Órgão</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. O Órgão elegerá o seu Presidente e demais funcionários necessários ao seu funcionamento e aprovará o seu regulamento interno.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. O Órgão se reunirá com a freqüência que julgar necessária para o bom desempenho de suas funções, mas deverá realizar pelo menos duas sessões cada ano.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. O "quorum" necessário para as reuniões do Órgão será de sete membros.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 12</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Funcionamento do sistema de estimativas</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. O Órgão fixará a data ou as datas e a forma em que deverão ser fornecidas as estimativas de que trata o artigo 19, e prescreverá formulários para tal fim.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. O Órgão pedirá aos governos dos países e territórios, aos quais não se aplica a presente Convenção, que forneçam as sua estimativas de acôrdo com o disposto na presente convenção.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. Se um Estado deixar de fornecer na data estabelecida as estimativas referentes a qualquer de seus territórios, o Órgão o fará, na medida do possível. As referidas estimativas sempre que possível, serão feitas com a colaboração do govêrno em causa.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;4. O Órgão examinará as estimativas, inclusive as suplementares e, salvo quando se trate de quantidades de entorpecentes conservados para fins especiais, poderá pedir os dados julgados necessários a respeito de qualquer país ou território em cujo nome haja sido feita a estimativa, visando completá-la ou esclarecer qualquer declaração nela contida.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;5. O Órgão confirmará, com a possível brevidade as estimativas inclusive as suplementares, ou as modificará com o consentimento do govêrno interessado.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;6. Além dos relatórios mencionados no artigo 15, o Órgão publicará, nas datas que julgar conveniente fixar, mas pelo menos uma vez ao ano, as informações sôbre estimativas que, na sua opinião, facilitarem a execução da presente Convenção.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 13</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Funcionamento do Sistema de Estatísticas</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. O Órgão determinará a maneira e a forma pela qual devem ser feitas as estatísticas, segundo o disposto no artigo 20, e prescreverá os formulários para êsse fim.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. O Órgão examinará as estatísticas recebidas, a fim de determinar se as Partes ou qualquer outro Estado cumprem com as disposições da presente Convenção.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. O Órgão poderá solicitar os dados adicionais que julgar necessários para completar ou explicar as informações contidas nas estatísticas.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;4. O Órgão não terá competência para formular objeções nem expressar a sua opinião sôbre dados estatísticos referentes a entorpecentes destinados a fins especiais.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 14</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Medidas do Órgão para assegurar o cumprimento das disposições da Convenção</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. a) Se, com base no exame das informações que lhe forem prestadas pelos Governos nos têrmos dos dispositivos da presente Convenção, ou de informações transmitidas por órgãos das Nações Unidas relacionadas com questões decorrentes dos mesmos dispositivos, o Órgão tem motivo de crer que as finalidades da presente Convenção estão sèriamente ameaçadas em virtude do não cumprimento, por parte de qualquer país ou território, dos dispositivos em aprêço, terá o Órgão o direito de pedir explicações do Govêrno do país ou território em causa. Sem prejuízo do direito do Órgão de chamar a atenção das Partes, do Conselho e da Comissão para o assunto&nbsp;a que se refere a alínea (c) abaixo, o pedido de informação ou explicação, feito a um govêrno, será confidencial.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) Após a ação tomada nos têrmos da alínea (a) acima, o Órgão, se julgar conveniente, poderá pedir ao Govêrno interessado que adote as medidas corretivas que pareçam no momento necessárias para a execução dos dispositivos da presente Convenção.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) Se o Órgão achar que o govêrno em causa deixou de dar explicações satisfatórias quando convidada a fazê-lo de acôrdo com a alínea (a) ou não tomou medidas corretivas que lhe foram solicitadas segundo a alínea (b), poderá pedir, para o assunto, a atenção das Partes, do Conselho e da Comissão.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. Ao alertar as Partes, o Conselho e a Comissão para qualquer questão nos têrmos do parágrafo 1 (c) acima, o Órgão poderá, se achar necessário, recomendar às Partes que cessem de importar e exportar entorpecente, ou ambas as coisas do ou para o país ou território em aprêço, por um determinado período ou até que julgue satisfatória a situação naquele país ou território. O Estado interessado poderá levar a questão ao Conselho.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. O Órgão terá direito de publicar um relatório sôbre qualquer assunto relacionado com as disposições dêste artigo e comunicá-lo ao Conselho que o encaminhará a tôdas as Partes. Se o Órgão publicar, no relatório, uma decisão tomada em virtude dêste artigo ou qualquer informação com êle relacionada, deverá também publicar no mesmo, os pontos de vista do govêrno em causa, se êste o solicitar.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;4. Se, em qualquer caso, a decisão do Órgão, divulgada nos têrmos dêste artigo, não fôr unânime, deverá também ser publicada os pontos de vista da minoria.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;5. Quando o Órgão, nos têrmos dêste artigo, discutir uma questão que interêsse diretamente a um país, êste deverá ser convidado a fazer-se representar na reunião.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;6. As decisões do Órgão com relação a êste artigo serão tomadas por maioria de dois terços da totalidade de seus membros.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 15</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Informações do Órgão</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. O Órgão preparará um relatório anual sôbre o seu trabalho e os relatórios adicionais que julgar necessários dos quais conste também uma análise das informações sôbre estimativas e estatísticas de que disponha, e, nos casos apropriados, uma exposição das explicações, se houver, dadas pelos ou solicitadas aos Governos com quaisquer observações e recomendações que deseje formular. Êsses relatórios serão submetidos ao Conselho através da Comissão, a qual poderá fazer os comentários que julgar oportunos.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. Os relatórios serão comunicados às Partes e publicados, posteriormente, pelo Secretário Geral. As Partes permitirão sua distribuição, sem restrições.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 16</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Secretaria</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Os serviços de secretaria da Comissão e do Órgão serão fornecidos pelo Secretário Geral.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 17</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Administração Especial</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;As Partes manterão uma administração especial para o fim de aplicação dos dispositivos da&nbsp;presente Convenção.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 18</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Informações que as Partes deverão fornecer ao Secretário-Geral</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. As Partes fornecerão ao Secretario-Geral as informações que a Comissão pedir, por necessárias ao desempenho de suas funções e, em particular:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) um relatório anual sôbre a aplicação da Convenção em cada um de seus territórios;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) o têxto de tôdas as leis e regulamentos promulgados periòdicamente para pôr em prática esta Convenção;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) dados solicitados pela Comissão sôbre tráfico ilícito, inclusive detalhes sôbre cada caso constatado e julgado importante, para informação das fontes de onde provêm os entorpecentes objeto dêsse tráfico e das quantidades e métodos usados pelos traficantes; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) os nomes e os endereços das autoridades governamentais que podem expedir autorizações e certificados de exportação e importação.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. As Partes fornecerão os dados mencionados no parágrafo anterior, da maneira e nas datas estabelecidas pela Comissão, utilizando os formulários por ela indicados.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 19</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Estimativas das necessidades de entorpecentes</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. As partes fornecerão ao Órgão, com relação a cada um dos seus territórios, da maneira e forma prescritas e em formulários por êle fornecidos, estimativas sôbre o seguinte:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) as quantidades de entorpecentes que serão consumidas com finalidades médicas e científicas;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) as quantidades de entorpecentes que serão utilizadas para fabricar outros entorpecentes, os preparados da Lista III e as substâncias às quais não se aplica esta Convenção;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) os estoques de entorpecentes a 31 de dezembro do ano a&nbsp;que se referem as previsões;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) as quantidades de entorpecentes necessárias para acréscimo aos estoques especiais.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. Sujeito às deduções a que se refere o parágrafo 3 do artigo 21 o total das estimativas para cada território e para cada entorpecente será a soma das quantidades especificadas nas alíneas (a), (b) e (d) do parágrafo 1 dêste artigo, com o acréscimo de qualquer quantidade necessária para que os estoques existentes a 31 de dezembro do ano precedente alcancem os níveis calculados de acôrdo com a alínea (c) do parágrafo 1.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. Qualquer Estado poderá fornecer durante o ano estimativas suplementares com as razões das circunstâncias que justifiquem tais estimativas.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;4. As Partes comunicarão ao Órgão o método usado para determinar as quantidades constantes das estimativas e qualquer modificação introduzida no referido método.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;5. Sob reserva das deduções mencionadas no parágrafo 3 do artigo 21, as estimativas não deverão ser excedidas.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 20</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Estatísticas fornecidas ao Órgão</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. As Partes&nbsp;remeterão ao Órgão, com referência a cada um de seus territórios, da maneira e na forma que êle estabelecer e em formulários fornecidos pelo mesmo, os dados estatísticos seguintes:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) produção ou fabricação de entorpecentes;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) emprêgo de entorpecentes para fabricação de outros entorpecentes, dos preparados da Lista III e de substâncias às quais não se aplica esta Convenção, bem como da palha de dormideira para fabricação de entorpecentes;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) consumo de entorpecentes;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) importação e exportação de entorpecentes e de palha de dormideira;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) apreensão de entorpecentes e destino que lhes é dado;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;f) estoques de entorpecentes a 31 de dezembro do ano a que se refere a estatística.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. a) as estatísticas sôbre os assuntos do parágrafo 1 (com exceção do da alínea <I>d) </I>serão preparadas anualmente e enviadas ao Órgão até 30 de junho do ano seguinte ao que se referem;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) as estatísticas sôbre os assuntos mencionados na alínea <I>d</I> do parágrafo 1 serão preparadas trimestralmente e enviadas ao Órgão no mês seguinte ao trimestre a que se referem.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. Além do que trata o parágrafo 1 dêste artigo, as Partes poderão também fornecer ao Órgão, na medida do possível, com referência a cada um de seus territórios, informação sôbre as áreas (em hectares) cultivadas para a produção do ópio.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;4. As Partes não são obrigadas a fornecer dados estatísticos relativos a estoques especiais, porém deverão apresentar, separadamente, estatísticas dos entorpecentes importados ou obtidos no país ou território para fins especiais, bem como as quantidades de entorpecentes retiradas de estoques especiais para atender necessidades da população civil.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 21</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Limitação da Fabricação e da Importação</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. A quantidade total de cada entorpecente fabricado ou importado por cada país ou território, em um ano, não excederá as somas seguintes:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) a quantidade consumida, dentro dos limites da estimativa correspondente, para fins médicos ou científicos;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) a quantidade utilizada, dentro dos limites da estimativa correspondente, para fabricação de outros entorpecentes de preparados da Lista III e de substâncias às quais não se aplica esta Convenção;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) a quantidade exportada;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) a quantidade adicionada ao estoque, com a finalidade de levá-lo ao nível fixado na estimativa correspondente;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) a quantidade adquirida, dentro do limite da estimativa correspondente, para fins especiais.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. Da soma das quantidades indicadas no parágrafo 1, será deduzida tôda quantidade que tenha sido apreendida e empregada para uso lícito, assim como tôda quantidade que tiver sido retirada dos estoques especiais para as necessidades da população civil.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. Se o Órgão chegar à conclusão de que a quantidade fabricada ou importada em um ano determinado excede as somas das quantidades especificadas no parágrafo 1, feitas as deduções prescritas no parágrafo 2 dêste artigo, todo excedente verificado ao fim do ano será deduzido, no ano seguinte, da quantidade a ser fabricada ou importada e do total das estimativas determinado no parágrafo 2 do artigo 19.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;4. a) Se fôr evidente pelas estatísticas das importações ou exportações (artigo 20) que a quantidade exportada para qualquer país ou território excede o total das estimativas feitas para aquêle país ou território, nos têrmos do parágrafo 2 do artigo 19, aumentado das quantidades dadas como exportadas e feita a dedução de qualquer excedente constatado nos têrmos do parágrafo 3 do presente artigo, poderá o Órgão notificar tal fato aos Estados que, na sua opinião, devam ser informados.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) Recebida esta notificação, as Partes não autorizarão, durante o ano, em curso, nenhuma nova exportação do entorpecente em questão para o país ou território em causa, salvo:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;I - se nova estimativa suplementar fôr fornecida para o país ou território em causa referente à quantidade importada em excesso e à quantidade suplementar dada como necessária; ou</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;II - em casos excepcionais quando, a juízo do Govêrno do país exportador, a exportação fôr necessária ao tratamento dos enfermos.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 22</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Dispositivo especial aplicável ao cultivo</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Quando as condições existentes no país ou num território de uma das Partes indicarem a juízo desta última, que a proibição do cultivo da dormideira, do arbusto de coca e da planta da canabis é a medida mais adequada para poteger a saúde pública e evitar que os entorpecentes sejam usados no tráfico ilicíto, a Parte em causa proibirá aquêle cultivo.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 23</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Organismos Nacionais do Órgão</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. A Parte que permitir o cultivo da dormideira para produção do ópio criará, se ainda não o fêz, e manterá um ou mais organismos oficiais (designados daqui por diante neste artigo pelo têrmo "organismo") para o desempenho das funções estipuladas no presente artigo.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. A Parte em questão aplicará ao cultivo da dormideira para produção do ópio e ao ópio as seguintes disposições:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) o organismo designará as áreas e as porções de terreno em que se permitirá o cultivo da dormideira para produção do ópio;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) só poderão dedicar-se ao referido cultivo os plantadores que possuam uma licença&nbsp;expedida pelo organismo;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) cada licença especificará a extensão do terreno em que é autorizado o cultivo;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) os plantadores de dormideira serão obrigados a entregar a totalidade de suas colheitas de ópio ao organismo. Êste comprará e tomará posse material das referidas colheitas, o mais depressa possível, o mais tardar quatro meses após a sua terminação;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) com relação ao ópio, caberá ao organismo, com exclusividade, o direito de importar, exportar, comerciar por atacado e manter os estoques que não se achem em poder dos fabricantes de alcalóides do ópio, de ópio medicinal e preparados do ópio. Não é necessário que as Partes estendam êsse direito exclusivo ao ópio medicinal e aos preparados&nbsp;à base de ópio.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3 As funções administrativas, a que se refere o parágrafo 2, serão desempenhadas por um único organismo oficial, se a Constituição da Parte interessada assim o permitir.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 24</P>
+<P align=center>Limitação da produção do Ópio para o Comércio Internacional</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. a) Se uma Parte projeta iniciar a produção do ópio ou aumentar a própria produção já existente, deverá levar em conta as necessidades mundiais, segundo as estimativas publicadas pelo Órgão, a fim de que a sua produção não venha causar a superprodução do ópio no mundo.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) Nenhuma parte permitirá a produção ou aumento da produção de ópio em seu território, se, a seu juízo, tal produção ou aumento de produção pode ocasionar tráfico ilícito dessa substância.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. a) Sem prejuízo do parágrafo 1, se uma Parte que, a 1º de janeiro de 1961 não produzia ópio para exportação, vier a desejar exportar o ópio que produz em quantidades não excedentes a cinco toneladas anuais, deverá notificar o Órgão juntando informações sôbre:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;I - a fiscalização que, de acôrdo com a presente Convenção, aplicará ao ópio a ser produzido e exportado; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;II - o nome do país ou países para os quais pretende exportar o ópio; e o Órgão poderá aprovar tal notificação ou recomendar à Parte que se exima de produzir ópio para exportação.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) Se uma Parte,&nbsp;à qual não se aplica o disposto no parágrafo 3, desejar produzir ópio para exportar em quantidades superiores a cinco toneladas anuais, deverá notificar o Conselho, juntando as informações que interessem e ainda:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;I - o cálculo das quantidades que serão produzidas para exportação;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;II - a fiscalização existente ou que se propõe aplicar ao ópio que será produzido;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;III - o nome do país ou países para os quais espera exportar tal ópio; e o Conselho aprovará a notificação ou poderá recomendar a Parte a eximir-se de produzir ópio para exportação.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. Não obstante o disposto nas alíneas <EM>a</EM> e <EM>b</EM> do parágrafo 2, uma Parte que, durante dez anos imediatamente anteriores a 1 de janeiro de 1961, tenha exportado o ópio que produziu, poderá continuar a exportar o ópio que produz.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;4. a) As partes só importarão ópio produzido no território de:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;I - uma Parte a que se refere o disposto no parágrafo 3;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;II - uma Parte que houver notificado o Órgão na forma prescrita na alínea <EM>a</EM> do parágrafo 2; ou</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;III - uma Parte que&nbsp;houver recebido a aprovação do Conselho na forma prescrita na alínea <EM>b</EM> do parágrafo;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) Não obstante o disposto na alínea <EM>a</EM> deste parágrafo, as Partes poderão importar ópio, produzido por qualquer&nbsp;país que o tenha produzido e exportado durante os dez anos anteriores a 1 de janeiro de 1961, sempre que referido país tenha criado e mantenha um organismo de fiscalização nacional para os fins previstos no artigo 23 e aplique meios eficazes para garantir que o ópio que produz não se desvia para o tráfico ilícito.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;5. As disposições dêste artigo não impedirão que as Partes:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) produzam ópio suficiente&nbsp;para as suas próprias necessidades; ou </P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) exportem para outras Partes, de conformidade com as disposições desta Convenção, o ópio apreendido no tráfico ilícito .</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 25</P>
+<P align=center>Fiscalização da Palha de Dormideira</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. As Partes que permitem o cultivo da dormideira, com fins outros que não sejam o da produção do ópio, adotarão todas as medidas necessárias para que:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) não se produza ópio dessa dormideira; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) se fiscalize de maneira adequada a fabricação de entorpecentes à base da planta de dormideira.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2 As Partes aplicarão à palha da dormideira o sistema de certificados de importação e licença de exportação, previstos nos parágrafos 4 a 15 do artigo 31.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. As Partes fornecerão, acêrca da importação e exportação da palha da dormideira, os mesmos dados estatísticos que se exigem para os entorpecentes a que se referem os parágrafos 1 <I>d</I> e 2 <I>b</I> do artigo 20.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 26</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Arbusto e fôlhas de coca</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. As Partes que permitem o cultivo do arbusto de coca aplicarão ao mesmo e às fôlhas de coca o sistema de fiscalização estabelecido no artigo 23 para a fiscalização da dormideira. Com referência, porém ao inciso <I>d</I> da parágrafo 2 do mesmo artigo, a única exigência imposta ao Organismo nacional de fiscalização é de tomar posse material das colheitas logo após a sua terminação.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. As Partes, na medida do possível procederão à erradicação de todos os arbustos de coca que cresçam no estado silvestre e destruir os que se cultivam ilicitamente.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 27</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Disposições suplementares relativas às fôlhas de coca</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. As Partes poderão autorizar o uso das fôlhas de coca para fabricação de agentes saporíferos que não contenham nenhum alcalóide, e autorizar, na quantidade necessária para tal uso a produção, importação, exportação, comércio e posse das referidas fôlhas.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. As Partes fornecerão, separadamente, estimativas (artigo 19) e informações estatísticas (artigo 20) referentes às fôlhas de coca destinadas à preparação do agente saporífero, exceto quando as mesmas fôlhas de coca forem utilizadas para extração de alcalóides e do saporífero, e se isto fôr declarado na informação estatística e nas estimativas.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 28</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Fiscalização da Canabis</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. Se uma Parte permite o cultivo da planta da canabis para a produção da canabis ou de sua resina, será aplicado a êsse cultivo o mesmo sistema de fiscalização estabelecido no artigo 23 para a fiscalização da dormideira.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. A presente Convenção não se aplicará ao cultivo da planta de canabis destinado exclusivamente a fins industriais (fibra e semente) ou hortículos.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. As Partes adotarão medidas necessárias para impedir o uso indevido e o tráfico ilícito das fôlhas da plantas da canabis.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 29</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Fabricação de Entorpecentes</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. As Partes exigirão que a fabricação de entorpecentes se faça sob o regime de licença, exceto quando fabricados por uma ou mais emprêsas estatais.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. As Partes:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) exercerão fiscalização sôbre tôdas as pessoas e emprêsas que se dediquem à fabricação de entorpecentes ou dela participem;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) submeterão a um regime de licença todos os estabelecimentos e locais em que se realize a referida fabricação;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) exigirão dos fabricantes autorizados de entorpecentes que obtenham licenças periódicas nas quais se especificarão a natureza e quantidades de entorpecentes que estarão capacitados a fabricar. Não será necessária, entretanto, a licença periódica para a fabricação dos preparados.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. As Partes impedirão que se acumulem em poder de fabricantes, quantidades de entorpecentes ou de palha de dormideira superiores às necessárias ao funcionamento normal da emprêsa, tendo em conta as condições que prevaleçam no mercado.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 30</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Comércio e Distribuição</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. a) As Partes exigirão que o comércio e a distribuição de entorpecentes se façam sob licenciamento, exceto quando realizados por uma ou mais emprêsas estatais.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) As Partes:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;I - fiscalizarão tôdas as pessoas e emprêsas que realizem ou se dediquem ao comércio e distribuição de entorpecentes; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;II - submeterão a licenciamento os estabelecimento e locais em que se realize o comércio e distribuição de entorpecentes. Não é necessária a licença com relação aos preparados.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) As disposições das alínea <I>a </I>e <I>b</I> relativas ao licenciamento não se aplicarão às pessoas devidamente autorizadas a exercer funções terapêuticas e científicas enquanto as exerçam.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. As Partes deverão também:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) impedir que se acumulem, em poder dos supra mencionados comerciantes, distribuidores, emprêsas estatais ou pessoas devidamente autorizadas, quantidades de entorpecentes e de palha de dormideira excedentes das necessárias para o exercício normal de seu comércio tendo em conta as condições existentes no mercado;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) I - exigir receita médica para fornecimento ou aviamento de entorpecentes a particulares. Esta exigência não se aplicará necessàriamente aos entorpecentes que uma pessoa possa obter, usar, aviar ou ministrar legalmente, no exercício de suas funções terapêuticas devidamente autorizadas;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;II - se as Partes considerarem estas medidas necessárias ou convenientes, exigirão que as receitas dos entorpecentes da Lista I se façam em formulários oficiais, a serem fornecidos, em forma de blocos, pelas autoridades públicas competentes ou pelas associações profissionais autorizadas.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. É desejável que as Partes exijam que os oferecimentos escritos ou impressos de entorpecentes; os anúncios de qualquer espécie ou literatura descritiva usados para fins comerciais; os envólucros internos de embalagens que contenham entorpecentes e as etiquetas e bulas com que se apresentam à venda os entorpecentes, tragam as denominações comuns internacionais estabelecidas pela Organização Mundial de Saúde.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;4. Se uma Parte considerar necessário ou desejável, deverá exigir que a embalagem interna ou o envólucro interior do entorpecente traga uma dupla faixa vermelha, perfeitamente visível. O envólucro exterior da embalagem que contenha o entorpecente não terá a dupla faixa vermelha.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;5. As Partes exigirão que, na etiqueta com que se apresenta à venda o entorpecente, se indique o seu conteúdo exato, com sua quantidade ou proporção. Êste requisito informativo do rótulo não se aplicará necessàriamente a um entorpecente entregue a pessoa mediante receita médica.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;6. As disposições dos páragrafos 2 e 5 não se aplicarão ao comércio a varejo nem à distribuição a varejo dos entorpecentes da Lista II.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 31</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Disposições especiais relativas ao comércio internacional</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. As Partes não permitirão a exportação de entorpecentes para nenhum país ou território, a não ser:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) de acôrdo com as leis e regulamentos do referido país ou território; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) dentro dos limites do total das estimativas para êsse país ou território, conforme está estabelecido no parágrafo 2 do artigo 19, mais as quantidades destinadas à reexportação.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. As Partes exercerão nos portos francos e nas zonas francas a mesma inspeção e fiscalização que nas demais partes de seu território, podendo mesmo aplicar medidas mais drásticas.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. As Partes:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) fiscalizarão mediante o licenciamento as importações e exportações de entorpecentes exceto quando estas sejam efetuadas por uma ou mais emprêsas do Estado; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) exercerão a fiscalização sôbre tôda a pessoa e tôda a emprêsa que se dedique à ou participe da importação&nbsp;e exportação de entorpecentes.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;4. a) As Partes que permitirem a importação ou exportação de entorpecentes exigirão uma autorização separada para cada importação ou exportação, quer se trate de um ou mais entorpecentes;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) na referida autorização será indicado o nome do entorpecente; a denominação comum internacional, se houver; a quantidade a importar ou exportar com o nome e o enderêço do importador e do exportador; e se especificará o período dentro do qual deverá se efetuar a importação ou exportação;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) a autorização de exportação indicará além disso, o número e a data do certificado de importação (parágrafo 5) e da autoridade que o tiver expedido;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) a autorização de importação poderá permitir que a mesma se efetua por meio de várias remessas.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;5. Antes de expedir um certificado de exportação, as Partes exigirão que a pessoa ou o estabelecimento que o tenha solicitado apresente um certificado de importação expedido pelas autoridades competentes dos país ou do território importador, em que conste que foi autorizada a importação do entorpecente ou dos entorpecentes nêle citados. As Partes obedecerão, da maneira mais praticável, ao modêlo de certificado de importação aprovado pela Comissão.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;6. Cada remessa deverá ser acompanhada de uma cópia da autorização de exportação, devendo o govêrno que o houver expedido enviar uma cópia ao govêrno do país ou território importador.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;7. a) Efetuada a importação, ou expirado o prazo para ela determinado, o govêrno do país ou território importador devolverá a autorização de exportação, devidamente anotado, ao govêrno do país ou território exportador;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) na anotação será indicada a quantidade efetivamente importada;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) ser fôr exportada uma quantidade inferior àquela mencionada na autorização de exportação, as autoridades competentes farão constar da referida autorização, bem como das cópias oficiais correspondentes, a quantidade efetivamente exportada.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;8. Serão proibidas as exportações em forma de remessa a uma caixa postal ou a um banco, por conta de pessoa ou entidade cujo nome difere daquele designado na autorização de exportação.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;9. Serão proibidas as exportações consignadas a um armazém de alfândega, a menos que no certificado de importação apresentado pela pessoa ou estabelecimento que pede a autorização de exportação o govêrno do país importador declare&nbsp;que aprovou a&nbsp;importação para seu depósito em tal armazém. Neste caso, a autorização de exportação deverá especificar que a remessa se fará para tal destino. Para se retirar uma remessa consignada a um armazém de alfândega, será necessária permissão escrita das autoridades em cuja jurisdição se encontre o armazém e se fôr remessa com destinatário no exterior será tida como nova exportação para os fins da presente Convenção.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;10. As remessas de entorpecentes que cheguem ao território de uma Parte ou dêle saiam sem a necessária autorização de exportação, deverão ser apreendidas pelas autoridades competentes.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;11. Nenhuma parte permitirá que passem por seu território remessas de entorpecentes destinadas a outro país, sejam ou não descarregadas do transportador, a menos que seja apresentada às suas autoridades competentes uma cópia da autorização de exportação e elas referentes.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;12. As autoridades competentes de um país ou território no qual foi permitido o trânsito de uma remessa de entorpecentes, deverão adotar tôdas as medidas necessárias para impedir que se lhe dê destino diferente do indicado na cópia da autorização de exportação que a acompanha, a menos que a alteração de destino seja autorizada pelo govêrno do país ou território de trânsito. O govêrno desse país ou território considerará tôda alteração de destino que lhe fôr solicitada como uma exportação do seu país ou território para o país&nbsp;ou território do nôvo destino. Se fôr autorizada a alteração do destino, serão aplicadas também as determinações das alíneas <I>a </I>e <I>b</I> do parágrafo 7, entre o país ou território de trânsito e o país ou território de procedência original da remessa.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;13. Nenhum remessa de entorpecentes que se ache em trânsito ou esteja depositada em um armazém de alfândega poderá ser submetida a qualquer manipulação que altere a natureza do entorpecente. Nem mesmo poderá ser modificada sua embalagem sem permissão das autoridades competentes.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;14. As disposições dos parágrafos 11 a 13, relativas ao trânsito de entorpecentes através do território de uma Parte, não se aplicarão quando se tratar de remessa em aeronave que não pouse no país ou território de trânsito. No caso de pousar a aeronave, aquelas disposições serão aplicadas na medida em que as circunstâncias o requeiram.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;15. As disposições do presente artigo se aplicarão sem prejuízo das disposições de qualquer acôrdo internacional que limite a fiscalização por qualquer das Partes, sôbre entorpecentes em trânsito.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;16. Salvo o disposto na alínea <I>a</I> do parágrafo 1 e no parágrafo 2, nenhuma outra disposição dêste artigo se aplicará aos preparados da Lista III.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 32</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Disposições especiais relativas ao transporte de drogas em maletas de socorro-urgente em navios e aeronaves das linhas internacionais</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. O transporte internacional, em navios ou aeronaves, de quantidades limitadas de entorpecentes necessários para prestação de primeiros auxílios ou para casos de urgência no decurso da viagem, não será considerado como importação, exportação ou trânsito no sentido desta Convenção.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. Deverão ser adotadas as precauções adequadas pelo país de matrícula, de maneira a ser evitado o uso indevido dos entorpecentes a que se refere o parágrafo 1, ou o seu desvio para fins ilícitos. A Comissão, após consulta às organizações internacionais competentes, recomendará tais precauções.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. Os entorpecentes transportados em navios ou aeronaves, de acôrdo com o parágrafo 1, estarão sujeitos às leis, regulamentos, permissões e licenças do país de matrícula, sem prejuízo do direito das autoridades locais competentes realizarem comprovações, inspeções ou adotar outras medidas de fiscalização a bordo do navio ou aeronave. O emprêgo dos referidos entorpecentes, em caso de necessidade urgente, não será considerado transgressão das exigências do inciso I da alínea <I>b</I> do parágrafo 2 do artigo 30.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 33</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Posse de entorpecentes</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;As Partes só permitirão a posse de entorpecentes mediante autorização legal.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 34</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Medidas de fiscalização e inspeção</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;As Partes exigirão:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) que tôdas as pessoas às quais se concedam licenças de acôrdo com a presente Convenção ou que ocupem cargos de direção ou de inspeção em uma emprêsa do Estado, criada para seus fins, tenham as necessárias qualificações para a fiel e eficaz execução dos dispositivos das leis e regulamentos feitos para cumprimento da mesma;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) que as autoridades administrativas, os fabricantes, os comerciantes, os cientistas, as instituições científicas e os hospitais possuam registros em que constem as quantidades de cada entorpecente fabricado, e cada aquisição e detenção de entorpecentes, por parte de pessoas. Êstes registros serão conservados por um período mínimo de dois anos. Quando forem utilizados talões (artigo 20 parágrafo 2 <I>b</I>) de receitas oficiais, os referidos talões serão também conservados por um período mínimo de dois anos.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 35</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Ação contra o tráfico ilícito</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Tendo na devida conta os seus sistemas constitucional, legal e administrativo, as Partes:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) adotarão medidas, no plano nacional, para a coordenação da ação preventiva e repressiva contra o tráfico ilícito, podendo designar um organismo adequado que se encarregue desta coordenação;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) prestar-se-ão mútua assistência na luta contra o tráfico ilícito de entorpecentes;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) cooperarão estreitamente entre si e com as organizações internacionais competentes de que sejam membros para manter uma luta coordenada contra o tráfico ilícito;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) providenciarão para que a referida cooperação internacional entre os serviços competentes se faça de maneira expedita; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) farão com que, quando se transmitam de um país para outro documentos legais para uma ação penal, a transmissão se efetue de maneira rápida aos órgãos indicados pelas Partes, sem prejuízo do direito de uma das Partes de exigir que os referidos documentos lhe sejam enviados por via diplomática.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 36</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Disposições Penais</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. Com ressalva das limitações de natureza constitucional, cada uma das Partes se obriga a adotar as medidas necessárias a fim de que o cultivo, a produção, fabricação, extração, preparação, posse, ofertas em geral, ofertas de venda, distribuição, compra, venda, entrega a qualquer título, corretagem, despacho, despacho em trânsito, transporte, importação e exportação de entorpecentes, feitos em desacôrdo com a presente Convenção ou de quaisquer outros atos que, em sua opinião, contrários à mesma, sejam considerados como delituosos, se cometidos intencionalmente, e que as infrações graves sejam castigadas de forma adequada, especialmente com pena de prisão ou outras de privação da liberdade.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. Observadas as restrições estabelecidas pelas respectivas constituições, sistema legal e legislação nacional de cada Parte:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) I - cada delito enumerado no parágrafo 1, ser fôr cometido em diferente países será considerado um delito distinto;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;II - serão considerados delitos puníveis na forma estabelecida no parágrafo 1, a participação deliberada a confabulação destinada à consumação de qualquer dos referidos crimes, bem como a tentativa de consumá-los, os atos preparatórios e as operações financeiras em conexão com os mesmos;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;III - as condenações pelos mesmos delitos, ocorridas no estrangeiro, serão tomadas em conta para efeito da reincidência; e </P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;IV - os delitos graves acima referidos, cometidos por nacionais estrangeiros, deverão ser julgados pela Parte em cujo território se encontra o criminoso se a extradição não fôr admitida por lei da Parte à qual foi solicitada, e se o criminoso já não houver sido julgado e sentenciado.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) É desejável que os crimes a que se referem o parágrafo 1 e o inciso II da alínea <EM>a</EM> do parágrafo 2 sejam incluídos entre os passíveis de extradição em qualquer tratado concluído ou que venha a ser concluído entre as Partes; e que, entre as Partes que não condicionam a extradição à existência de tratado ou à reciprocidade, sejam reconhecidos como crimes passíveis de extradição. Isso desde que a extradição seja concedida de conformidade com a lei da Parte à qual foi solicitada e que a Parte em questão tenha o direito de recusar efetuar a prisão ou conceder extradição nos casos em que suas autoridades competentes julguem que o delito não é suficientemente grave.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. As disposições do presente artigo estarão sujeitas no que se refere à matéria de jurisdição às do direito penal da Parte interessada.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;4. Nenhuma das disposições do presente artigo afetará o princípio de que os delitos a que se referem devam ser definidos, julgados e punidos de conformidade com a legislação nacional de cada Parte.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 37</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Apreensão e Confiscação</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Todo entorpecente, substância e equipamento empregados na prática ou tentativa de prática de qualquer dos delitos mencionados no artigo 36 serão sujeitos à apreensão e confisco.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 38</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Tratamento de Toxicômanos</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. As Partes darão especial atenção à concessão de facilidades para o tratamento médico, o cuidado e a reabilitação dos toxicômanos.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. Se a toxicomania constituir um problema grave para uma das Partes, e se seus recursos econômicos&nbsp;o permitirem, é conveniente que essa Parte conceda facilidades adequadas para o tratamento eficaz dos toxicômanos.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 39</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Aplicação de medidas de fiscalização nacional mais rigorosas que as estabelecidas pela presente Convenção</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Não obstante o disposto na presente Convenção, nada impede que as Partes venham adotar medidas de fiscalização mais rígidas ou rigorosas que as previstas na presente Convenção, e, em especial, exigir que os preparados da Lista III ou os entorpecentes da Lista II venham a ser submetidos a tôdas ou algumas das medidas de fiscalização aplicáveis aos entorpecentes da Lista I se, em sua opinião, seja isto necessário ou conveniente para proteger a saúde pública.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 40</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Idiomas da Convenção e processo de assinatura, ratificação e adesão</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. A presente Convenção, cujos textos nas línguas chinesa, espanhola, francêsa, inglêsa e russa são igualmente autênticos ficará até 1 de agôsto de 1961, aberta à assinatura de todos os Estados membros das Nações Unidas, de todos os Estados não membros que sejam Partes no Estatuto da Côrte Internacional de Justiça, dos membros de qualquer organismo especializado das Nações Unidas e de todo outro Estado que o Conselho venha convidar a tornar-se Parte.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. A presente Convenção está sujeita à ratificação. Os instrumentos de ratificação serão depositados junto ao Secretário Geral.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. Depois de 1 de agôsto de 1961, os Estados a que se refere o parágrafo 1 poderão aderir à presente Convenção. Os instrumentos de adesão serão depositados junto ao Secretário Geral.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 41</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Entrada em vigor</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. A presente Convenção entrará em vigor no trigésimo dia que se seguir à data do depósito do quadragésimo instrumento de ratificação ou adesão, na fôrma estabelecida no art. 40.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. Com relação a qualquer outro Estado que deposite o seu instrumento de ratificação ou adesão depois do depósito do quadragésimo instrumento, esta Convenção entrará em vigor no trigésimo dia que se seguir ao depósito, pelo referido Estado, do seu instrumento de ratificação ou adesão.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 42</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Aplicação territorial</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;A presente Convenção se aplicará a todos os territórios não-metropolitanos, de cujas relações internacionais seja responsável qualquer das Partes, exceto quando seja necessário o consentimento prévio de tal território em virtude da Constituição da Parte ou do território interessado ou do costume. Neste caso, no menor prazo possível, a Parte procurará obter o necessário consentimento do território, e, uma vez obtido, fará a notificação ao Secretário Geral. A atual Convenção se aplicará ao território ou territórios mencionados na referida notificação, a partir da data de seu recebimento pelo Secretário-Geral. Nos casos em que não seja necessário o consentimento prévio do território não-metropolitano, a Parte interessada declarará, no momento da assinatura, da ratificação ou da adesão, a que território ou territórios não-metropolitanos se aplicará a presente Convenção.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 43</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Territórios a que se referem os artigos 19, 20, 21 e 31</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. As Partes poderão notificar ao Secretário-Geral que, para os efeitos dos arts. 19, 20, 21 e 31, um de seus territórios está dividido em dois ou mais territórios, ou que dois ou mais de seus territórios estão consolidados num só.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. Duas ou mais Partes poderão notificar ao Secretário-Geral que em conseqüência do estabelecimento de uma união alfandegária entre elas, passam à constituir um só território para os efeitos dos arts. 19, 20, 21 e 31.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. Tôda notificação nos têrmos dos parágrafos 1º e 2º dêste artigo, terá efeito a primeiro de janeiro do ano seguinte àquele em que foi feita.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 44</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Terminação dos Acôrdos Internacionais anteriores</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Ao entrar em vigor a presente Convenção, suas disposições farão cessar e substituirão, entre as Partes, as disposições dos seguintes instrumentos:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) Convenção Internacional do Ópio assinada na Haia, a 23 de janeiro de 1912;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) Acôrdo relativo à Fabricação, ao Comércio Interno e ao Uso do Ópio Preparado, assinado em Genebra a 11 de fevereiro de 1925;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) Convenção Internacional do Ópio, assinada em Genebra a 19 de fevereiro de 1925;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) Convenção para Limitar a Fabricação e Regulamentar a Distribuição de Entorpecentes assinada em Genebra a 13 de julho de 1931;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) Acôrdo para o Contrôle do Fumo do Ópio no Extremo Oriente, assinado em Bangkok a 27 de novembro de 1931;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;f) Protocolo assinado em Lake Success, a 11 de dezembro de 1946, de emenda aos Acôrdos Convenções e Protocolos sôbre entorpecentes, concluídos na Haia a 23 de janeiro de 1912; em Genebra, a 11 de fevereiro de 1925, a 19 de fevereiro de 1925 e a 13 de julho de 1931; em Bangkok, a 27 de novembro de 1931 e em Genebra, a 26 de junho de 1936, exceto em relação à última Convenção citada.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;g) As Convenções e Acôrdos mencionados nas alíneas <EM>a)</EM>, <EM>b)</EM>, <EM>c)</EM>, <EM>d)</EM> e <EM>e)</EM> emendadas pelo Protocolo de 1946, referido na alínea <EM>f)</EM>.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;h) Protocolo assinado em Paris, a 19 de novembro de 1948, para submeter à fiscalização internacional drogas não incluídas na Convenção de 13 de junho de 1931, visando limitar a fabricação e regulamentar a distribuição de entorpecentes, emendadas pelo Protocolo assinado em Lake Success, a 11 de dezembro de 1946;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;i) Protocolo para limitar e regulamentar o cultivo da dormideira, a produção, o comércio internacional, o comércio em grosso e o uso do Ópio, assinado em Nova York a 23 de julho de 1953, no caso do referido Protocolo entrar em vigor.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. Ao entrar em vigor a presente Convenção, o art. 9º da Convenção para a Supressão do Tráfico Ilícito de Entorpecentes, assinada em Genebra, a 26 de junho de 1936, cessará e será substituído entre as Partes na citada Convenção que sejam também Partes na presente Convenção pela alínea <EM>b)</EM> do parágrafo 2º do art. 36 da presente Convenção com a ressalva de que qualquer das Partes em questão poderá notificar o Secretário-Geral que continua a manter em vigor o referido art. 9º.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 45</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Disposições Transitórias</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. A partir da data da entrada em vigor da presente Convenção (parágrafo 1º do art. 41), as funções do Órgão a que se refere o art. 9º serão desempenhadas provisòriamente pelo Comitê Central Permanente do Ópio, constituído na forma do capítulo VI da Convenção a que se refere a alínea <EM>c)</EM> do art. 44 modificada, e pelo Órgão de Contrôle de Entorpecentes, constituído na forma do capítulo II da Convenção, a que se refere a alínea <EM>d)</EM> do art. 44, modificada segundo sejam as respectivas e referidas funções requeridas.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. O Conselho fixará a data em que iniciará suas funções o nôvo Órgão de que trata o art. 9º. A partir dessa data, aquele Órgão exercerá, com referência aos Estados Partes nos acordos enumerados no artigo 44, que não sejam Partes na atual Convenção as funções do Comitê Central Permanente do Ópio e do Órgão de Contrôle de Entorpecentes a que se refere o parágrafo 1º.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 46</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Denúncia</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. Decorridos dois anos da data da entrada em vigor da presente Convenção (art. 41 inciso 1) qualquer das Partes, em seu próprio nome ou no de qualquer dos territórios de que seja responsável internacionalmente e que tenha retirado o consentimento dado na forma prevista pelo artigo 42, poderá denunciar a presente Convenção mediante documento escrito depositado junto ao Secretário-Geral.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. Se o Secretário-Geral receber a denúncia antes de primeiro de julho de qualquer ano ou neste dia, produzirá ela efeito a a partir de primeiro de janeiro do ano seguinte. Se a receber depois de primeiro de julho a denúncia produzirá efeito como se tivesse sido recebida antes de primeiro de julho do ano seguinte ou nesse dia.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. A presente Convenção deixará de vigorar se em virtude de denúncias feitas nos têrmos do parágrafo 1º, cessarem de existir as condições estipuladas no parágrafo 1º do artigo 41 para sua entrada em vigor.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 47</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Emendas</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. Qualquer Parte poderá propor uma emenda a esta Convenção. O texto da emenda proposta e as razões da mesma serão comunicados ao Secretário-Geral que, por sua vez, os comunicará às Partes e ao Conselho. Êste poderá decidir:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) que se convoque um conferência na forma do parágrafo 4º do artigo 62 da Carta das Nações Unidas, para considerar a emenda proposta; ou</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) que se consulte as Partes sôbre se aceitam a emenda prosposta, pedindo-lhes que apresentem ao Conselho comentários sôbre a proposta.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. Quando uma proposta de emendas, feita de acôrdo com a alínea <EM>b)</EM> do parágrafo 1 dêste artigo, não fôr rejeitada por nenhuma das Partes, dentro de 18 meses a partir da data de sua transmissão, a mesma entrará automàticamente em vigor. Contudo, se qualquer das Partes rejeitar a proposta de emenda, o Conselho, tendo em vista as observações recebidas das Partes poderá decidir se uma conferência deverá ser convocada para apreciar tal emenda.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 48</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Controvérsias</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. Se surgir entre duas ou mais Partes uma controvérsia acêrca da interpretação ou da aplicação da presente Convenção, as referidas Partes se entenderão com o fim de resolver a controvérsia, seja por negociações, investigação, mediação, conciliação, arbitragem, recurso a organismos regionais, processo judicial ou outros recursos pacíficos, que elas venham a escolher.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. Qualquer controvérsia que não possa ser resolvida na forma prevista, será submetida à Côrte Internacional de Justiça.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 49</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Reservas transitórias</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. Ao assinar, ratificar ou aderir à Convenção, qualquer Parte poderá reservar-se o direito de autorizar, temporàriamente, em qualquer de seus territórios:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) o uso do ópio com finalidades quase médicas;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) o uso do ópio para fumar;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) a mastigação da fôlha de coca;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) o uso de canabis, da resina da canabis, de extratos e tinturas de canabis, com finalidade não médicas; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) a produção, a fabricação e o comércio dos entorpecentes citados nas alíneas <EM>a)</EM>, <EM>b)</EM>, <EM>c)</EM>, <EM>d)</EM> para os fins nêles especificados.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. As reservas formuladas em virtude do parágrafo 1, ficarão sujeitas às seguintes restrições:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) As atividades mencionadas no parágrafo 1 só poderão ser autorizadas se eram tradicionais nos territórios para os quais se fêz a reserva e se eram nêles permitidas a 1º de janeiro de 1961.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) nenhuma exportação dos entorpecentes a que se refere o parágrafo 1, para os fins nêle especificados, será permitida para um Estado que não seja Parte ou para um território ao qual não se apliquem as disposições da presente Convenção, nos têrmos do estabelecido no artigo 42;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) só será permitido fumar ópio às pessoas registradas para tal finalidade, perante as autoridades competentes a 1º de janeiro de 1964;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) o uso do ópio para fins quase médico deverá ser abolido no prazo de quinze anos, a partir da entrada em vigor da presente Convenção, confôrme o disposto no parágrafo 1 do artigo 41;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;e) a mastigação da fôlha de coca deverá ser abolida dentro de 25 anos após a entrada em vigor da presente Convenção nos têrmos do parágrafo 1 do artigo 41;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;f) o uso da canabis para fins que não sejam médicos ou científicos deverá cessar o mais cedo possível, e, de qualquer maneira, dentro de 25 anos a contar da entrada em vigor da presente Convenção, nos têrmos do parágrafo 1 do artigo 41;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;g) a produção, a fabricação e o comércio dos entorpecentes referidos no parágrafo 1 para qualquer dos usos nêle mencionados, se reduzir-se&nbsp;e finalmente abolir-se, a medida que se reduzam e se suprimam os usos citados.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. Tôda a Parte que fizer uma reserva nos têrmos do parágrafo 1:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) incluirá, no relatório anual a ser enviado ao Secretário-Geral, de acôrdo com a alínea <I>a</I> do parágrafo 1 do artigo 18, uma exposição do progresso realizado no ano anterior com vistas à supressão do uso, da produção, de fabricação e do comércio referidos no parágrafo 1;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) fôrnecerá ao Órgão, da maneira e na forma por êste prescritas, estimativas separadas (artigo 19) e estatísticas (artigo 20) com relação às atividades sôbre as quais fêz reserva.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;4. a) Se a Parte que fizer uma reserva na forma do disposto no parágrafo 1, deixar de enviar:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;I - o relatório mencionado na alínea <EM>a)</EM> do parágrafo 3, dentro dos seis meses seguintes ao fim do ano a que se refere o mesmo;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;II - as estimativas mencionadas na alínea <EM>b)</EM> do parágrafo 3, dentro dos 3 meses seguintes à data fixada pelo Órgão, segundo o disposto no parágrafo 1 do artigo 12;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;III - as estatísticas citadas na alínea <EM>b)</EM> do parágrafo 3, dentro dos 3 meses seguintes à data em que deveriam ter sido entregues, no disposto do parágrafo 2 do artigo 20;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;o Órgão ou o Secretário-Geral, segundo o caso, notificará a Parte em aprêço do atraso em que incorre e pedirá que remeta a informação no prazo de três meses, a contar da data em que receber a notificação;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) se a Parte deixar de atender, dentro dêste prazo, o pedido do Órgão ou do Secretário-Geral, a reserva fôrmulada em virtude do parágrafo 1 ficará sem efeito.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;5. O Estado que tenha feito reservas poderá a qualquer momento, mediante notificação escrita, retirar tôdas ou parte dessas reservas.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 50</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Outras reservas</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. Não serão permitidas outras reservas além das que se formularem em virtude do disposto no artigo 19 ou nos parágrafos seguintes.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. Ao assinar, ratificar ou aderir à Convenção, todo Estado poderá formular reservas às seguintes disposições da mesma: parágrafos 2 e 3 do artigo 12; parágrafo 2 do artigo 13; parágrafos 1 e 2 do artigo 14; alínea <EM>b)</EM> do parágrafo 1 do artigo 31 e artigo 48.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. Todo Estado que quiser tornar-se Parte na Convenção e que desejar autorização para formular reservas que não estão mencionadas no parágrafo 2 do presente artigo ou no artigo 49, comunicará sua intenção ao Secretário-Geral. Se, dentro de doze meses a contar da data da comunicação do Secretário-Geral da reserva em questão, um têrço dos Estados que houverem ratificado a Convenção ou a ela aderido não tiverem feito objeção, a reserva será considerada aceita, entendendo-se que os Estados que apresentaram porém objeções à reserva não assumem necessàriamente, para com o Estado que fêz a reserva nenhuma obrigação legal decorrente desta Convenção fôr afetada pela reserva.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;4. O Estado que tenha formulado reservas poderá, a qualquer momento, mediante notificação escrita, retirar tôdas ou parte de suas reservas.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;ARTIGO 51</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Notificações</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;O Secretário-Geral comunicará a todos os Estados referidos no parágrafo 1 do artigo 40:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) as assinaturas, ratificações e adesões feitas de acôrdo com o artigo 40;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) a data em que a presente Convenção entrar em vigor de acôrdo com o artigo 41;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;c) as denúncias feitas nos têrmos do artigo 46; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;d) as declarações e notificações feitas de acôrdo com os artigos 42, 43, 47, 49 e 50.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Em testemunho do que, os abaixo-assinados, devidamente autorizados, assinaram a presente Convenção, em nome de seus respectivos Governos.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Feita em New York, aos trinta de março de mil novecentos e sessenta e um, em um só exemplar que será guardado nos Arquivos das Nações Unidas e de que serão enviadas cópias autenticadas a todos os Estados-membros das Nações Unidas e aos demais Estados a que se refere o parágrafo 1 do artigo 40.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Listas</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Entorpecentes incluídos na Lista I</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Acetilmetadol, Alilprodina, Alfacetilmetadol, Alfameprodina, Alfametadol, Alfaprodina, Anileridina;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Benzetidina, Benzilmorfina, Betacetilmetadol, Betameprodina, Betametadol, Betaprodina;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Canabis, (resina, extratos e tinturas), Clonitazeno, Coca (fôlhas), Cocaína, Concentrado de palha de dormideira (o material que se obtém quando a palha de dormideira entra em determinado processo para concentração de seus alcalóides e quando tal material é passível de comércio), Cetobemidona;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Desomorfina, Dextromoramida, Diampromida, Dietiltiambuteno, Dimenoxadol, Dimefeptanol, Dimetiltiambuteno, Dihidromorfina, Dioxafetilo (butirato), Difenóxilato, Dipiponona;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Ecgonina (seus ésteres e derivados que sejam transformáveis em ecgonina e cocaína), Etilmetiltiambuteno, Etonitazena, Etoxeridina;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Furetidina, Fenadoxona, Fenampromida, Fenazocina, Fenomorfan, Fenoperidina;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Heroína, Hidrocodona, Hidromorfinal, Hidromorfona, Hidroxipetidina;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Isomatadona;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Levometorfan (excluídos desta Lista o Dextrometorfan e o Dextrorfan), Levomoramida, Levofenarcilmorfan, Levorfanol;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Metazocina, Metadona, Metildesorfina, Metildihidromorfina, Metopon, Morferidina, Morfina, Metrobomida (e outros derivados da morfina com nitrogênio pentavalente), Morfina-N óxido, Mirofina;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Nicomorfina, Norlevorfanol, Normetadona, Normorfina;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Ópio, Oxicodona, Oximorfona;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Petidina, Piminodina, Proheptazina, Properidina;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Racemetorfan, Racemoramida, Racemorfan;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Tebacon, Tebaina, Trimeperidina; e </P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Os isômeros dos entorpecentes desta Lista, a menos que expressamente excetuados e sempre que a existência de tais isômeros seja possível dentro da designação química específica;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Os ésteres e éteres dos entorpecentes desta Lista, a menos que figurem em outra Lista e sempre que a existência de tais ésteres e éteres seja possível;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Os sais dos entorpecentes desta Lista, inclusive os sais de ésteres, éteres e isômeros, como consta acima, sempre que a existência de tais sais seja possível.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Entorpecentes incluídos&nbsp;na Lista II</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Acetildihidrocodeína;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Codeína;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Dextropropoxifeno, Dihidrocodeína;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Folcodina;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Etilmorfina;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Norcodeína; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Os isômeros dos entorpecentes desta Lista, a menos que estejam expressamente excetuados e sempre que a existência de tais isômeros seja possível dentro da designação química específica;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Os sais dos entorpecentes desta Lista incluídos os sais dos isômeros, desde que a existência de tais sais seja possível.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Preparados incluídos na&nbsp;Lista III</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;1. Preparados de:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Acetildihidrocodeína;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Codeína;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Dextroproxifeno;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Dihidrocodeína, Dionina;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Folcodeína;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Norcodeína</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;nos casos em que:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) estejam misturados a um ou vários ingredientes, de tal modo que o preparado ofereça muito pouco ou nenhum perigo de abuso e de tal maneira que o entorpecente não possa separar-se por meios fáceis ou em quantidades que venham oferecer perigo à saúde pública;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) a quantidade de entorpecente não exceda de 100 miligramas por unidade posológica e o concentrado não seja maior de 2,5% nos preparados não divididos.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;2. Preparados de cocaína, que não contenham mais de 0,1% de cocaína, calculado como base de cocaína, e preparados de ópio ou morfina que não contenham mais de 0,2% de morfina, calculado como base de morfina anidria e composta com mais um ou outros ingredientes de tal modo que o preparado ofereça muito pouco ou nenhum perigo de abuso, e de tal maneira que o entorpecente não possa ser recuperado por meios fáceis ou em quantidades que venham oferecer risco para a saúde pública.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;3. Os preparados sólidos de difenoxilato que não contenham mais de 2,5 miligramas de difenoxilato calculado como base e não menos de 25 microgramas de sulfato de atropina por dose unitária.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;4. Pulvis Ipecacuanhae et Opii Compositus, 10% de ópio em pó, 10% de raiz de ipecacaunha em pó, bem misturada a 80% de qualquer ingrediente em pó, sem nenhum outro entorpecente.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Os preparados que correspondam às fórmulas enumeradas nesta Lista e mistura dos referidos preparados com qualquer ingrediente que não contenha entorpecente.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;Entorpecentes incluídos&nbsp;na Lista IV</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Canabis e sua resina; Cetobemidona;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Desomorfina;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Heroína;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Sais de todos os entorpecentes contidos nesta Lista, sempre que seja possível dar origem aos respectivos sais.</P>
+						</div>
+					    
+				</div>
+				
+
+                                            <br>
+                                            <div class="rodapeTexto">
+                                                <div class="texto">
+                                                    Este texto não substitui o original publicado no Diário Oficial da União - Seção 1 de 01/09/1964
+                                                </div>
+                                            </div>
+
+					<br><br>
+					<div class="publicacoesTI">
+                                            <strong>Publicação:</strong>
+                                            <ul class="listaMarcada">
+                                                    <li>
+                                                        
+                                                        Diário Oficial da União - Seção 1
+                                                         - 1/9/1964, Página 7801       
+                                                        
+                                                        (Publicação Original)
+                                                        
+                                                    </li>
+                                                    <li>
+                                                        
+                                                        Coleção de Leis do Brasil
+                                                         - 1964, Página 228 
+                                                        Vol. 6          
+                                                        (Publicação Original)
+                                                        
+                                                    </li>
+                                            </ul>
+					</div>
+
+
+
+			</div> <!-- content // -->
+		</div> <!-- documentContent // -->
+	</div> <!-- portal-content-wrapper // -->
+</div> <!-- portal-column-content // --> 
+
+<!-- JS do portal-tema: necessário para o botão de compartilhamento -->
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/vendor-bundle.js"></script>
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/camara-bundle.js"></script>
+
+</div></div>
+<div class="js-mmenu-container">
+      
+
+      
+      
+
+      
+
+      <footer role="contentinfo" class="rodape-portal">
+        <!-- Coloque aqui o endere&#231;o e demais informa&#231;&#245;es de assinatura -->
+        <address class="rodape-portal-info">
+          <div class="container">
+            <div class="rodape-portal-info__nome">
+              <p>
+                <strong id="legislaturaRodape">57ª Legislatura - 4ª Sessão Legislativa Ordinária</strong>
+              </p>
+            </div>
+
+            <div class="l-rodape-info">
+              <div class="l-rodape-info__local rodape-portal-info__texto">
+                <span class="rodape-info">Câmara dos Deputados - Palácio do Congresso Nacional - Praça
+                  dos Três Poderes</span>
+                <span class="rodape-info">Brasília - DF - Brasil - CEP 70160-900</span>
+                <span class="rodape-info"><span class="rodape-info__destaque">CNPJ:</span>
+                  00.530.352/0001-59</span>
+              </div>
+
+              <div class="l-rodape-info__telefones rodape-portal-info__texto">
+                <ul class="list-unstyled" aria-label="Número para contato e horário de atendimento">
+                  <li>
+                    <span class="rodape-info__destaque">Disque-Câmara:</span>
+                    <a href="tel:0800-0-619-619">0800-0-619-619</a>, das 8h às
+                    20h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento por WhatsApp:</span>
+                    <a href="https://wa.me//556132160000?text">(61) 3216-0000</a>, das 8h às 19h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento presencial:</span>
+                    das 9h às 19h
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="acesso-provedor text-right">
+              <a title="Autenticar-se no site" href="/login_form">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </address>
+        <!-- Coloque aqui a lista de redes sociais da C&#226;mara -->
+        <div class="rodape-portal-links rodape-portal-links--redes-sociais">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Câmara nas redes sociais">
+              <li class="rodape-portal-links__item">
+                <a href="https://whatsapp.com/channel/0029Va2fexI3gvWgfMs6Fv31" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--whatsapp" aria-hidden="true"></span>
+                  <span class="sr-only">Whatsapp</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://t.me/CamaradosDeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--telegram" aria-hidden="true"></span>
+                  <span class="sr-only">Telegram</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.facebook.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--facebook" aria-hidden="true"></span>
+                  <span class="sr-only">Facebook</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://twitter.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--twitter" aria-hidden="true"></span>
+                  <span class="sr-only">X</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.youtube.com/channel/UC-ZkSRh-7UEuwXJQ9UMCFJA" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--youtube" aria-hidden="true"></span>
+                  <span class="sr-only">Youtube</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://tiktok.com/@camaradosdeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--tiktok" aria-hidden="true"></span>
+                  <span class="sr-only">Tiktok</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.instagram.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--instagram" aria-hidden="true"></span>
+                  <span class="sr-only">Instagram</span>
+                </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://www.threads.com/@camaradosdeputados" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--threads" aria-hidden="true"></span>
+                      <span class="sr-only">Threads</span>
+                  </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://bsky.app/profile/camara.leg.br" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--bluesky" aria-hidden="true"></span>
+                      <span class="sr-only">Bluesky</span>
+                  </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Coloque aqui a lista de links de apoio do rodap&#233; -->
+        <div class="rodape-portal-links rodape-portal-links--apoio">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Links de apoio">
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/sobre-o-portal" class="rodape-portal-links__link">Sobre o portal</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/termo-de-uso-e-politica-de-privacidade" class="rodape-portal-links__link">Termos de uso</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/aplicativos/" class="rodape-portal-links__link">Aplicativos</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.camara.leg.br/extranet" class="rodape-portal-links__link">Extranet</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+
+      <div class="barra-carregando" style="display: none">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Carregando</h5>
+            </div>
+            <div class="modal-body">
+              <p>Por favor, aguarde.</p>
+              <div class="progress">
+                <div class="progress-bar progress-bar-striped active" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="width: 100%">
+                  <span class="sr-only"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

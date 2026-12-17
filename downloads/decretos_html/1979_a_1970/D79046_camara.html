@@ -1,0 +1,1145 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-br" xml:lang="pt-br">
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="apple-itunes-app" content="app-id=1049343067" />
+    <meta name="google-play-app" content="app-id=br.leg.camara.infolegmovel" />
+    <script>
+      (function () {
+        let initialized = false;
+        let loading = false;
+
+        function ensureBody(callback) {
+          if (document.body) {
+            callback();
+          } else {
+            setTimeout(() => ensureBody(callback), 50);
+          }
+        }
+
+        function loadScript() {
+          if (loading || window.VLibras) return;
+          loading = true;
+
+          ensureBody(() => {
+            const s = document.createElement("script");
+            s.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+            s.onload = initVLibras;
+            document.body.appendChild(s);
+          });
+        }
+
+        function initVLibras() {
+          if (initialized || !window.VLibras) return;
+
+          ensureBody(() => {
+            if (!document.querySelector("[vw]")) {
+              const container = document.createElement("div");
+              container.innerHTML = `
+              <div vw class="enabled">
+                <div vw-access-button class="active"></div>
+                <div vw-plugin-wrapper>
+                  <div class="vw-plugin-top-wrapper"></div>
+                </div>
+              </div>
+            `;
+              document.body.appendChild(container);
+            }
+
+            (new window.VLibras.Widget(
+              "https://vlibras.gov.br/app",
+              "https://vlibras.gov.br/config/camara.json",
+            ),
+              $("body").append(
+                '<aside><div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div></aside>',
+              ));
+            initialized = true;
+
+            injectCSS();
+            if (!window.location.pathname.includes("/comissoes")) {
+              bindButton();
+            }
+          });
+        }
+
+        function injectCSS() {
+          if (document.getElementById("vlibras-style")) return;
+          const style = document.createElement("style");
+          style.id = "vlibras-style";
+          style.innerHTML = `
+          [vw-access-button] { display: none !important; }
+          div[vw] { z-index: 999999 !important; }
+        `;
+          document.head.appendChild(style);
+        }
+
+        function bindButton() {
+          const btn = document.getElementById("meu-botao-vlibras");
+          if (!btn) {
+            setTimeout(bindButton, 300);
+            return;
+          }
+
+          btn.onclick = function (e) {
+            e.preventDefault();
+            const original = document.querySelector("[vw-access-button]");
+            if (original) original.click();
+          };
+        }
+
+        // OBSERVA MUTA&#199;&#213;ES DO DOM (ESSENCIAL NO PLONE)
+        const observer = new MutationObserver(() => {
+          if (!document.querySelector("[vw]") && !initialized) {
+            loadScript();
+          }
+        });
+
+        observer.observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        });
+
+        window.addEventListener("load", loadScript);
+      })();
+    </script>
+
+    <title>Portal da Câmara dos Deputados</title>
+  <style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/member-cachekey-46bb2e0fc9968a457e63f356c0ff3900.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/portlets-cachekey-8a45f49b338591ae0c9c8a91f261dc78.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/deprecated-cachekey-32595b622b36f2eee9478f07796d4f67.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/resourceplone.app.discussion.stylesheetsdiscussion-cachekey-5b23f388acd88bdb65020b51a5a278fb.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/elements-cachekey-57e40a70bd8192a6f63782abff5c2748.css);</style><style type="text/css" media="all">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/ploneCustom-cachekey-7fb44e17264e070fccf4e31d9f2ada1c.css);</style><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/themecamara.leg.viradadigitalcsslibsbootstrap-datetimepicker.min-cachekey-ab2d257c1b49d2d194633e2ecb4564a2.css" /><link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" /><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/++theme++camara.leg.viradadigital/css/all.min.css" /><link rel="apple-touch-icon" sizes="180x180" href="https://www.camara.leg.br/tema/apple-touch-icon.png" /><link rel="icon" type="image/png" sizes="32x32" href="https://www.camara.leg.br/tema/favicon-32x32.png" /><link rel="icon" type="image/png" sizes="16x16" href="https://www.camara.leg.br/tema/favicon-16x16.png" /><link rel="manifest" href="https://www.camara.leg.br/tema/site.webmanifest" /><link rel="mask-icon" href="https://www.camara.leg.br/tema/safari-pinned-tab.svg" color="#009e49" /><link rel="search" href="http://www2.camara.leg.br/busca-geral" title="Buscar neste site" /><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/resourceplone.app.jquery-cachekey-3fa72abea58e1799bd3b0bc237335d45.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/styleswitcher-cachekey-9178d2d1bc80488214ac8d40a46c7bdf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/impressaoIframes-cachekey-7de901cf3c737563606c12fa53b7a321.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/GoogleAnalyticsTracker.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/kss-bbb-cachekey-df10a37e7aa4176c3b122c2e3b0ee128.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/inline_validation-cachekey-35d4d75a94cdb17b403a636871dd92cb.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsbootstrap.min-cachekey-c15df71e2ec454087fe4c4eab0ce9d3e.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment.min-cachekey-860514b918ea422f7e82fa48125015c4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment-pt-br-cachekey-0aafba4fb000126f1ed0f6701186de00.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsbootstrap-datetimepicker.min-cachekey-fac2884b384d9c99236b26d0746facc4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsjquery.maskedinput.min-cachekey-e2f8b2523378532cc132594675b6dc6f.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsacoes-tema-cachekey-a0084cf69f1785571a18f6a58a4986ac.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljscorrecoes-bootstrap-tema-cachekey-bd4c19550531506aa59d8b0aa7e8d6c5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitalvendorjquery.mmenu.all-cachekey-f0e297313e30d6b2b2c2588ef23b5ef2.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsvd_correcoes-cachekey-52a3614631388ad9e07bf35264bc73d5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsmmenu-correcoes-cachekey-8e45cc1e451978774afbfe2f5f1e95cf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsselecao-idioma-cachekey-998dbb210e1353a5d7f94011740ee16c.js"></script><meta name="msapplication-TileColor" content="#00a300" /><meta name="msapplication-TileImage" content="https://www.camara.leg.br/tema/mstile-144x144.png" /><meta name="theme-color" content="#009e49" /><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" /><link rel="canonical" href="" /><script type="text/javascript">
+          $("link[rel='canonical']").attr("href", window.location.href);
+        </script>
+
+
+
+
+
+
+
+<title>DECRETO Nº 79.046, DE 27 DE DEZEMBRO DE 1976 - Publicação Original - Portal Câmara dos Deputados</title>
+
+<meta name="description" content="Publicação de Decreto: Dispõe sobre aplicação dos incentivos fiscais para o Desenvolvimento Florestal do País. " />
+
+<!-- CSS do portal-tema: necessário para o botão de compartilhamento -->
+<link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" />
+
+<!-- Coloque aqui sua referência ao CSS local -->
+<link rel="stylesheet" type="text/css" href="../../../_css/legislacao-v1.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NRZN7V');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Coloque aqui seu javascript -->
+<!-- script type="text/javascript" src="caminho-e-nome-do-arquivo.js"></script -->
+
+</head>
+<body>
+    <header class="l-cabecalho-portal" role="banner" id="portal-header">
+        <ul aria-label="Acesso direto" class="acesso-direto">
+          <!-- Links para saltar diretamente para &#225;reas importantes da p&#225;gina accesskey 2 = conte&#250;do e 3 = navega&#231;&#227;o -->
+          <li>
+            <a class="acesso-direto__link" href="#main-content" accesskey="2">Ir ao conteúdo</a>
+          </li>
+          <li>
+            <a class="acesso-direto__link" href="#main-nav" accesskey="3">Ir à navegação principal</a>
+          </li>
+        </ul>
+
+        <!--[if lte IE 9]>
+          <p class="browserupgrade">
+            Voc&#234; est&#225; usando um navegador <strong>defasado</strong>. Por favor,
+            <a href="https://browsehappy.com/">atualize seu navegador</a> para
+            melhorar sua experi&#234;ncia e sua seguran&#231;a.
+          </p>
+        <![endif]-->
+
+        <div class="nav-top">
+          <div class="container nav-top--container">
+            <a href="https://www2.camara.leg.br" class="logo-camara" accesskey="1"><span class="sr-only">Página inicial</span></a>
+
+            <div class="nav-top__palacio"></div>
+
+            <div class="nav-top__menu-superior">
+              <ul aria-label="Ferramentas de apoio" class="links-apoio">
+                <li class="links-apoio__item links-apoio__item--vlibras">
+                  <a id="meu-botao-vlibras" href="javascript:void(0);">
+                    <span>
+                      <img src="https://www.camara.leg.br/tema/assets/images/ico-vlibras-branco.png" alt="Ativar VLibras" width="28px" height="30px" />
+                    </span>
+                  </a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--acessibilidade">
+                  <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--faleconosco">
+                  <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+                </li>
+              </ul>
+
+              <ul class="orgaos-parceiros" aria-label="Órgãos parceiros">
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--congresso">
+                  <a href="http://www.congressonacional.leg.br"><span>Congresso</span></a>
+                </li>
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--senado">
+                  <a href="http://www.senado.leg.br"><span>Senado</span></a>
+                </li>
+              </ul>
+
+              <div class="lista-idiomas">
+                <button class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                  <span class="botao-idioma-topo__sigla">PT</span>
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-right l-lista-idiomas" aria-label="Idioma">
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">English</span>
+                      <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                  </li>
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">Español</span>
+                      <span class="idioma-topo__sigla">ES</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="home-camara-menu">
+    <nav class="menu-global navbar navbar-expand-lg" role="navigation" aria-label="Navegação principal" id="menuglobal">
+      <div class="container menu-global--container">
+      
+
+        <a href="https://www.camara.leg.br" class="logo-camara" accesskey="1">
+          <span class="sr-only">Página inicial</span>
+        </a>
+
+      
+        
+        <!-- icone menu -->
+        <button class="menu-global--btnmenu navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarportal" aria-controls="navbarportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="menu-global--icon"></span>
+        </button>
+
+        <!-- icone busca -->
+        <button class="menu-global--btnsearch" type="button" data-toggle="collapse" data-target="#buscaportal" aria-controls="buscaportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="fa fa-search"></span>
+        </button>
+
+        <div class="navbar-collapse hidden-sm hidden-md hidden-xs" id="navbarportal">
+          <ul title="Navegação Principal" id="main-nav" class="navbar-nav">
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-temas nav-link dropdown-toggle" id="temas">Assuntos</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="temas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/agropecuaria">Agropecuária</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/cidades-e-transportes">Cidades e transportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/ciencia-tecnologia-e-comunicacoes">Ciência, tecnologia e comunicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/consumidor">Consumidor</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/direitos-humanos">Direitos humanos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/economia">Economia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/educacao-cultura-e-esportes">Educação, cultura e esportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/meio-ambiente-e-energia">Meio ambiente e energia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/politica-e-administracao-publica">Política e administração pública</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/relacoes-exteriores">Relações exteriores</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/saude">Saúde</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/seguranca">Segurança</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/trabalho-previdencia-e-assistencia">Trabalho, previdência e assistência</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-institucional nav-link dropdown-toggle" id="institucional">Institucional</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="institucional">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/agenda">Agenda</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/servicos-ao-cidadao">Serviços</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/estruturaadm/mesa/presidencia">Presidência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/biblioteca-e-publicacoes/">Biblioteca e publicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/escola-da-camara/">Escola da Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/papel-e-estrutura/">Papel e estrutura</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/historia-e-arquivo/">História e arquivo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/visiteacamara">Visite</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-deputados nav-link dropdown-toggle" id="deputados">Deputados</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="deputados">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/quem-sao">Quem são</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/liderancas-e-bancadas-partidarias">Lideranças e bancadas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/deputados/frentes-e-grupos-parlamentares">Frentes e grupos parlamentares</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-atvlegislativa nav-link dropdown-toggle" id="atvlegislativa">Atividade Legislativa</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="atvlegislativa">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/busca-portal/proposicoes/pesquisa-simplificada">Propostas legislativas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/plenario">Plenário</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comissoes">Comissões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/sessoesereunioes">Sessões e reuniões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/estudos-e-notas-tecnicas">Estudos legislativos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/orcamento-da-uniao">Orçamento da União</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/legislacao">Legislação</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/entenda-o-processo-legislativo/">Entenda o processo legislativo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/participe">Participe</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-comunicacao nav-link dropdown-toggle" id="comunicacao">Comunicação</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="comunicacao">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/noticias">Agência Câmara de Notícias</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/radio">Rádio Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/tv">TV Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/banco-imagens">Banco de Imagens</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assessoria-de-imprensa">Assessoria de Imprensa</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comprove">Comprove uma notícia</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-transprestcontas nav-link dropdown-toggle" id="transprestcontas">Transparência e prestação de contas</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="transprestcontas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/transparencia/">Transparência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/prestacao-de-contas">Prestação de contas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://dadosabertos.camara.leg.br/">Dados abertos</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+          </ul>
+          <div class="outras-opcoes-menu-usuario hidden-md hidden-lg">
+            <ul aria-label="Ferramentas de apoio" class="links-apoio links-apoio--menu-mobile">
+              <li class="links-apoio__item links-apoio__item--acessibilidade">
+                <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+              </li>
+              <li class="links-apoio__item links-apoio__item--faleconosco">
+                <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+              </li>
+            </ul>
+          </div>
+          <div class="lista-idiomas hidden-md hidden-lg">
+            <button id="botao-idioma-topo" class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                <span class="botao-idioma-topo__sigla">PT</span>
+            </button>
+        
+            <ul class="dropdown-menu-right l-lista-idiomas " aria-label="Idioma">
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">English</span>
+                        <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                </li>
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">Español</span>
+                        <span class="idioma-topo__sigla">ES</span>            
+                    </a>
+                </li>
+            </ul>
+        </div>
+        </div>
+
+
+        <div class="collapse box-search" id="buscaportal">
+          <form role="search" accesskey="4" class="box-search__busca form-inline" action="https://www.camara.leg.br/busca-geral">
+            <label for="termo" class="sr-only box-search__label">Pesquise no Portal da Câmara</label>
+            <input class="form-control box-search__campo" type="search" name="termo" id="termo" placeholder="Buscar" aria-label="Search" />
+          </form>
+        </div>
+      </div>
+    </nav>
+  </div>
+      </header>
+
+    <div class="breadcrumbs-marcacao">
+        <div class="container">
+            <nav aria-label="Onde estou">
+                <ol class="breadcrumb portal-breadcrumbs">
+                    <li class="breadcrumb-item"><a href="//www.camara.leg.br">Início</a></li>
+                    
+	<li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa'>Atividade Legislativa</a></li>
+    <li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa/legislacao'>Legislação</a></li>
+
+                    <li class="breadcrumb-item active" aria-current="page">Esta página</li>
+                </ol>
+            </nav>
+        </div>
+        
+        <div class="container-fluid p-0">
+            <div id="menu-secoes-internas" class="menu-secoes-internass">
+                <div id="portal-mainsection">
+                    <div class="l-identificacao-landing">
+                        <div class="container">
+                            <h1 class="titulo-landing">Legislação</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="marcacao-conteudo-portal" class="conteudo-portal container nopadding-right nopadding-left">
+        <div class="coluna-centro col-md-12">
+
+
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NRZN7V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div id="portal-column-content">
+	<div id="portal-content-wrapper">
+		<div class="documentContent">
+			<div id="content">
+	
+				<h2 class="documentFirstHeading">Legislação Informatizada - DECRETO Nº 79.046, DE 27 DE DEZEMBRO DE 1976 - Publicação Original</h2>
+
+			<div class="g-contexto-compartilhamento g-contexto-compartilhamento--extendido g-impressao">
+				<!-- Elemento propositalmente vazio, preenchido pelo JS de compartilhamento do portal -->
+			</div>
+				<div class="vejaTambem">
+			    	<p>Veja também:</p>
+			    	<ul>
+                                            <li>  	
+                                                <a href="decreto-79046-27-dezembro-1976-428047-retificacao-22169-pe.html">Retificação</a>
+                                            </li>
+                                    <li>
+                                        <a href="decreto-79046-27-dezembro-1976-428047-norma-pe.html">Dados da Norma</a>
+                                    </li>
+                                </ul>
+			    </div>	
+                                
+
+					<h1>DECRETO Nº 79.046, DE 27 DE DEZEMBRO DE 1976</h1>
+				
+				<div class="textoNorma">
+				
+						<p class="ementa">
+							Dispõe sobre aplicação dos incentivos fiscais para o Desenvolvimento Florestal do País. 
+						</p>
+				
+						<div class="texto">
+							
+
+
+<P>O PRESIDENTE DA REPÚBLICA, no uso da atribuição que lhe confere o artigo 81, 
+item III, da Constituição, </P>
+<P>DECRETA: <BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 1º.</STRONG> Os 
+empreendimentos florestais que possam servir de base à exploração econômica, e 
+contribuir para o desenvolvimento e conservação da natureza, através do 
+florestamento ou reflorestamento, poderão ser objeto dos incentivos, fiscais de 
+que trata este decreto. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. Os 
+empreendimentos florestais a que se refere este artigo serão objeto de projetos 
+específicos, anuais, elaborados pelos interessados, os quais deverão ser 
+submetidos previamente à aprovação do Instituto Brasileiro de Desenvolvimento 
+Florestal - IBDF, a fim de poderem ser considerados aptos a receber os 
+incentivos fiscais. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. Tais projetos 
+deverão ser encaminhados ao IBDF, através de sua Delegacia Estadual que 
+jurisdicionar as áreas onde devam ser implantados, nos prazos a serem fixados em 
+Portaria daquele órgão. <BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 
+2º.</STRONG> Os empreendimentos florestais poderão ser realizados por pessoas 
+físicas ou jurídicas, residentes ou domiciliados no País, em terras de que 
+tenham justa posse, a título de proprietário, usufrutuário, ou de que, de outra 
+forma tenham o uso, inclusive como locatário ou como datários. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 3º.</STRONG> As empresas 
+especializadas em florestamento e reflorestamento, previamente registradas no 
+IBDF, poderão executar, mediante contrato, os serviços constantes do presente 
+Regulamento. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. Para o registro a que 
+se refere este artigo, será necessária a apresentação dos seguintes documentos: 
+</P>
+<P>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a) prova de sua existência legal, acompanhada 
+de cópia de publicações oficiais, de seus estatutos, consolidados, sempre que 
+tiver havido modificações subsequentes à constituição, ou do contrato social e 
+respectivas alterações; <BR>&nbsp;&nbsp;&nbsp;&nbsp; b) prova de seu registro no 
+CREA;&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c) qualificação dos membros da 
+Diretoria; <BR>&nbsp;&nbsp;&nbsp;&nbsp; d) registro no Cadastro Geral de 
+Contribuintes - CGC, do Ministério da 
+Fazenda;&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e) nome do engenheiro-agrônomo 
+ou florestal habilitado e responsável pela orientação técnica de seus serviços, 
+com a respectiva declaração de responsabilidade profisional; 
+<BR>&nbsp;&nbsp;&nbsp;&nbsp; f) balanço referente ao último exercício social; 
+<BR>&nbsp;&nbsp;&nbsp;&nbsp; g) certidão negativa do Imposto de Renda, em nome 
+da empresa e de seus dirigentes; <BR>&nbsp;&nbsp;&nbsp;&nbsp; h) Certificado de 
+Quitação (CQ) e Certificado de Regularidade de Situação (CRS) fornecidos pelo 
+INPS e prova de inscrição e quitação no FUNRURAL, se for o 
+caso;&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp; i) certidões negativas dos cartórios 
+distribuidores de ações cíveis, em nome da empresa e de seus dirigentes, e de 
+ações criminais, em nome de seus dirigentes;&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp; 
+j) Certidão negativa de protesto de títulos, em nome da empresa e de seus 
+digigentes; <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. Além dos documentos 
+exigidos no parágrafo anterior, será obrigatória a prova de registro na Seção de 
+Sementes e Mudas, do Ministério da Agricultura, quando se tratar de empresa cujo 
+objetivo social inclua as atividades de produção e comercialização de sementes e 
+mudas. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 3º. Os documentos mencionados nas 
+alíneas " f " a " i " do parágrafo 1º deverão ser renovados anualmente, até o 
+último dia útil do mês de março, ou sempre que alterações ocorrerem em algumas 
+das especificações mencionadas nas alíneas " a " a " e " acompanhadas de relação 
+de todos os projetos florestais executados ou em execução pela empresa, sob pena 
+de suspensão ou cancelamento do seu registro, a critério do IBDF.</P>
+<P>&nbsp;&nbsp;&nbsp;&nbsp; § 4º. Serão também cancelados os registros das 
+empresas que praticarem atos desabonadores de seu conceito. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 5º. As irregularidades devem ser objetos 
+de processo de apuração. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 6º. Não serão 
+aceitas, como comprovantes das despesas de que trata o artigo 11, as faturas de 
+empresas especializadas em florestamento e reflorestamento não registradas no 
+IBDF ou cujos registros tenham sido cancelados. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 4º.</STRONG> A partir do 
+exercício de 1977, os projetos de florestamento ou reflorestamento, à exceção 
+dos relativos a frutíferas e palmito e, ainda, daqueles com efeitos 
+eminentemente conservacionista, só poderão ser aprovados para execução em 
+Regiões Prioritárias para Florestamento e/ou em Distritos Florestais-Industriais 
+obedecidos os critérios a seguir fixados 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 5º.</STRONG> Competirá ao 
+IBDF, ouvida a Comissão de Política Florestal, delimitar as Regiões Prioritárias 
+para Florestamento. <BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 
+6º.</STRONG> Por indicação também do IBDF serão delimitadas, mediante Decreto, 
+como Distritos Florestais Industriais, as áreas onde, na data da publicação 
+deste regulamento, já exista em funcionamento ou em implantação, indústria que 
+utilize a madeira como insumo principal. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 
+1º. A futura delimitação de novos Distritos Florestais-Industriais será proposta 
+ao Presidente da República em exposição conjunta dos Ministros da Agricultura, 
+da Indústria e do Comércio do Interior e da Secretaria de Planejamento da 
+Presidência da República. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. Na 
+hipótese do parágrafo anterior, o Conselho de Desenvolvimento Industrial - CDI 
+só aprovará projetos localizados nas Regiões Prioritárias para Florestamento e, 
+em articulação com o IBDF, dará preferência aos casos em que a empresa 
+industrial seja responsável também pelo respectivo projeto de florestamento. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 7º.</STRONG> Nas propostas 
+para os orçamentos anuais do FISET - Florestamento e Reflorestamento, submetidas 
+ao Presidente da República por intermédio do Conselho de Desenvolvimento 
+Econômico CDE, o IBDF indicará, expressamente, com relação ao total global de 
+recursos previstos. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I - o percentual que 
+irá ser absorvido na implementação ou manutenção de projetos anteriormente 
+aprovados. <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;II - o percentual a ser 
+obrigatoriamente destinado a projetos localizados nos Distritos 
+Florestais/Industriais. <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;III - o percentual, 
+incluído na parcela do inciso anterior, a ser obrigatoriamente destinados a 
+projetos integrados enquadráveis nas prioridades do Programa Nacional de Papel e 
+Celulose; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV - o percentual, residual, que 
+poderá ser destinado a outros projetos; 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 8º.</STRONG> Em cada 
+exercício, o IBDF condicionará a aprovação de projetos, inclusive os 
+enquadráveis na hipótese do artigo 18 do Decreto-lei número 1.376, de 12 de 
+dezembro de 1974, às previsões de disponibilidades que decorrerem da fixação dos 
+percentuais referidos no artigo anterior, dando preferência: 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I - nos casos dos incisos II e III do 
+artigo 7º, aos projetos integrados em que a parte florestal esteja também sob 
+responsabilidade da empresa industrial; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;II - 
+em qualquer caso, aos projetos que, sem prejuízo do atendimento das competentes 
+normas técnicas, apresentem menores custos de implantação e manutenção por 
+unidade de área e maior parcela de recursos próprios do investidor. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 9º.</STRONG> As florestas 
+formadas com recursos de incentivos fiscais que satisfaçam a um ou mais dos 
+itens conservacionistas, tais como os alinhados nos artigos 2º e 3º da Lei 
+número 4.771, de 15 de setembro de 1965, poderão ser manejadas para exploração 
+econômica. <BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 10.</STRONG> Os 
+projetos de empreendimentos florestais submetidos ao IBDF na forma do artigo 1º 
+deverão conter no mínimo, os seguintes elementos: 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I - relatório da situação em que se 
+encontram as áreas a serem florestadas, com indicações sobre a qualidade das 
+terras, relevo do terreno, clima, cursos d'água, vias de comunicação e 
+principais espécies arbóreas existentes no 
+local;&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;II - planta topográfica da área 
+total da propriedade, com indicações dos locais a serem florestados ou 
+reflorestados; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;III - efeitos específicos do 
+projeto sobre a conservação do solo, do regime das águas, ou outros de 
+implicações sobre o equilíbrio ecológico da área beneficiada; 
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV - natureza jurídica da posse das terras 
+beneficiadas pelo empreendimento, títulares de seu domínio e natureza da relação 
+contratada para uso da terra quando de propriedade de terceiros; 
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;V - documentos comprobatórios das indicações 
+alinhadas no item anterior; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VI - programa de 
+florestamento ou reflorestamento, com a indicação das espécie a serem plantadas, 
+assim como os cronogramas físicos e financeiros de implantação e manutenções; 
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VII - estimativa dos custos de florestamento e 
+reflorestamento e da respectiva conservação e manutenção, segundo os itens 
+especificados no artigo 11 deste Regulamento; 
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VIII - destinação prevista para os produtos 
+florestais, local provável de sua comercialização e distância entre este e o da 
+implantação da floresta. <BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 
+11.</STRONG> Nos projetos de empreendimentos florestais serão considerados como 
+custos de florestamento ou reflorestamento, para efeito de benefício dos 
+incentivos fiscais referidos neste Regulamento; 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I - preparo e correção do solo e uso de 
+fertilizantes; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;II - despesas como sementes ou 
+mudas; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;III - outros insumos discriminados; 
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV - serviços técnicos, como topografia, 
+análises de solo e outros da mesma natureza; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;V 
+- mão-de-obra direta e técnica; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VI - gastos de 
+administração geral, devidamente discriminados obedecendo o limite máximo de 10% 
+(dez por cento); <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VII - custos operacionais dos 
+equipamentos fixos e móveis. <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VIII - prêmios de 
+seguro; <BR>&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;IX - despesas com experimentação e 
+pesquisa desonômicas até o limite de 1% (um por cento) da soma das despesas dos 
+itens I e VIII, com base em critérios a serem definidos pelo IBDF; 
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; X - emolumentos para análise e fiscalização 
+de projeto, no valor de 3% sobre a soma das despesas dos itens I a VIII, a serem 
+recolhidos ao IBDF, no ato da apresentação do projeto, quando se tratar dos 
+benefícios fiscais conhecidos, a pessoas físicas, pela Lei 5.106, de 2 de 
+setembro de 1966, e no ato da liberação dos recursos, para os projetos 
+beneficiários do Decreto-lei 1.134, de 16 de novembro de 1970, com as alterações 
+introduzidas pelo Decreto-lei 1.376, de 12 de dezembro de 1974; 
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XI - verba para remuneração do Fundo de 
+Investimento Setoriais - FISET/Florestamento e Reflorestamento, segundo 
+estabelecido em Lei, quando for o caso. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 12.</STRONG> A estimativa de 
+custos deverá ser elaborada a preços correntes para a data de apresentação do 
+projeto. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. O IBDF poderá reconsiderar 
+os custos do projeto, para efeitos de liberação dos recursos, na hipótese de 
+variação significativas de um ou mais componentes deste custos. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. Apenas os projetos a provados pelo 
+IBDF anteriormente à vigência deste Regulamento e que já tenham recebido 
+liberação de recursos destinados à fase de implantação, fica pressuposta a 
+aceitação da correção monetária automática e trimestral dos valores neles 
+contidos, de acordo com os índices oficiais a serem indicados pelo IBDF. A ditos 
+projetos não se aplica o disposto no parágrafo anterior. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 13.</STRONG> A área mínima de 
+plantio para os projetos de florestamento ou reflorestamento que pretendam 
+beneficiar-se do disposto no artigo 18 do Decreto-lei 1.376, de 12 de dezembro 
+de 1974, será de 1.000 ha (mil hectares). 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>O dispostos neste 
+artigo não se aplica a projetos relativos a frutíferas, cujo área mínima será 
+fixada pelo IBDF. <BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 
+14.</STRONG> Nenhum projeto poderá ser aprovado se não previr a manutenção de, 
+no mínimo, 10% (dez por cento) da floresta ou vegetação natural. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. No caso de a floresta ou vegetação 
+natural representar, menos que 10% (dez por cento) do plantio, o IBDF exigirá um 
+plantio complementar de essências típicas da região, na proporção de um a dois 
+por cento do florestamento a seu critério. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. As áreas de preservação permanente, 
+nos termos dos artigos 2º e 3º da Lei 4.771 de 15 de setembro de 1965, serão 
+consideradas para efeitos do percentual de manutenção natural referido no caput 
+deste artigo, quando igual ou superior a 10% (dez por cento) da área total. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 15.</STRONG> Não serão 
+aprovados projetos de empresas que tenham como Diretores, ou dirigentes, pessoas 
+que hajam praticado atos desabonadores de seu conceito, ou contrariado, 
+dolosamente, os preceitos deste Regulamento e as normas nele estabelecidas. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>Consideram-se atos 
+desabonadores para os efeitos do presente artigo, 
+exemplificativamente:&nbsp;</P>
+<P>&nbsp;&nbsp;&nbsp;&nbsp; a) O não cumprimento, sem prévio acordo do IBDF, dos 
+cronogramas físicos de execução de projetos aprovados com uma tolerância máxima 
+de 2 (dois) meses para o período de implantação e de 1 (um) mês para cada uma 
+das 3 (três) primeiras manutenções; <BR>&nbsp;&nbsp;&nbsp;&nbsp; b) a falsidade 
+de declarações; <BR>&nbsp;&nbsp;&nbsp;&nbsp; c) a prática, pela empresa ou seus 
+dirigentes, de atos considerados como crime ou contravenção penal por sentença 
+transitada em julgado;&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp; d) a prática, pela 
+empresa ou seus dirigentes de quaisquer atos contrários às leis comerciais, ou 
+às normas dos incentivos fiscais. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 16.</STRONG> O IBDF apreciará 
+conclusivamente, os projetos de florestamento e reflorestamento que lhe forem 
+submetidos na forma deste Regulamento, no prazo máximo de 180 (cento e oitenta) 
+dias a contar de seu protocolo na respectiva Delegacia, levando sempre em conta 
+as disponibilidade existente em face do orçamento, conforme disposto no artigo 
+8º. <BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 17.</STRONG> De despacho 
+do IBDF que indeferir projeto de florestamento e reflorestamento, caberá 
+recursos, que deverá ser interposto no prazo máximo e peremptório de 30 (trinta) 
+dias, a contar da data da comunicação do indeferimento ao interessado. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>Considera-se 
+comunicado o indeferimento 48 (quarenta e oito) horas após a expedição do ofício 
+mediante registro postal. <BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 
+18.</STRONG> O recurso será endereçado ao Presidente do IBDF, em Brasília, 
+devendo expor, com clareza, as razões do recorrente e versará somente sobre 
+questões técnicas e de direito, vedada a simples juntada de documentos que 
+deveriam ter acompanhado o projeto quando de seu protocolo. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>O IBDF terá o 
+prazo de 60 (sessenta) dias para apreciar o recurso. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 19.&nbsp;</STRONG> Do não 
+provimento do recurso, não mais caberá apreciação da matéria pelo IBDF. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 20.</STRONG> As importâncias 
+empregadas nos empreendimentos florestais de que trata o artigo 1º poderão ser 
+deduzidas do Imposto de Renda devido pelas pessoas físicas, de acordo com suas 
+declarações de rendimentos em cada exercícios, atendidas as condições 
+estabelecidas neste Regulamento e observados os percentuais estabelecidos nos 
+parágrafos abaixo. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. As pessoas 
+físicas poderão deduzir do Imposto de Renda devido em cada exercício até 20% 
+(vinte por cento) das importâncias comprovadamente aplicadas no transcurso do 
+respectivo ano-base, em florestamento ou reflorestamento realizado de acordo com 
+projeto pelo IBDF. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. Nas áreas de 
+atuação da Superintendência do Desenvolvimento do Nordeste (SUDENE) e da 
+Superintendência do Desenvolvimento da Amazônia (SUDAM), o percentual aludido no 
+parágrafo anterior poderá elevar-se a até 42% (quarenta e dois por cento). 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 21.</STRONG> As pessoas 
+físicas somente terão direito às deduções referidas no artigo anterior quando o 
+projeto, aprovado pelo Instituto Brasileiro de Desenvolvimento Florestal, previr 
+um plantio anual mínimo de 10.000 (dez mil) árvores, observadas as demais 
+disposições deste Regulamento. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 22.</STRONG> Dois ou mais 
+contribuintes do Imposto de Renda que satisfaçam às exigências dos artigos 20 e 
+21 deste Regulamento, poderão submeter à aprovação do IBDF, conjuntamente um 
+único projeto de empreendimento florestal, desde que as áreas destinadas ao 
+florestamento ou reflorestamento sejam contíguas. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 23.</STRONG> A partir do 
+exercício de 1976, inclusive, as pessoas jurídicas, mediante indicação em suas 
+declarações de rendimentos, poderão optar pela aplicação em florestamento ou 
+reflorestamento das parcelas do Imposto de Renda devido, dentro dos percentuais 
+determinados em lei. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. 
+</I>A dedução autorizada neste artigo não se aplica aos adicionais restituíveis, 
+aos impostos devidos por lançamento " ex officio " ou suplementares, nem aos 
+contribuintes que estiverem em débitos para o Imposto de Renda, salvo se 
+pendentes de decisão administrativa ou judicial. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 24.</STRONG> Para gozar os 
+benefícios de que trata o artigo 23, a pessoa jurídica interessada deverá em sua 
+declaração de rendimento, optar pela participação no FISET - Florestamento e 
+Reflorestamento. <BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 25.</STRONG> 
+As importâncias deduzidas do Imposto de Renda devido, na forma do artigo 23, que 
+integram os recursos do Fundo de Investimento Setoriais - FISET - Florestamento 
+e Reflorestamento, serão aplicados, mediante subscrição prévia de títulos de 
+capital das beneficiárias, em empreendimentos florestais aprovados pelo IBDF que 
+sejam explorados por: <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I - Sociedade por 
+ações; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;II - Sociedade não acionária de 
+pluriparticipação. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. 
+</I>O Fundo de Investimento Setoriais - FISET - Florestamento e Reflorestamento 
+aplicará os incentivos de que trata este artigo exclusivamente em projetos de 
+pessoas jurídicas, a critério do IBDF, consideradas idôneas técnica, 
+administrativa e financeiramente e que satisfaçam aos seguintes requisitos: </P>
+<P>&nbsp;&nbsp;&nbsp;&nbsp; a) tenham engenheiro-agrônomo ou florestal 
+habilitado e responsável pela orientação técnica dos serviços ou hajam 
+contratado a execução de empreendimento florestal com empresa especializada, na 
+forma do artigo 3º deste Regulamento.&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b) 
+Apresentem os documentos discriminados nas alíneas " g " a " j " do § 1º do 
+artigo 3º, referido na alínea anterior. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 26.</STRONG> No caso de 
+Sociedade por ações o FISET subscreverá ações ordinárias ou preferenciais. Neste 
+último caso, os estatutos da empresa beneficiária dos incentivos deverão 
+assegurar à classe das ações destinadas às subscrição pelo FISET participação 
+integral nos resultados da empresa nunca inferior à de qualquer outra classe ou 
+categoria de ações, não sendo admitida nenhuma forma complementar de 
+qualificações dessas ações. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo 
+único. </I>As ações terão sempre a forma nominativa e serão intransferíveis pelo 
+prazo de 4 (quatro) anos, a contar da data de sua aquisição pelo investidor. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 27.</STRONG> Às Sociedades em 
+Conta de Participação, regidas pelos artigos 325 a 328 do Código Comercial 
+Brasileiro ficam equiparadas as sociedades não acionárias de pluriparticipação a 
+que se refere o inciso II do artigo 25 deste Regulamento. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. As pessoas jurídicas quotistas do 
+Fundo de Investimento Setoriais - FISET - Florestamento e Reflorestamento que 
+converterem suas quotas em títulos de capital de Sociedade em Conta de 
+Participação ficam equiparadas aos sócios participantes destas. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. A sócia gerente ou administrativa da 
+Sociedade em Conta de Participação é a responsável pelo empreendimento florestal 
+e sua representante legal perante o IBDF. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 3º. A responsabilidade da sócia gerente, 
+beneficiária do projeto, não excluirá a responsabilidade da executora que, por 
+culpa, deixar de satisfazer os serviços contratados. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 28.</STRONG> No caso de 
+Sociedade em Conta de Participação, a sócia gerente ou administradora emitirá em 
+nome do Fundo de Investimento Setoriais - FISET - Florestamento e 
+Reflorestamento "Certificados de Participação em Reflorestamento" 
+representativos da participação daquele Fundo no empreendimento florestal, em 
+decorrência da liberação de incentivos fiscais. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. Os Certificados de Participação em 
+Reflorestamento, emitidos inicialmente sempre em nome do Fundo de Investimentos 
+Setoriais - FISET- Florestamento e Reflorestamento conterão, no mínimo, os 
+seguintes elementos, podendo o IBDF aditar outros, caso seja julgado 
+conveniente: </P>
+<P>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; a) denominação: "Certificado de Participação 
+em Reflorestamento"; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) nome e qualificação 
+(endereço, CGC, registro no IBDF e inscrição estadual) da empresa administradora 
+da Sociedade em Conta da Participação; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; c) 
+nome do empreendimento florestal; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; d) número 
+do cadastro do projeto no IBDF;&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e) 
+número do certificado;&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f) valor 
+inicial do projeto;&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;g) valor 
+atualizado do projeto;&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; h) valor unitário 
+de emissão da quota;&nbsp;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; i) quantidade de 
+quotas adquiridas; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; j) referência à legislação 
+vigente à época da emissão;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; l) local, data e 
+assinatura de pessoas credenciadas pela empresa administradora. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. A sócia gerente ou administradora, 
+sempre que solicitada, substituirá e/ou desdobrará, sem qualquer ônus os 
+Certificados de Participação em Reflorestamento de propriedade do Fundo de 
+Investimento Setoriais - FISET - Florestamento e Reflorestamento, a fim de que 
+este promova sua troca por Certificados de Aplicação em Incentivos Fiscais 
+(CAIF) emitidos pela Secretaria de Receita Federal em favor das pessoas 
+jurídicas optantes na forma do artigo 23 deste Regulamento. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 3º. Os Certificados de Participação em 
+Reflorestamento emitidos em nome das pessoas jurídicas na forma do parágrafo 
+anterior, terão sempre a forma nominativa e serão intransferíveis pelo prazo de 
+4 (quatro) anos, a contar de sua aquisição em favor do sócio participante. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 4º. A sócia administradora obriga-se a 
+levantar o balanço da Sociedade em Conta de Participação ao término de cada 
+exercício social e a manter escrituração contábil atualizada, com destaque e 
+individuação das empresas e receitas originárias do empreendimento florestal a 
+que se refere. Essa escrituração, bem como os documentos que lhe derem origem 
+poderão ser examinados a qualquer tempo pelos investidores. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 29.</STRONG> O IBDF promoverá 
+sempre que julgar necessário, auditoria técnica, jurídica e/ou contábil nas 
+empresas, beneficiária dos incentivos fiscais de que trata este Regulamento. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 1º. Constatada qualquer irregularidade, 
+o IBDF sustará a liberação de saldos porventura existentes em favor da empresa e 
+instaurará imediatamente o competente inquérito para apuração de 
+responsabilidade. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;§ 2º. Se as 
+irregularidades encontradas se referirem à não aplicação ou desvio dos recursos 
+oriundos de incentivos fiscais, deverão ser comunicados à Secretaria de Receita 
+Federal, para as devidas providências, sem prejuízo de outras sanções cabíveis. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 30.</STRONG> A empresa 
+beneficiária ou titular de projeto que deixar de efetuar as operações dentro do 
+cronograma físico aprovado, ou permitir, por dolo ou culpa, a perda de todo ou 
+de parte do plantio, ficará impedida de receber os recursos dos incentivos 
+fiscais relativos aos saldos porventura existente, até que seja regularizada tal 
+situação, sem prejuízo das demais sanções cabíveis. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>Parágrafo único. </I>Da mesma forma, se 
+a execução do projeto for feita por terceiro, mediante contrato, a empresa 
+executora ficará impedida de participar de outros projetos e de receber os 
+recursos no Fundo de Investimento setoriais - FISET - Florestamento e 
+Reflorestamento, quando operar como administradora ou beneficiária de outros 
+empreendimentos, sem prejuízo das outras sanções previstas neste Regulamento. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 31.</STRONG> O sócio 
+ostensivo na Sociedade em Conta de Participação e as empresas titulares de 
+projetos acionários ficam obrigadas a promover a manutenção e administração do 
+empreendimento florestal até o final da rotação, complementando com recursos 
+próprios os gastos necessários para este fim, sob pena de aplicação de sanções 
+cabíveis. <BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 32.</STRONG> O IBDF 
+estabelecerá as normas complementares que forem necessárias para apreciação dos 
+projetos de empreendimentos florestais a que se refere este Decreto. 
+<BR><BR><STRONG>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 33.</STRONG> Este Decreto 
+entrará em vigor na data de sua publicação revogado o Decreto nº 68.565, de 29 
+de abril de 1971, e demais disposições em contrário. </P>
+<P>Brasília, 27 de dezembro de 1976; 155º da Independência e 88º da República. 
+</P>
+<P>ERNESTO GEISEL <BR>Mário Henrique Simonsen <BR>Alysson Paulinelli <BR>Severo 
+Fagundes Gomes <BR>João Paulo dos Reis Velloso <BR>Maurício Rangel Reis 
+<BR></P>
+
+						</div>
+					    
+				</div>
+				
+
+                                            <br>
+                                            <div class="rodapeTexto">
+                                                <div class="texto">
+                                                    Este texto não substitui o original publicado no Diário Oficial da União - Seção 1 de 28/12/1976
+                                                </div>
+                                            </div>
+
+					<br><br>
+					<div class="publicacoesTI">
+                                            <strong>Publicação:</strong>
+                                            <ul class="listaMarcada">
+                                                    <li>
+                                                        
+                                                        Diário Oficial da União - Seção 1
+                                                         - 28/12/1976, Página 16775      
+                                                        
+                                                        (Publicação Original)
+                                                        
+                                                    </li>
+                                                    <li>
+                                                        
+                                                        Coleção de Leis do Brasil
+                                                         - 1976, Página 775 
+                                                        Vol. 8          
+                                                        (Publicação Original)
+                                                        
+                                                    </li>
+                                            </ul>
+					</div>
+
+
+
+			</div> <!-- content // -->
+		</div> <!-- documentContent // -->
+	</div> <!-- portal-content-wrapper // -->
+</div> <!-- portal-column-content // --> 
+
+<!-- JS do portal-tema: necessário para o botão de compartilhamento -->
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/vendor-bundle.js"></script>
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/camara-bundle.js"></script>
+
+</div></div>
+<div class="js-mmenu-container">
+      
+
+      
+      
+
+      
+
+      <footer role="contentinfo" class="rodape-portal">
+        <!-- Coloque aqui o endere&#231;o e demais informa&#231;&#245;es de assinatura -->
+        <address class="rodape-portal-info">
+          <div class="container">
+            <div class="rodape-portal-info__nome">
+              <p>
+                <strong id="legislaturaRodape">57ª Legislatura - 4ª Sessão Legislativa Ordinária</strong>
+              </p>
+            </div>
+
+            <div class="l-rodape-info">
+              <div class="l-rodape-info__local rodape-portal-info__texto">
+                <span class="rodape-info">Câmara dos Deputados - Palácio do Congresso Nacional - Praça
+                  dos Três Poderes</span>
+                <span class="rodape-info">Brasília - DF - Brasil - CEP 70160-900</span>
+                <span class="rodape-info"><span class="rodape-info__destaque">CNPJ:</span>
+                  00.530.352/0001-59</span>
+              </div>
+
+              <div class="l-rodape-info__telefones rodape-portal-info__texto">
+                <ul class="list-unstyled" aria-label="Número para contato e horário de atendimento">
+                  <li>
+                    <span class="rodape-info__destaque">Disque-Câmara:</span>
+                    <a href="tel:0800-0-619-619">0800-0-619-619</a>, das 8h às
+                    20h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento por WhatsApp:</span>
+                    <a href="https://wa.me//556132160000?text">(61) 3216-0000</a>, das 8h às 19h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento presencial:</span>
+                    das 9h às 19h
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="acesso-provedor text-right">
+              <a title="Autenticar-se no site" href="/login_form">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </address>
+        <!-- Coloque aqui a lista de redes sociais da C&#226;mara -->
+        <div class="rodape-portal-links rodape-portal-links--redes-sociais">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Câmara nas redes sociais">
+              <li class="rodape-portal-links__item">
+                <a href="https://whatsapp.com/channel/0029Va2fexI3gvWgfMs6Fv31" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--whatsapp" aria-hidden="true"></span>
+                  <span class="sr-only">Whatsapp</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://t.me/CamaradosDeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--telegram" aria-hidden="true"></span>
+                  <span class="sr-only">Telegram</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.facebook.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--facebook" aria-hidden="true"></span>
+                  <span class="sr-only">Facebook</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://twitter.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--twitter" aria-hidden="true"></span>
+                  <span class="sr-only">X</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.youtube.com/channel/UC-ZkSRh-7UEuwXJQ9UMCFJA" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--youtube" aria-hidden="true"></span>
+                  <span class="sr-only">Youtube</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://tiktok.com/@camaradosdeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--tiktok" aria-hidden="true"></span>
+                  <span class="sr-only">Tiktok</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.instagram.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--instagram" aria-hidden="true"></span>
+                  <span class="sr-only">Instagram</span>
+                </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://www.threads.com/@camaradosdeputados" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--threads" aria-hidden="true"></span>
+                      <span class="sr-only">Threads</span>
+                  </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://bsky.app/profile/camara.leg.br" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--bluesky" aria-hidden="true"></span>
+                      <span class="sr-only">Bluesky</span>
+                  </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Coloque aqui a lista de links de apoio do rodap&#233; -->
+        <div class="rodape-portal-links rodape-portal-links--apoio">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Links de apoio">
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/sobre-o-portal" class="rodape-portal-links__link">Sobre o portal</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/termo-de-uso-e-politica-de-privacidade" class="rodape-portal-links__link">Termos de uso</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/aplicativos/" class="rodape-portal-links__link">Aplicativos</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.camara.leg.br/extranet" class="rodape-portal-links__link">Extranet</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+
+      <div class="barra-carregando" style="display: none">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Carregando</h5>
+            </div>
+            <div class="modal-body">
+              <p>Por favor, aguarde.</p>
+              <div class="progress">
+                <div class="progress-bar progress-bar-striped active" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="width: 100%">
+                  <span class="sr-only"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

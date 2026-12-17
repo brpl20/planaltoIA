@@ -1,0 +1,926 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-br" xml:lang="pt-br">
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="apple-itunes-app" content="app-id=1049343067" />
+    <meta name="google-play-app" content="app-id=br.leg.camara.infolegmovel" />
+    <script>
+      (function () {
+        let initialized = false;
+        let loading = false;
+
+        function ensureBody(callback) {
+          if (document.body) {
+            callback();
+          } else {
+            setTimeout(() => ensureBody(callback), 50);
+          }
+        }
+
+        function loadScript() {
+          if (loading || window.VLibras) return;
+          loading = true;
+
+          ensureBody(() => {
+            const s = document.createElement("script");
+            s.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+            s.onload = initVLibras;
+            document.body.appendChild(s);
+          });
+        }
+
+        function initVLibras() {
+          if (initialized || !window.VLibras) return;
+
+          ensureBody(() => {
+            if (!document.querySelector("[vw]")) {
+              const container = document.createElement("div");
+              container.innerHTML = `
+              <div vw class="enabled">
+                <div vw-access-button class="active"></div>
+                <div vw-plugin-wrapper>
+                  <div class="vw-plugin-top-wrapper"></div>
+                </div>
+              </div>
+            `;
+              document.body.appendChild(container);
+            }
+
+            (new window.VLibras.Widget(
+              "https://vlibras.gov.br/app",
+              "https://vlibras.gov.br/config/camara.json",
+            ),
+              $("body").append(
+                '<aside><div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div></aside>',
+              ));
+            initialized = true;
+
+            injectCSS();
+            if (!window.location.pathname.includes("/comissoes")) {
+              bindButton();
+            }
+          });
+        }
+
+        function injectCSS() {
+          if (document.getElementById("vlibras-style")) return;
+          const style = document.createElement("style");
+          style.id = "vlibras-style";
+          style.innerHTML = `
+          [vw-access-button] { display: none !important; }
+          div[vw] { z-index: 999999 !important; }
+        `;
+          document.head.appendChild(style);
+        }
+
+        function bindButton() {
+          const btn = document.getElementById("meu-botao-vlibras");
+          if (!btn) {
+            setTimeout(bindButton, 300);
+            return;
+          }
+
+          btn.onclick = function (e) {
+            e.preventDefault();
+            const original = document.querySelector("[vw-access-button]");
+            if (original) original.click();
+          };
+        }
+
+        // OBSERVA MUTA&#199;&#213;ES DO DOM (ESSENCIAL NO PLONE)
+        const observer = new MutationObserver(() => {
+          if (!document.querySelector("[vw]") && !initialized) {
+            loadScript();
+          }
+        });
+
+        observer.observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        });
+
+        window.addEventListener("load", loadScript);
+      })();
+    </script>
+
+    <title>Portal da Câmara dos Deputados</title>
+  <style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/member-cachekey-46bb2e0fc9968a457e63f356c0ff3900.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/portlets-cachekey-8a45f49b338591ae0c9c8a91f261dc78.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/deprecated-cachekey-32595b622b36f2eee9478f07796d4f67.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/resourceplone.app.discussion.stylesheetsdiscussion-cachekey-5b23f388acd88bdb65020b51a5a278fb.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/elements-cachekey-57e40a70bd8192a6f63782abff5c2748.css);</style><style type="text/css" media="all">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/ploneCustom-cachekey-7fb44e17264e070fccf4e31d9f2ada1c.css);</style><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/themecamara.leg.viradadigitalcsslibsbootstrap-datetimepicker.min-cachekey-ab2d257c1b49d2d194633e2ecb4564a2.css" /><link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" /><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/++theme++camara.leg.viradadigital/css/all.min.css" /><link rel="apple-touch-icon" sizes="180x180" href="https://www.camara.leg.br/tema/apple-touch-icon.png" /><link rel="icon" type="image/png" sizes="32x32" href="https://www.camara.leg.br/tema/favicon-32x32.png" /><link rel="icon" type="image/png" sizes="16x16" href="https://www.camara.leg.br/tema/favicon-16x16.png" /><link rel="manifest" href="https://www.camara.leg.br/tema/site.webmanifest" /><link rel="mask-icon" href="https://www.camara.leg.br/tema/safari-pinned-tab.svg" color="#009e49" /><link rel="search" href="http://www2.camara.leg.br/busca-geral" title="Buscar neste site" /><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/resourceplone.app.jquery-cachekey-3fa72abea58e1799bd3b0bc237335d45.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/styleswitcher-cachekey-9178d2d1bc80488214ac8d40a46c7bdf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/impressaoIframes-cachekey-7de901cf3c737563606c12fa53b7a321.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/GoogleAnalyticsTracker.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/kss-bbb-cachekey-df10a37e7aa4176c3b122c2e3b0ee128.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/inline_validation-cachekey-35d4d75a94cdb17b403a636871dd92cb.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsbootstrap.min-cachekey-c15df71e2ec454087fe4c4eab0ce9d3e.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment.min-cachekey-860514b918ea422f7e82fa48125015c4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment-pt-br-cachekey-0aafba4fb000126f1ed0f6701186de00.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsbootstrap-datetimepicker.min-cachekey-fac2884b384d9c99236b26d0746facc4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsjquery.maskedinput.min-cachekey-e2f8b2523378532cc132594675b6dc6f.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsacoes-tema-cachekey-a0084cf69f1785571a18f6a58a4986ac.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljscorrecoes-bootstrap-tema-cachekey-bd4c19550531506aa59d8b0aa7e8d6c5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitalvendorjquery.mmenu.all-cachekey-f0e297313e30d6b2b2c2588ef23b5ef2.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsvd_correcoes-cachekey-52a3614631388ad9e07bf35264bc73d5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsmmenu-correcoes-cachekey-8e45cc1e451978774afbfe2f5f1e95cf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsselecao-idioma-cachekey-998dbb210e1353a5d7f94011740ee16c.js"></script><meta name="msapplication-TileColor" content="#00a300" /><meta name="msapplication-TileImage" content="https://www.camara.leg.br/tema/mstile-144x144.png" /><meta name="theme-color" content="#009e49" /><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" /><link rel="canonical" href="" /><script type="text/javascript">
+          $("link[rel='canonical']").attr("href", window.location.href);
+        </script>
+
+
+
+
+
+
+
+<title>DECRETO Nº 32.389, DE 9 DE MARÇO DE 1953 - Publicação Original - Portal Câmara dos Deputados</title>
+
+<meta name="description" content="Publicação de Decreto: Aprova a Consolidação das disposições legais referentes a pensões militares e dá outras providências. " />
+
+<!-- CSS do portal-tema: necessário para o botão de compartilhamento -->
+<link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" />
+
+<!-- Coloque aqui sua referência ao CSS local -->
+<link rel="stylesheet" type="text/css" href="../../../_css/legislacao-v1.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NRZN7V');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Coloque aqui seu javascript -->
+<!-- script type="text/javascript" src="caminho-e-nome-do-arquivo.js"></script -->
+
+</head>
+<body>
+    <header class="l-cabecalho-portal" role="banner" id="portal-header">
+        <ul aria-label="Acesso direto" class="acesso-direto">
+          <!-- Links para saltar diretamente para &#225;reas importantes da p&#225;gina accesskey 2 = conte&#250;do e 3 = navega&#231;&#227;o -->
+          <li>
+            <a class="acesso-direto__link" href="#main-content" accesskey="2">Ir ao conteúdo</a>
+          </li>
+          <li>
+            <a class="acesso-direto__link" href="#main-nav" accesskey="3">Ir à navegação principal</a>
+          </li>
+        </ul>
+
+        <!--[if lte IE 9]>
+          <p class="browserupgrade">
+            Voc&#234; est&#225; usando um navegador <strong>defasado</strong>. Por favor,
+            <a href="https://browsehappy.com/">atualize seu navegador</a> para
+            melhorar sua experi&#234;ncia e sua seguran&#231;a.
+          </p>
+        <![endif]-->
+
+        <div class="nav-top">
+          <div class="container nav-top--container">
+            <a href="https://www2.camara.leg.br" class="logo-camara" accesskey="1"><span class="sr-only">Página inicial</span></a>
+
+            <div class="nav-top__palacio"></div>
+
+            <div class="nav-top__menu-superior">
+              <ul aria-label="Ferramentas de apoio" class="links-apoio">
+                <li class="links-apoio__item links-apoio__item--vlibras">
+                  <a id="meu-botao-vlibras" href="javascript:void(0);">
+                    <span>
+                      <img src="https://www.camara.leg.br/tema/assets/images/ico-vlibras-branco.png" alt="Ativar VLibras" width="28px" height="30px" />
+                    </span>
+                  </a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--acessibilidade">
+                  <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--faleconosco">
+                  <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+                </li>
+              </ul>
+
+              <ul class="orgaos-parceiros" aria-label="Órgãos parceiros">
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--congresso">
+                  <a href="http://www.congressonacional.leg.br"><span>Congresso</span></a>
+                </li>
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--senado">
+                  <a href="http://www.senado.leg.br"><span>Senado</span></a>
+                </li>
+              </ul>
+
+              <div class="lista-idiomas">
+                <button class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                  <span class="botao-idioma-topo__sigla">PT</span>
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-right l-lista-idiomas" aria-label="Idioma">
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">English</span>
+                      <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                  </li>
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">Español</span>
+                      <span class="idioma-topo__sigla">ES</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="home-camara-menu">
+    <nav class="menu-global navbar navbar-expand-lg" role="navigation" aria-label="Navegação principal" id="menuglobal">
+      <div class="container menu-global--container">
+      
+
+        <a href="https://www.camara.leg.br" class="logo-camara" accesskey="1">
+          <span class="sr-only">Página inicial</span>
+        </a>
+
+      
+        
+        <!-- icone menu -->
+        <button class="menu-global--btnmenu navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarportal" aria-controls="navbarportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="menu-global--icon"></span>
+        </button>
+
+        <!-- icone busca -->
+        <button class="menu-global--btnsearch" type="button" data-toggle="collapse" data-target="#buscaportal" aria-controls="buscaportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="fa fa-search"></span>
+        </button>
+
+        <div class="navbar-collapse hidden-sm hidden-md hidden-xs" id="navbarportal">
+          <ul title="Navegação Principal" id="main-nav" class="navbar-nav">
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-temas nav-link dropdown-toggle" id="temas">Assuntos</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="temas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/agropecuaria">Agropecuária</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/cidades-e-transportes">Cidades e transportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/ciencia-tecnologia-e-comunicacoes">Ciência, tecnologia e comunicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/consumidor">Consumidor</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/direitos-humanos">Direitos humanos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/economia">Economia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/educacao-cultura-e-esportes">Educação, cultura e esportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/meio-ambiente-e-energia">Meio ambiente e energia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/politica-e-administracao-publica">Política e administração pública</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/relacoes-exteriores">Relações exteriores</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/saude">Saúde</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/seguranca">Segurança</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/trabalho-previdencia-e-assistencia">Trabalho, previdência e assistência</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-institucional nav-link dropdown-toggle" id="institucional">Institucional</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="institucional">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/agenda">Agenda</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/servicos-ao-cidadao">Serviços</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/estruturaadm/mesa/presidencia">Presidência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/biblioteca-e-publicacoes/">Biblioteca e publicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/escola-da-camara/">Escola da Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/papel-e-estrutura/">Papel e estrutura</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/historia-e-arquivo/">História e arquivo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/visiteacamara">Visite</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-deputados nav-link dropdown-toggle" id="deputados">Deputados</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="deputados">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/quem-sao">Quem são</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/liderancas-e-bancadas-partidarias">Lideranças e bancadas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/deputados/frentes-e-grupos-parlamentares">Frentes e grupos parlamentares</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-atvlegislativa nav-link dropdown-toggle" id="atvlegislativa">Atividade Legislativa</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="atvlegislativa">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/busca-portal/proposicoes/pesquisa-simplificada">Propostas legislativas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/plenario">Plenário</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comissoes">Comissões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/sessoesereunioes">Sessões e reuniões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/estudos-e-notas-tecnicas">Estudos legislativos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/orcamento-da-uniao">Orçamento da União</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/legislacao">Legislação</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/entenda-o-processo-legislativo/">Entenda o processo legislativo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/participe">Participe</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-comunicacao nav-link dropdown-toggle" id="comunicacao">Comunicação</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="comunicacao">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/noticias">Agência Câmara de Notícias</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/radio">Rádio Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/tv">TV Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/banco-imagens">Banco de Imagens</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assessoria-de-imprensa">Assessoria de Imprensa</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comprove">Comprove uma notícia</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-transprestcontas nav-link dropdown-toggle" id="transprestcontas">Transparência e prestação de contas</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="transprestcontas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/transparencia/">Transparência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/prestacao-de-contas">Prestação de contas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://dadosabertos.camara.leg.br/">Dados abertos</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+          </ul>
+          <div class="outras-opcoes-menu-usuario hidden-md hidden-lg">
+            <ul aria-label="Ferramentas de apoio" class="links-apoio links-apoio--menu-mobile">
+              <li class="links-apoio__item links-apoio__item--acessibilidade">
+                <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+              </li>
+              <li class="links-apoio__item links-apoio__item--faleconosco">
+                <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+              </li>
+            </ul>
+          </div>
+          <div class="lista-idiomas hidden-md hidden-lg">
+            <button id="botao-idioma-topo" class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                <span class="botao-idioma-topo__sigla">PT</span>
+            </button>
+        
+            <ul class="dropdown-menu-right l-lista-idiomas " aria-label="Idioma">
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">English</span>
+                        <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                </li>
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">Español</span>
+                        <span class="idioma-topo__sigla">ES</span>            
+                    </a>
+                </li>
+            </ul>
+        </div>
+        </div>
+
+
+        <div class="collapse box-search" id="buscaportal">
+          <form role="search" accesskey="4" class="box-search__busca form-inline" action="https://www.camara.leg.br/busca-geral">
+            <label for="termo" class="sr-only box-search__label">Pesquise no Portal da Câmara</label>
+            <input class="form-control box-search__campo" type="search" name="termo" id="termo" placeholder="Buscar" aria-label="Search" />
+          </form>
+        </div>
+      </div>
+    </nav>
+  </div>
+      </header>
+
+    <div class="breadcrumbs-marcacao">
+        <div class="container">
+            <nav aria-label="Onde estou">
+                <ol class="breadcrumb portal-breadcrumbs">
+                    <li class="breadcrumb-item"><a href="//www.camara.leg.br">Início</a></li>
+                    
+	<li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa'>Atividade Legislativa</a></li>
+    <li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa/legislacao'>Legislação</a></li>
+
+                    <li class="breadcrumb-item active" aria-current="page">Esta página</li>
+                </ol>
+            </nav>
+        </div>
+        
+        <div class="container-fluid p-0">
+            <div id="menu-secoes-internas" class="menu-secoes-internass">
+                <div id="portal-mainsection">
+                    <div class="l-identificacao-landing">
+                        <div class="container">
+                            <h1 class="titulo-landing">Legislação</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="marcacao-conteudo-portal" class="conteudo-portal container nopadding-right nopadding-left">
+        <div class="coluna-centro col-md-12">
+
+
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NRZN7V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div id="portal-column-content">
+	<div id="portal-content-wrapper">
+		<div class="documentContent">
+			<div id="content">
+	
+				<h2 class="documentFirstHeading">Legislação Informatizada - DECRETO Nº 32.389, DE 9 DE MARÇO DE 1953 - Publicação Original</h2>
+
+			<div class="g-contexto-compartilhamento g-contexto-compartilhamento--extendido g-impressao">
+				<!-- Elemento propositalmente vazio, preenchido pelo JS de compartilhamento do portal -->
+			</div>
+				<div class="vejaTambem">
+			    	<p>Veja também:</p>
+			    	<ul>
+                                            <li>  	
+                                                <a href="decreto-32389-9-marco-1953-327169-retificacao-59571-pe.html">Retificação</a>
+                                            </li>
+                                    <li>
+                                        <a href="decreto-32389-9-marco-1953-327169-norma-pe.html">Dados da Norma</a>
+                                    </li>
+                                </ul>
+			    </div>	
+                                
+
+					<h1>DECRETO Nº 32.389, DE 9 DE MARÇO DE 1953</h1>
+				
+				<div class="textoNorma">
+				
+						<p class="ementa">
+							<META name=GENERATOR content="MSHTML 6.00.2800.1528">Aprova a Consolidação das disposições legais referentes a pensões militares e dá outras providências. 
+						</p>
+				
+						<div class="texto">
+							<P>O PRESIDENTE DA REPÚBLICA, usando da atribuição que lhe confere o artigo 87, item I, da Constituição e</P>
+<P>CONSIDERANDO a necessidade de unificar a legislação esparsa atinente a pensões militares, decreta a seguinte:</P>
+<P align=center>Consolidação das Disposições Referentes a Pensões Militares</P>
+<P align=center>DISPOSIÇÕES PRELIMINARES</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 1º São pensões militares o montepio, o meio-sôldo e a pensão especial, (Decreto-lei nº 9.698, de 2 de setembro de 1946, art. 107).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 2º É permitida, sem quaisquer limites, a percepção conjunta de pensões civis ou militares e a percepção cumulativa de pensões com vencimentos, remuneração ou salários, provimentos de disponibilidade, aposentadoria ou reforma, (Decreto-lei número 8.821, de 24 de janeiro de 1946, art. 3º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 3º Prescrevem em cinco anos todo o direito e as prestações correspondentes a pensões vencidas ou por vencerem, ao meio meio-sôldo e ao montepio, (Decreto nº 20.910, de 6 de janeiro de 192, art. 2º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 4º As pensões militares não respondem pelas dívidas do "de cujus", mas apenas pelas contraídas pelo herdeiros, já no gôzo da pensão. (Decreto-lei nº 9.698, de 2 de setembro de 1946, art. 111, parágrafo único).</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;TÍTULO I<BR>Das Pensões Militares</P>
+<P align=center>Capítulo I<BR>Do Montepio</P>
+<P align=center>Seção I<BR>Disposições Especiais</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 5º Montepio é a pensão igual a quinze vêzes a cota mensal de contribuição (Decreto-lei nº 196, de 22 de janeiro de 1938, art. 5º; Decreto-lei nº 9.798, de 9 de setembro de 1946, art. 3º e Lei nº 488, de 15 de novembro de 1948, art. 29, § 1º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 6º O montepio é devido em caso de morte do contribuinte, mas o oficial da ativa que perde pôsto e patente e a praça expulsa, por efeito de sentença ou em virtude de ato de autoridade competente, que fique relacionada como vista, serão reputados falecidos, tendo dos seus herdeiros direito á pensão. (Decreto-lei nº 9.698, de 2 de setembro de 1946, art. 111).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 7º O oficial com mais de 35 (trinta e cinco) anos e a praça com mais de 30 (trinta) anos serão considerados reformados, para efeito de montepio, na data do falecimento. (Lei nº 5.631, de 31 de dezembro de 1928, art. 18).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. O suboficial que falecer com mais de 25 (vinte e cinco) anos de serviço será considerado reformado no pôsto de 2º Tenente, na data do falecimento. (Decreto número 21.887, de 29 de setembro de 1932, art. 8º).</P>
+<P align=center>Seção II<BR>Dos Contribuintes</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 8º São contribuintes obrigatórios do montepio, nas Fôrças Armadas, sejam da ativa, da reserva remunerada ou reformados:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;I - os oficiais de tôdas as armas, serviços e classe anexas. (Decreto nº 695, de 28 de agôsto de 1890, art. 2º; Lei nº 288, de 6 de agôsto de 1895; Lei nº 523, de 25 de novembro de 1898, art. 1º; Decreto-lei 196, de 22 de janeiro de 1938, art. 1º; e Decreto-lei nº 2.961, de 20 de janeiro de 1941, art. 11).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;II - os aspirantes a oficial. (Decreto-lei nº 3.864, de 24 de novembro de 1941, art. 75);</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;III - os guardas-marinha e suboficiais. (Decreto-lei nº 196, de 22 de janeiro de 1938, art. 1º e Decreto-lei nº 3.864, de 24 de novembro de 1941, art. 75);</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;IV - os subtenentes. (Decreto nº 23.347, de 13 de novembro de 1933, art. 28 e Decreto-lei nº 196, de 22 de janeiro de 1938, art. 1º);</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;V - os sargentos (Lei nº 5.167 -A, de 1º de janeiro de 1927, art. 5º e Decreto-lei nº 196, de 22 de janeiro de 1938, art. 1º);</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;VI - os músicos militares. (Decreto-lei nº 7.565, de 21 de maio de 1945, art. 1º e Decreto-lei nº 20.268, de 24 de dezembro de 1945, art. 1º);</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;VII - os cabos, soldados, marimheiros e taifeiros com mais de dois anos de serviço. (Lei nº 488, de 15 de novembro de 1948, art. 28, § 2º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 9º Além dos referidos no artigo anterior, são contribuintes do montepio militar:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;I - o pessoal da Polícia Militar do Distrito Federal e do Território do Acre e do Corpo de Bombeiros (Lei nº 429, de 29 de abril de 1937, art. 1º e Lei nº 488, de 15 de novembro de 1948, art. 29, § 2º);</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;II - os ministros do Superior Tribunal Militar, autores, representantes do Ministério Público e escrivães da Justiça Militar, nomeados até 2 de dezembro de 1938. (Decreto-lei nº 925, de 2 de dezembro de 1938, nº 925, art. 400 -Lei nº 1.341, de 30 de janeiro de 1951);</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;III - os professores civis do Exército, com honras de militares e os oficiais honorários e graduados da extinta Diretoria de Contabilidade da Guerra, que optaram pela continuação como contribuintes de acôrdo com o Decreto-lei nº 3.167, de 1º de abril de 1941. (Decreto nº 23.794, de 23 de abril de 1934, art. 3º, Decreto nº 24.287, de 24 de maio de 1934, art. 67, § 7º; Decreto-lei número 103, de 23 de dezembro de 1937, arts. 14 e 15 e Decreto-lei nº 196 de 22 de janeiro de 1938, art. 1º);</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;IV - os escriturários do Q. P. do Ministério da Guerra, oriundos da carreira de escrevente do mesmo Ministério e que já eram contribuintes do montepio militar.( Decreto número 24.632, de 1º de julho de 1932, art. 12, § 4º; Decreto-lei nº 196, de 22 de janeiro de 1938, art. 1º, e Decreto-lei nº 3.649, de 24 de setembro de 1941, artigo único);</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;V - os funcionários da extinta Secretaria de Estado da Guerra, possuidores de carta-patente de oficial honorário e os funcionários do Ministério da Marinha, possuidores de honras militares. (Decreto-lei nº 1.315, de 2 de junho de 1939, art. 1º e Decreto-lei nº 1.803, de 24 de novembro de 1939, artigo único);</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;VI - os práticos do Rio da Prata, Baixo Paraná e Paraguai. (Decreto nº 23.855, de 8 de março de 1934, art. 29);</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;VII - os práticos de farmácia da Marinha, nomeados de conformidade como regulamento anexo ao Decreto nº 7.203, de 3 de dezembero de 1908 (Decreto nº 21.927, de 10 de outubro de 1932, art. 1º);</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;VIII - os demais funcionários civis com honras ou graduações militares, admitidos a contribuir para o montepio por lei especial. (Decreto-lei nº 196, de 22 de janeiro de 1938, art. 1º);</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;IX - os oficiais da reserva das Fôrças Armadas, convocados durante o estado de guerra, que permaneçam convocados para o serviço ativo, com direito a transferência para a reserva remunerada, após 25 (vinte e cinco) anos de serviço. (Lei número 1.196, de 9 de setembro de 1950, art. 1º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 10. Os oficiais demissionários, a pedido, os escreventes, subtenentes, suboficiais e sargentos licenciados ou excluídos com mais de 5 (cinco) anos de contribuição, poderão, desde que fiquem relacionados como reservistas continuar a contribuir para o montepio. (Decreto nº 695, de 28 de agôsto de 1890, art. 11; Decreto-lei número 196, de 22 de janeiro de 1938, art. 1º e Decreto nº 3.695, de 6 de fevereiro de 1939,art. 6º).</P>
+<P align=center>Seção III<BR>Da contribuição</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 11. O direito ao montepio fica condicionado ao pagamento mínimo de 13 contribuições em cada pôsto ou graduação, sendo facultado aos herdeiros recolher as cotas que faltarem, quando o contribuinte haja falecido sem completar o pagamento daquele número (Decreto nº 695, de 28 de agôsto de 1890, art. 34, Decreto nº 885, de 17 de junho de 1892, art. 4º e Decreto nº 1.054, de 20 de setembro de 1892, art. 4º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 12. As contribuições são normalmente feitas por desconto em fôlha, na repartição pagadora por onde o contribuinte recebe os vencimentos ou promover os seus herdeiros a pensão.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Encontrando-se o contribuinte em serviço estranho ao Ministério de origem e por êle não perceba vencimentos, deverá recolher a contribuição á repartição competente do referido Ministério .( Decreto nº 695, de 28 de agôsto de 1890, art. 4º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 13. Os militares contribuem para o montepio com as cotas previstas na tabela anexa ao Decreto nº 8.919, de 26 de janeiro de 1946, majoradas proporcionalmente ás percentagens do aumento de vencimentos resultantes da Lei nº 488, de 15 de novembro de 1948. (Lei nº 488, de 15 de novembro de 1948, art. 29).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. A contribuição dos cabos, soldados, marinheiros das Fôrças Armadas, da Polícia Militar e do Corpo de Bombeiros do Distrito Federal, corresponde a um dia do respectivo sôldo, (Lei nº 488, de 15 de novembro de 1948, art. 29, § 2º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 14. Os militares da reserva e reformados contribuem com um dia de sôldo que percebem na inatividade, salvo se, quando em atividade, tenham adquirido direito a contribuir na forma do artigo anterior. (Decreto-lei nº 196, de 22 de janeiro de 1938, art. 1º, § 2º e Lei nº 1.316 de 20 de janeiro de 1951, art. 290, § 1º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Os professores militares do Exército, do Magistério Superior da Marinha e os Oficiais da Reserva Ativa, embora considerados transferidos para a Reserva, contribuem com os militares em atividade. (Decreto-lei nº 103, de 23 de dezembro de 1937, art. 3º § 3º.; Decreto-lei nº 4.532, de 30 de julho de 1943, art. 3º § 3º e Decreto-lei nº 2.173, de 6 de maio de 1940, art. 19, § 2º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 15. Os oficiais graduados no pôsto imediato contribuem para o montepio como se efetivos fossem no pôsto da graduação. (Decreto número 695, de 28 de agôsto de 1890, art. 3º de Lei nº 1.338, de 31 de janeiro de 1951, art. 2º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 16. Os contribuintes civis do montepio militar contribuem com a importância mensal igual a 2/3 (dois têrços) de um dia de vencimentos. (Decreto-lei nº 9.798, de 9 de setembro de 1946, art. 1º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 17. Os beneficiários do montepio ficam sujeitos ao pagamento de um a contribuição igual á metade da que era devida pelo contribuinte sendo tal pagamento, no caso de pluralidade de herdeiros, rateado proporcionalmente entre êles. Decreto número 695, de 28 de agôsto de 1890, art. 15 e 16; Decreto-lei nº 196, de 22 de janeiro de 1938, art. 4º e Decreto-lei nº 9.798, de 9 de setembro de 1946. Art. 2º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. Os oficiais da ativa que contarem mais de 40 (quarenta) anos de serviço contribuirão, caso requeiram, para o montepio de dois postos acima ao da respectiva patente (Decreto-lei nº 1.179, de 31 de março de 1939, art. 1º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 1º Igual benefício poderão requerer os oficiais transferidos para a inatividade posteriormente á vigência da Lei nº 5.631, de 31 de dezembro de 1938, mas ficarão sujeitos a pagamento de 13 cotas relativas ao pôsto intermediário e das cotas do montepio que pretendem, contadas do mês seguinte á sua transferência para a inatividade. (Lei nº 5.631, de 31 de dezembro de 1928, art. 17, e Decreto nº 18.712, de 25 de abril de 1929 art. 85).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 2º Ao oficial transferido compulsòriamente para a reserve remunerada, de acôrdo com o Decreto-lei nº 3.940, de 16 de dezembro de 1941, art. 62, será permitido contribuir para o montepio de acôrdo com o sôldo correspondente ao segundo pôsto que se seguir ao da respectiva patente, qualquer que seja o seu tempo de serviço, desde que requeira e realize o pagamento das contribuições relativas àquele segundo pôsto (Decreto-lei nº 3.940, de 16 de dezembro de 1941, art. 64, parágrafo único).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 19. Os oficiais da ativa com mais de 30 (trinta) anos de serviço que atingirem o nº 1 da respectiva escala, contribuem obrigatòriamente para o montepio do pôsto imediato. (Decreto-lei nº 6.280, de 17 de fevereiro de 1944, art. 1º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 20. A contribuição do suboficial que se reformar no pôsto de 2º Tenente com mais de 40 (quarenta)anos de serviço, será a do pôsto de 1º Tenente. (Decreto número 21.887, de 29 de setembro de 1932, art. 8º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 21. Os 1ºs sargentos reformados por motivo de tuberculose ativa, alienação mental, neoplasia malígna, mal de Hansen, paralisia e cegueira deverão contribuir, obrigatòriamente, desde que contem mais de 25 (vinte e cinco) anos de serviço na data de sua reforma, para o montepio de 2º Tenente Decreto-lei nº 4.967, de 18 de novembro de 1942, art. 1º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 22. Aos militares da reserva remunerada ou reformados, designados para o exercício efetivo de serviço nas Organizações das Fôrças Armadas e que nesta situação permaneçam além de cinco anos, será permitido contribuir para o montepio dos postos ou graduações imediatamente superiores, de acôrdo com as disposições a respeito para o pessoal da ativa, desde que tenham 30 (trinta) ou 40 (quarenta) anos de serviço, contados pela reunião dos dois períodos de atividade. (Lei número 421, de 7 de outubro de 1948. Art. 4º).</P>
+<P align=center>Capítulo II<BR>DO MEIO-SÔLDO</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 23. Meio-sôldo é a pensão de vida aos herdeiros para a inatividade, concedida em função do pôsto atingido pelo oficial e do seu tempo de serviço. (Lei de 6 de novembro de 19827, arts. 1º e 2º Decreto número 475, de 11 de junho de 1890, art. 1º: Decreto nº 1.232-E, de 31 de dezembro de 1890, art. 1º do Decreto-lei nº 2.961, de 20 de janeiro de 1941, art. 11).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 24. A pensão a que se refere o artigo anterior é relativa ao pôsto e igual à metade do sôldo estabelecido na lei nº 1.473, de 9 de janeiro de 1906. (Lei de 6 de novembro de 1827, art. 1º e Lei nº 2.290, de 13 de dezembro de 1910 e Decreto-lei nº 8.919, de 26 de janeiro de 1946,art. 2º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 1º Só o oficial com mais de 25 (vinte e cinco) anos de serviço deixa o meio-soldo de seu pôsto, na base fixada no presente artigo, pois se ainda não tiver atingido aquêle tempo de serviço, ao falecer, a pensão será igual a metade de tantas vigésimas quintas partes do sôldo quantos forem os anos de serviço. (Lei nº 648, de 18 de agôsto de 1852, Lei nº 1.220, de 20 de julho de 1864, art. 8º e Decreto nº 475, de 11 de junho de 1890, art. 1º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 2º Em caso de algum será a pensão de meio-sôldo inferior a 1/3 (um terço) da importância do meio-sôldo normal, fixado neste artigo. (Lei nº 6 de novembro de 1827, art. 3º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 25 O oficial com mais de 35 (trinta e cinco) anos de serviço deixará o meio-sôldo do pôsto imediatamente superior àquele em que faleceu. (Lei de 6 de novembro de 1827, art. 3º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 26. O suboficial que se reformar no pôsto de 2º Tenente, contendo mais de 40 (quarenta) anos de serviço, deixará a seus herdeiros o meio-sôldo do pôsto de 1º Tenente. (Decreto nº 21.887, de 29 de setembro de 1932, art. 8º, § 2º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. O substancial que falecer contando mais de 25 (vinte e cinco) anos de serviço será considerado reformado no pôsto de 2º Tenente, na data de seu falecimento. (Decreto nº 21.887, de 29 de setembro de 1932, art. 8º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 27. O meio-sôldo fica totalmente perdido para os herdeiros do oficial que se demite ou é demitido. (Decreto nº 475, de 11 de junho de 1890, art. 8º).</P>
+<P align=center>Capítulo III<BR>Da pensão especial</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 28. A pensão especial, que substitue o meio-sôldo e o montepio, é devida aos herdeiros dos militares falecidos em virtude de acidente em serviço ou moléstia nêle adquirida, na defesa da ordem, das instituições e do regime, em campanha ou em conseqüência de agressão inimiga. (Decreto-lei nº 9.698, de 2 de setembro de 1946, arts. 107 e 110).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 29. A pensão especial será igual aos vencimentos do pôsto ou graduação militar, quando êste se falecer em conseqüência de:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;a) ferimentos ou moléstia adquiridos em campanha, ou na defesa da ordem constituída ou das Instituições. (Decreto-lei nº 3.269, de 14 de maio de 1941, art. 1º); e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;b) naufrágio, acidente ou quaisquer atos de agressão causados pelo inimigo. (Decreto-lei nº 4.819, de 8 de outubro de 1942, art. 2º; Decreto-lei nº 4.839, de 16 de outubro de 1942, art. 1º e Decreto-lei nº 6.239, de 3 de fevereiro de 1944, art. 2º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 30. A pensão especial será igual ao sôldo do pôsto ou graduação imediatamente superior ao que possuia o militar, quando êste falecer em conseqüência de acidente em serviço ou moléstia nele adquirida. (Decreto-lei nº 3.269, de 14 de maio de 1941, art. 2º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. A pensão a que se refere o presente artigo será deferida também aos herdeiros dos militares que forem promovidos "post-mortem" em virtude de ação altamente meritória, devidamente justificada. (Decreto-lei nº 3.269, de 14 de maio de 1941, art. 2º, parágrafo único.)</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 31. Para os efeitos de concessão de pensão especial os aspirantes a oficial são equiparados a 2os. Tenentes. ( Decreto-lei nº 4.819, de 8 de outubro de 1942, art. 7º; Decreto-lei nº 4.819, de 8 de outubro de 1942, art. 1º; Decreto-lei nº 6.239, de 3 de fevereiro de 1944, art. 5º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 32. No caso de promoção "post mortem", a pensão especial será concedida tendo-se em consideração o pôsto ou graduação atingido pelo militar, com a promoção. (Decreto-lei nº 3.269, de 14 de maio de 1941, art. 1º e 2º Decreto-lei número 4.819, de 8 de outubro de 1942, art. 2º; Decreto-lei 4.839, de 16 de outubro de 1942, art. 1º e Decreto-lei nº 6.239, de 3 de fevereiro de 1944, art. 2º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Os efeitos da promoção do "post mortem" conta-se da data do Decreto, inclusive quanto ao valor das pensões, que são calculadas de acôrdo com a tabela de vencimentos vigente na data da publicação do respectivo Decreto, portaria ou ato regulamentar dessa promoção. (Decreto nº 19.715, de 19 de fevereiro de 1951, art. 1º, § 2; Decreto nº 20.982, de 20 de janeiro de 1932, de 23 de agôsto de 1945, art. 1º).</P>
+<P align=center>TÍTULO II<BR>Dos beneficiários</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 33. São beneficiários da pensão militar. (Lei de 6 de novembro de 1827, art. 3º; Decreto número 1.232-E, de 31 de dezembro de 1890, art. 1º; Decreto nº 1.382, de 27 de abril de 1893, art. 1º; Decreto número 846, de 10 de janeiro de 1902, art. 1º; Decreto-lei nº 196, de 22 de janeiro de 1938, art. 8º; Decreto-lei nº 3.269, de 14 de maio de 1941, art. 5º; Decreto-lei nº 4.819, de 8 de outubro de 1942, art. 8º; Decreto-lei nº 4.839, de 16 de outubro de 1942, art. 1º; Decreto-lei nº 6.239, de 3 de fevereiro de 1944, art. 8º; Decreto-lei nº 8.958, de 28 de janeiro de 1946, art. 1º e Lei nº 1.161, de 22 de julho de 1950, art. 1º):</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;I -a viúva;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;II -os filhos, exclusive os maiores, do sexo masculino, que não sejam interditos ou inválidos;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;III -os netos, órfãos de pais e mãe;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;IV -as mães viúvas ou solteiras, bem como as desquitadas, desde que, por ocasião da morte do "de cujus" já viviam efetiuvamente separadas;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;V -as irmãs germanas e consaguíneas, solteiras, viúvas ou detuitas, e os irmãos varões solteiros, menores de 18 anos, ou absolutamente incapazes, desde que pobres e mantidos pelo "de cujus".</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 1º São excluídas do benefício as viúvas desquitadas, quando no respectivo processo, foram consideradas cônjuge culpado, bem como as separadas do marido, independentemente de desquite, desde que provada sua conduta irregular. (Lei de 6 de novembro de 1827, art. 2º e Decreto nº 695, de 28 de agôsto de 1890, art. 21).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 2º Não são contemplados como beneficiários do meio- sôldo os filhos adotivos e os beneficiários de que trata o ítem V dêste artigo.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 3º A incapacidade do ítem II, a orfandade do ítem III e a viuvês o ítem IV, produzirão o efeito que lhes é atribuído ainda que se se verifiquem após a morte do militar. (Lei 458 de 29 de outubro de 1948, art. 2º)</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 4º Não perderá a pensão em cujo gôzo se achar a irmã que venha a contrair núpcias. (Decreto nº 695, de 28 de agôsto de 1890, art. 27).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 34. A mãe, embora casada, porém de parcos recursos, viúva, desquitada ou solteira, bem como os irmãos menores, ou incapazes, germanos consaguíneos do militar morto em serviço., serão considerados seus herdeiros para efeito da percepção da pensão especial a que se refere op Decreto -lei nº 3.269, de 14 de maio de 1941, respeitada a precedência estabelecida por lei e assegurada a reversão os casos ocorridos nos últimos cinco anos, contados da data da Lei nº 1.316, de 20 de janeiro de 1951, sem direito à percepção dos atrasados. (Lei nº 1.316, de 20 de janeiro de 1951, art. 343).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 35. As pensões são concedidas tendo-se em vista a precedência na ordem de sucessão indicada no art. 33. Sempre que houver um herdeiro único na ordem preferêncial, ser-lhe à adjudicada integralmente a pensão; havendo mais de um herdeiro, na mesma ordem, será a pensão igualmente repartida entre os beneficiários. (Decreto nº 695, de 28 de agôsto de 1890. Art. 19); lei número 632, de 6 de novembro de 1899 e Decreto-lei nº 8.958, de 28 de janeiro de 1946, art. 1º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 36. Se o contribuinte deixa viúva e filhos que não sejam desta, a metade da pensão caberá à viúva e a outra será dividida, em partes iguais, pelos filhos.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 1º Se houver também filhos do contribuinte com a viúva, metade da pensão será dividida entre todos os filhos, adicionando -se à metade da viúva as cotas partes de seus filhos.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 2º Por morte da viúva, a totalidade da pensão será distribuída com igualdade entre os filhos do contribuinte. (Lei nº 632, de 6 de novembro de 1899, art. 4º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 37. Se, por qualquer motivo, a pessoa ou pessoas da ordem de beneficiários a que couber a prioridade da pensão, deixarem de se habilitar, e vierem a falecer sem habilitação e gôzo da pensão, poderão a ela habilitar-se os beneficiários da ordem imediata. (Decreto nº 695, de 28 de agôsto de 1890, art. 20).</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;TÍTULO III<BR>Da reversão e da perda da pensão</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 38. Reversão é a passagem da pensão, ou de parte dela de um primeiro beneficiário para outro. (Decreto nº 3.695, de 6 de fevereiro de 1939, art. 16).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Dá -se a reversão quando a viúva perde a pensão em conseqüência de casamento ou má conduta, ou falece o beneficiário habilitado.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 39. Perde a pensão, integralmente a viúva que tiver má conduta ou casar com civil. A que casar com militar perderá igualmente o meio-sôldo, mas, quanto ao montepio perderá apenas a metade da pensão em favôr dos beneficiários que lhe sucedem; se porém, inesxistirem outros beneficiários conservará tôda a pensão. (Decreto 695, de 28 de agôsto de 1890, arts 22 e 23; Decreto nº 475, de 11 de junho de 1890, Art. 2º, § 2º e Decreto-lei número 8.958, de 28 de janeiro de 1946, artigo 1º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 40. A reversão da pensão dar -se á (Decreto nº 473, de 11 de junho de 1890; Decreto nº 695, de 28 de agôsto de 1890; Lei 4.793, de 7 de janeiro de 1924; Lei nº 5.465, de 9 de fevereiro de 1928 e Decreto-lei nº 8.958, de 28 de janeiro de 1946):</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;I -da viúva que falecer, tiver má conduta ou casar, em favor dos filhos nas condições do ítem II, do art. 33, observado o disposto no art. 36:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;II -do filho do contribuinte que falecer no gôzo da pensão e não for interdito ou inválido e das filhas que falecerem, quando forem os primeiros herdeiros da pensão, em favor de seus irmãos;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;III -da viúva, quando não houver filhos do militar, ou dêstes, quando falecer, em favor da mãe do militar, nas condiçoes do ítem IV do art. 33;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;IV -da mãe do militar, para as irmâs do mesmo, nas condições do ítem V do art. 33.</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;TÍTULO IV<BR>Da habilitação</P>
+<P align=center>Capítulo I<BR>DO PEDIDO DO PROCESSAMENTO </P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 41. Inicia- se o processo com o requerimento do interessado pedindo a pensão militar a que tem direito, dirigido à autoridade competente que, no Exército é o Chefe da Pagadoria Central de Inativos e Pensionistas ou o Chefe do Estabelecimento de Finanças da Regiões Militares, na Marinha e na Aeronáutica, o Diretor Geral de Intendência, (Decreto -lei nº 8.512, de 29 de outubro de 1945, art. 6º; Decreto número 32.275, de 13 de fevereiro de 1953, art. 2º, letra c e Decreto número 25.832, de 12 de novembro de 1948, art. 9º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. O requerimento deverá ser entregue, diretamente, na repartição que vai apreciar o pedido ou em qualquer repartição subordinada à mesma, que providenciará seu encaminhamento com urgência.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 42 O requerimento será instruído com a certidão de óbito e, no caso de tratar-se de militar da reserva ou reformado, com a respectiva carta-patente ou provisão de reforma, conforme se trate de oficial ou praça. </P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 1º Na habilitação de beneficiário militar morto em combate ou naufrágio, ou considerado prisioneiro desaparecido ou extraviado, será a certidão de óbito suprida pela publicação oficial da morte, prisão desaparecimento ou extravio. (Decreto-lei nº 4.819, de 8 de outubro de 1942, </P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 6º; Decreto-lei nº 4.839, de 16 de outubro de 1942, art. 1º e Decreto-lei nº 6.239, de 3 de fevereiro de 1944, art. 7º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 2º A carta-patente pode ser suprida por Decreto ou título de nomeação e, em qualquer caso, o documento necessário pode ser substituído por cópia autêntica do mesmo.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 3º No caso de ser o pedido firmado por procurador, curador ou tutor, necessária se faz a juntada do documento que prove a qualidade da requerente.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 43. A documentação necessária à habilitação fica isenta de sêlo a que se refere o art. 84, nota 2, da tabela anexa ao Decreto-lei nº 4.655, de 3 de setembro de 1942; (Decreto-lei nº 6.943, de 10 de outubro de 1944, art. 4º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Ìgualmente isento de sêlo é o requerimento pedindo a pensão militar. (Art. 90, nota "b" , da tabela anexada ao Decreto-lei número 4.655, de 3 de setembro de 1942).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 44. São isentas de custas, taxas e emolumentos as certidões, justificações e demais documentos necessários à habilitação dos beneficiários de praças vitimadas por naufrágio, acidente ou quaisquer atos de agressão causados pelo inimigo. (Decreto-lei nº 5.479, de 12 de maio de 1943, art. 1º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. As justificações, documentos e certidões a que se alude neste artigo deverão mencionar expressamente o fim a que se destinam, sendo destituídas de valôr para qualquer outro efeito. (Decreto-lei nº 5.479, de 12 de maio de 1943, art. 1º, parágrafo único).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 45. A administração providenciará no sentido de ser o processo instruído com a declaração de herdeiros do "de cujus"; o cômputo de tempo de serviço ou resumo de assentamentos, conforme se trata de oficial ou praça da ativa; e a informação relativa aos descontos do contribuinte para o montepio.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 1º No caso de inexistir a declaração de herdeiros, ou de ser ela inexata, será o interessado convidado a apresentar a justificação de herdeiros.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 2º Se existir a declaração de herdeiros, mas incompleta, não há necessidade de justificação, devendo apenas o habilitando, para comprovar seu direito, juntar as certidões de registro público e atos judiciais exigíveis em cada caso.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 3º Quando se tratar de pensão especial, a Administração promoverá, apenas, a juntada da declaração de herdeiros, dispensados os demais elementos referidos neste artigo.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 46. Os documentos necessários às habilitações, declarações de herdeiros e justificações deverão ser apresentados, com as firmas reconhecidas, em original, certidão ou foto-cópia, esta devidamente conferida.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Não serão aceitas, como prova documental, as atetações graciosas e públicas formas. (Decreto nº 3.607, de 10 de fevereiro de 1866, art. 5º).</P>
+<P align=center>Capítulo II<BR>DOS TÍTULOS E DO PAGAMENTO DE PENSÃO</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 47. Devidamente instruído o processo e reconhecida a procedência do pedido, será expedido, para cada beneficiário título de pensão provisória, em 4 vias, das quais a 1ª e 2ª continuarão no processo, para serem apostiladas pela Diretoria de Despêsa Pública, a 3ª constituirá documento da repartição expedidora e a 4ª via será destinada ao órgão pegador da pensão provisória.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 48. O título de pensão provisória contará:</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;I - nº de ordem;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;II - indicação da autoridade pela qual é expedido;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;III - nome, pôsto ou graduação, tempo de serviço e data de falecimento do militar;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;IV - nome e grau de parentesco do beneficiário, bem como a data de seu nascimento, quando tratar-se de menor;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;V - valôr da pensão e data a partir da qual é devida;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;VI - referência aos dispositivos do presente decreto, ou lei não consolidada, que fundamentem a concessão;</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;VII - data e local da expedição do título; e</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;VIII - assinatura da autoridade.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 1º Haverá um título para cada espécie de pensão.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 2º No caso de não ser o "de cujus" militar, o nº III do artigo deverá referir-se ao nome e cargo do contribuinte.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 49. A autoridade que reconhecer o direito à percepção da pensão provisória ordenará, imediatamente, a inclusão do nome do beneficiário em fôlha de pagamento. (Decreto-lei nº 6.943, de 10 de outubro de 1944, art. 2º, § 1º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 50. Expedido o título, será o processo remetido à Auditoria competente que, depois de examinar sua exatidão, envia-lo-á feita a relação de herdeiros, à Diretoria de Despesa Pública.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 51. O título de pensão provisória será transformado em definitivo, mediante apostila de Diretoria de Despesa Pública. (Decreto-lei número 6.943, de 10 de outubro de 1944, art. 2º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Se a Diretoria de Despêsa Pública julgar indevida a concessão ou que esta não foi deferida de acôrdo com a lei, fará, mediante apostila no título, a retificação que julgar acertada e, antes de encaminhar o processo ao Tribunal de Contas, quando för o caso, devolvê-lo-á à repartição de origem, para que a autoridade suspenda ou retifique o pagamento da pensão provisória.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 52. O julgamento da legalidade de concessão da pensão militar, pelo Tribunal de Contas, implica, automàticamente, o registro da despesa correspondente, cuja classificação constará, desde logo, do respectivo processo de habilitação. (Decreto-lei nº 6.943, de 10 de outubro de 1944, art. 1º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 53. Ordenado o registro da despêsa, a Diretoria de Despesa Pública requisitará, do Ministério em que o beneficiário foi habilitado, a guia respectiva, a fim de passar a efetuar o pagamento da pensão.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. A Diretoria de Despêsa Pública providenciará de modo que, por motivo de transferência de pensionista e conseqüente abertura de nova fôlha, não se interrompa o pagamento mensal da pensão. (Decreto-lei nº 6.943, de 10 de outubro de 1944, art. 2º, § 2º).</P>
+<P align=center>Capítulo III<BR>DAS DECLACAÇÕES DE HERDEIROS E JUSTIFICAÇÕES</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 54. Todo contribuinte do montepio militar é obrigado a fazer sua "declaração de herdeiros" que, salvo prova em contrário, servirá para qualificação dos beneficiários à pensão. (Decreto nº 471, de 1º de agôsto de 1891, art. 1º, § 5º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Deve constar na declaração, além da filiação do declarante, os nomes da espôsa, filhos, netos, irmãs e irmãos menores, bem como a data do casamento do declarante, e qualquer alteração posterior no seu estado civil, a data do nascimento dos filhos, netos, irmãos menores irmãs e o estado civil desses.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 55. - As declarações serão do próprio punho ou datilografadas sem emendas ou rasuras, testemunhadas por dois contribuintes do mesmo pôsto ou superior e, ma falta dêsses, será a assinatura do declarante reconhecida pelo tabelião ou pelo cônsul, se fôr no estrangeiro.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Na impossibilidade de poder o contribuinte assinar a declaração, poderá fazê-lo em tabelião, na presença de duas testemunhas.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 56. A declaração será entregue ao comandante, diretor ou chefe a que estiver o contribuinte subordinado, acompanha das certidões de registro civil que comprovem o grau de parentesco dos beneficiários com preferência à pensão, bem como as certidões de óbito que excluam beneficiários que deveria ter preferência à mesma.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 57. O comandante diretor ou chefe a que estiver subordinado o contribuinte encaminhará à autoridade competente a declaração apresentada, após certificar em continuação à mesma quais os documentos que lhe foram apresentados, fazendo referência ao cartório, livro e nº de ordem dos documentos, que serão restituídos ao interessado.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Sendo declarante o próprio comandante, diretor ou chefe, a certidão será passada pela autoridade que o substitua.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 58. As ocorrências que se forem dando na família do contribuinte, posteriores à primeira declaração, serão comunicadas pelos próprios, obedecendo em tudo o mesmo processo exigido para a declaração inicial, inclusive apresentação de documentos, quando a ocorrência importar em criação de direito para novo beneficiário.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 59. As deficiências decorrentes de falta da apresentação de documentos ou de certidão incompleta da autoridade, poderá ser suprida, a qualquer tempo, por iniciativa da autoridade superior.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Parágrafo único. Se, por ocasião da habilitação, estiver incompleta, ainda, a declaração de herdeiros, será exigida a apresentação dos documentos necessários, que ficarão fazendo parte do processo.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 60. No caso de falta de declaração de herdeiros, ou declaração inexata, será exigida justificação judicial, com audiência de duas testemunhas e presença do representante do Ministério Público, para a apreciação do direito do beneficiário, devendo a justificação ser instruída, ainda, com os documentos do registro civil que definam o direito do justificante.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 61. As justificações de herdeiros serão processadas nas Auditorias Militares da residência do justificante; se, nesta, não houver Auditoria, será a justificação feita no Juízo da Vara de Fazenda ou no Juízo comum, caso na localidade, também, não houver Juíz dos Feitos da Fazenda. (Decreto-lei 925, de 2 de dezembro de 1938, art. 101; Decreto 2.484, de 14 de novembro de 1911, art. 4º e Decreto-lei nº 6, de 16 de novembro de 1937, art. 18).</P>
+<P align=center>&nbsp;&nbsp;&nbsp;&nbsp;DISPOSIÇÕES FINAIS</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 62. A pensão dos militares que faleceram na última guerra é regulada pelos Decretos-leis 8.794, de 23 de janeiro de 1946; 9.878, de 16 de setembro de 1946; Leis 458, de 28 de outubro de 1948 e 1027, de 30 de dezembro de 1949.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 63. A pensão vitalícia concedida a viúvas e filhas dos veteranos do Paraguai e Uruguai não está sujeita às normas da presente consolidação e regula-se pelos Decreto-lei 1.544, de 25 de agôsto de 1939; Lei 488, de 15 de novembro de 1948, artigo 30; Lei 628, de 21 de fevereiro de 1949; Leis 1.031, de 30 de dezembro de 1949; 1.169, de 7 de agôsto de 1950 e Decreto 30.900, de 24 de maio de 1952 e Instruções de 7 de agôsto de 1952 (D.O. de 25-8-1952).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 64. O militar considerado desaparecido em campanha, em viagem, em caso de calamidade pública ou no desempenho de qualquer serviço, até trinta dias, conserva o direito aos seus vencimentos e vantagens como se tivesse permanecido em serviço ativo, os quais serão pagos aos seus herdeiros, na forma estabelecida na legislação do montepio militar. (Lei 1316, de 20 de janeiro de 1951, art. 26).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 65. O militar considerado extraviado após trinta dias do desaparecimento ocorrido em campanha, em viagem, em caso de calamidade pública ou no desempenho de qualquer serviço, até o prazo de seis meses, contados na data do desaparecimento, conserva o direito aos vencimentos e vantagens como se tivesse permanecido em serviço ativo, os quais serão pagos aos seus herdeiros, na forma estabelecida na legislação do montepio militar. (Lei 1.316, de 20 de janeiro de 1951, art. 27).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 1º Findo o prazo de seis mêses de que trata o presente artigo, far-se-á a habilitação dos herdeiros à herança militar pela forma prevista em lei (Lei 1.316, de 20 de janeiro de 1951 art. 27, § 1º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;§ 2º Na hipótese do reaparecimento do militar extraviado após o prazo de seis mêses, caber-lhe-á o pagamento dos vencimentos e vantagens como se tivesse permanecido em serviço ativo, a partir do dia imediato ao término daquele prazo, devendo, porém, ser deduzida a importância que, a título de herança militar tenha sido paga aos seus herdeiros. (Lei 1.316, de 20 de janeiro de 1951).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 66. O militar, quando oficialmente considerado prisioneiro de guerra ou internado em país neutro, conserva o direito aos seus vencimentos e vantagens como se tivesse permanecido em serviço ativo, os quais serão pagos aos seus herdeiros na forma estabelecida na legislação do montepio militar, enquanto perdurar tal situação. (Lei 1.316 de 20 de janeiro de 1951, art. 28).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 67. Os Ministérios interessados expedirão instruções relativas ao perfeito cumprimento da presente Consolidação, de acôrdo com a organização peculiar a cada um dêles.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 68. O processo para a habilitação à pensão militar é considerado de natureza urgente. (Lei 5.465, de 9 de fevereiro de 1928, art. 7º).</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 69. A partir da publicação da presente Consolidação as declarações de herdeiros bem com os aditamentos deverão observar rigorosamente as normas contidas nos artigos 54 e 58.</P>
+<P align=justify>&nbsp;&nbsp;&nbsp;&nbsp;Art. 70. O presente Decreto entrará em vigor na data de sua publicação, ficando revogados todos os decretos, regulamentos instruções, avisos e demais atos executivos cuja matéria esteja regulada nesta Consolidação.</P>
+<P align=justify>Rio de Janeiro, 9 de março de 1953; 132º da Independência e 65º da República.</P>
+<P align=left>GETÚLIO VARGAS<BR>Francisco Negrão de Lima<BR>Renato de Almeida Guillobel<BR>Thales de Azevedo Villas Bôas<BR>Horácio Láfer<BR>Nero Moura</P>
+						</div>
+					    
+				</div>
+				
+
+                                            <br>
+                                            <div class="rodapeTexto">
+                                                <div class="texto">
+                                                    Este texto não substitui o original publicado no Diário Oficial da União - Seção 1 de 13/03/1953
+                                                </div>
+                                            </div>
+
+					<br><br>
+					<div class="publicacoesTI">
+                                            <strong>Publicação:</strong>
+                                            <ul class="listaMarcada">
+                                                    <li>
+                                                        
+                                                        Diário Oficial da União - Seção 1
+                                                         - 13/3/1953, Página 4355       
+                                                        
+                                                        (Publicação Original)
+                                                        
+                                                    </li>
+                                                    <li>
+                                                        
+                                                        Coleção de Leis do Brasil
+                                                         - 1953, Página 289 
+                                                        Vol. 2          
+                                                        (Publicação Original)
+                                                        
+                                                    </li>
+                                            </ul>
+					</div>
+
+
+
+			</div> <!-- content // -->
+		</div> <!-- documentContent // -->
+	</div> <!-- portal-content-wrapper // -->
+</div> <!-- portal-column-content // --> 
+
+<!-- JS do portal-tema: necessário para o botão de compartilhamento -->
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/vendor-bundle.js"></script>
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/camara-bundle.js"></script>
+
+</div></div>
+<div class="js-mmenu-container">
+      
+
+      
+      
+
+      
+
+      <footer role="contentinfo" class="rodape-portal">
+        <!-- Coloque aqui o endere&#231;o e demais informa&#231;&#245;es de assinatura -->
+        <address class="rodape-portal-info">
+          <div class="container">
+            <div class="rodape-portal-info__nome">
+              <p>
+                <strong id="legislaturaRodape">57ª Legislatura - 4ª Sessão Legislativa Ordinária</strong>
+              </p>
+            </div>
+
+            <div class="l-rodape-info">
+              <div class="l-rodape-info__local rodape-portal-info__texto">
+                <span class="rodape-info">Câmara dos Deputados - Palácio do Congresso Nacional - Praça
+                  dos Três Poderes</span>
+                <span class="rodape-info">Brasília - DF - Brasil - CEP 70160-900</span>
+                <span class="rodape-info"><span class="rodape-info__destaque">CNPJ:</span>
+                  00.530.352/0001-59</span>
+              </div>
+
+              <div class="l-rodape-info__telefones rodape-portal-info__texto">
+                <ul class="list-unstyled" aria-label="Número para contato e horário de atendimento">
+                  <li>
+                    <span class="rodape-info__destaque">Disque-Câmara:</span>
+                    <a href="tel:0800-0-619-619">0800-0-619-619</a>, das 8h às
+                    20h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento por WhatsApp:</span>
+                    <a href="https://wa.me//556132160000?text">(61) 3216-0000</a>, das 8h às 19h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento presencial:</span>
+                    das 9h às 19h
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="acesso-provedor text-right">
+              <a title="Autenticar-se no site" href="/login_form">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </address>
+        <!-- Coloque aqui a lista de redes sociais da C&#226;mara -->
+        <div class="rodape-portal-links rodape-portal-links--redes-sociais">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Câmara nas redes sociais">
+              <li class="rodape-portal-links__item">
+                <a href="https://whatsapp.com/channel/0029Va2fexI3gvWgfMs6Fv31" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--whatsapp" aria-hidden="true"></span>
+                  <span class="sr-only">Whatsapp</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://t.me/CamaradosDeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--telegram" aria-hidden="true"></span>
+                  <span class="sr-only">Telegram</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.facebook.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--facebook" aria-hidden="true"></span>
+                  <span class="sr-only">Facebook</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://twitter.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--twitter" aria-hidden="true"></span>
+                  <span class="sr-only">X</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.youtube.com/channel/UC-ZkSRh-7UEuwXJQ9UMCFJA" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--youtube" aria-hidden="true"></span>
+                  <span class="sr-only">Youtube</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://tiktok.com/@camaradosdeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--tiktok" aria-hidden="true"></span>
+                  <span class="sr-only">Tiktok</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.instagram.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--instagram" aria-hidden="true"></span>
+                  <span class="sr-only">Instagram</span>
+                </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://www.threads.com/@camaradosdeputados" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--threads" aria-hidden="true"></span>
+                      <span class="sr-only">Threads</span>
+                  </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://bsky.app/profile/camara.leg.br" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--bluesky" aria-hidden="true"></span>
+                      <span class="sr-only">Bluesky</span>
+                  </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Coloque aqui a lista de links de apoio do rodap&#233; -->
+        <div class="rodape-portal-links rodape-portal-links--apoio">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Links de apoio">
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/sobre-o-portal" class="rodape-portal-links__link">Sobre o portal</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/termo-de-uso-e-politica-de-privacidade" class="rodape-portal-links__link">Termos de uso</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/aplicativos/" class="rodape-portal-links__link">Aplicativos</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.camara.leg.br/extranet" class="rodape-portal-links__link">Extranet</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+
+      <div class="barra-carregando" style="display: none">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Carregando</h5>
+            </div>
+            <div class="modal-body">
+              <p>Por favor, aguarde.</p>
+              <div class="progress">
+                <div class="progress-bar progress-bar-striped active" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="width: 100%">
+                  <span class="sr-only"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

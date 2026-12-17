@@ -46,6 +46,7 @@ Isso leva a três decisões que atravessam todo o plano:
 | [HUMANO-NO-LOOP.md](HUMANO-NO-LOOP.md) | Os 8 momentos em que o especialista entra, e o que exatamente ele faz |
 | [FONTES-EXTERNAS.md](FONTES-EXTERNAS.md) | Código comentado, LexML, jurisprudência — o que dá pra usar e como |
 | [DECISOES.md](DECISOES.md) | Registro de decisões arquiteturais e o porquê |
+| [CONTINUIDADE.md](CONTINUIDADE.md) | Onde o projeto parou, onde estão os dados e os próximos passos |
 
 ---
 

@@ -1,0 +1,1162 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-br" xml:lang="pt-br">
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="apple-itunes-app" content="app-id=1049343067" />
+    <meta name="google-play-app" content="app-id=br.leg.camara.infolegmovel" />
+    <script>
+      (function () {
+        let initialized = false;
+        let loading = false;
+
+        function ensureBody(callback) {
+          if (document.body) {
+            callback();
+          } else {
+            setTimeout(() => ensureBody(callback), 50);
+          }
+        }
+
+        function loadScript() {
+          if (loading || window.VLibras) return;
+          loading = true;
+
+          ensureBody(() => {
+            const s = document.createElement("script");
+            s.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+            s.onload = initVLibras;
+            document.body.appendChild(s);
+          });
+        }
+
+        function initVLibras() {
+          if (initialized || !window.VLibras) return;
+
+          ensureBody(() => {
+            if (!document.querySelector("[vw]")) {
+              const container = document.createElement("div");
+              container.innerHTML = `
+              <div vw class="enabled">
+                <div vw-access-button class="active"></div>
+                <div vw-plugin-wrapper>
+                  <div class="vw-plugin-top-wrapper"></div>
+                </div>
+              </div>
+            `;
+              document.body.appendChild(container);
+            }
+
+            (new window.VLibras.Widget(
+              "https://vlibras.gov.br/app",
+              "https://vlibras.gov.br/config/camara.json",
+            ),
+              $("body").append(
+                '<aside><div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div></aside>',
+              ));
+            initialized = true;
+
+            injectCSS();
+            if (!window.location.pathname.includes("/comissoes")) {
+              bindButton();
+            }
+          });
+        }
+
+        function injectCSS() {
+          if (document.getElementById("vlibras-style")) return;
+          const style = document.createElement("style");
+          style.id = "vlibras-style";
+          style.innerHTML = `
+          [vw-access-button] { display: none !important; }
+          div[vw] { z-index: 999999 !important; }
+        `;
+          document.head.appendChild(style);
+        }
+
+        function bindButton() {
+          const btn = document.getElementById("meu-botao-vlibras");
+          if (!btn) {
+            setTimeout(bindButton, 300);
+            return;
+          }
+
+          btn.onclick = function (e) {
+            e.preventDefault();
+            const original = document.querySelector("[vw-access-button]");
+            if (original) original.click();
+          };
+        }
+
+        // OBSERVA MUTA&#199;&#213;ES DO DOM (ESSENCIAL NO PLONE)
+        const observer = new MutationObserver(() => {
+          if (!document.querySelector("[vw]") && !initialized) {
+            loadScript();
+          }
+        });
+
+        observer.observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        });
+
+        window.addEventListener("load", loadScript);
+      })();
+    </script>
+
+    <title>Portal da Câmara dos Deputados</title>
+  <style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/member-cachekey-46bb2e0fc9968a457e63f356c0ff3900.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/portlets-cachekey-8a45f49b338591ae0c9c8a91f261dc78.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/deprecated-cachekey-32595b622b36f2eee9478f07796d4f67.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/resourceplone.app.discussion.stylesheetsdiscussion-cachekey-5b23f388acd88bdb65020b51a5a278fb.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/elements-cachekey-57e40a70bd8192a6f63782abff5c2748.css);</style><style type="text/css" media="all">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/ploneCustom-cachekey-7fb44e17264e070fccf4e31d9f2ada1c.css);</style><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/themecamara.leg.viradadigitalcsslibsbootstrap-datetimepicker.min-cachekey-ab2d257c1b49d2d194633e2ecb4564a2.css" /><link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" /><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/++theme++camara.leg.viradadigital/css/all.min.css" /><link rel="apple-touch-icon" sizes="180x180" href="https://www.camara.leg.br/tema/apple-touch-icon.png" /><link rel="icon" type="image/png" sizes="32x32" href="https://www.camara.leg.br/tema/favicon-32x32.png" /><link rel="icon" type="image/png" sizes="16x16" href="https://www.camara.leg.br/tema/favicon-16x16.png" /><link rel="manifest" href="https://www.camara.leg.br/tema/site.webmanifest" /><link rel="mask-icon" href="https://www.camara.leg.br/tema/safari-pinned-tab.svg" color="#009e49" /><link rel="search" href="http://www2.camara.leg.br/busca-geral" title="Buscar neste site" /><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/resourceplone.app.jquery-cachekey-3fa72abea58e1799bd3b0bc237335d45.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/styleswitcher-cachekey-9178d2d1bc80488214ac8d40a46c7bdf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/impressaoIframes-cachekey-7de901cf3c737563606c12fa53b7a321.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/GoogleAnalyticsTracker.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/kss-bbb-cachekey-df10a37e7aa4176c3b122c2e3b0ee128.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/inline_validation-cachekey-35d4d75a94cdb17b403a636871dd92cb.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsbootstrap.min-cachekey-c15df71e2ec454087fe4c4eab0ce9d3e.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment.min-cachekey-860514b918ea422f7e82fa48125015c4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment-pt-br-cachekey-0aafba4fb000126f1ed0f6701186de00.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsbootstrap-datetimepicker.min-cachekey-fac2884b384d9c99236b26d0746facc4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsjquery.maskedinput.min-cachekey-e2f8b2523378532cc132594675b6dc6f.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsacoes-tema-cachekey-a0084cf69f1785571a18f6a58a4986ac.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljscorrecoes-bootstrap-tema-cachekey-bd4c19550531506aa59d8b0aa7e8d6c5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitalvendorjquery.mmenu.all-cachekey-f0e297313e30d6b2b2c2588ef23b5ef2.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsvd_correcoes-cachekey-52a3614631388ad9e07bf35264bc73d5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsmmenu-correcoes-cachekey-8e45cc1e451978774afbfe2f5f1e95cf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsselecao-idioma-cachekey-998dbb210e1353a5d7f94011740ee16c.js"></script><meta name="msapplication-TileColor" content="#00a300" /><meta name="msapplication-TileImage" content="https://www.camara.leg.br/tema/mstile-144x144.png" /><meta name="theme-color" content="#009e49" /><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" /><link rel="canonical" href="" /><script type="text/javascript">
+          $("link[rel='canonical']").attr("href", window.location.href);
+        </script>
+
+
+
+
+
+
+
+<title>DECRETO-LEI Nº 9.521, DE 26 DE JULHO DE 1946 - Publicação Original - Portal Câmara dos Deputados</title>
+
+<meta name="description" content="Publicação de Decreto-Lei: Modifica os Decretos-leis ns. 4.648, de 02 de setembro de 1942, e 7.024, de 06 de novembro de 1944, regula o destino dos bens deixados por Henrique Lage, e dá outras providências." />
+
+<!-- CSS do portal-tema: necessário para o botão de compartilhamento -->
+<link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" />
+
+<!-- Coloque aqui sua referência ao CSS local -->
+<link rel="stylesheet" type="text/css" href="../../../_css/legislacao-v1.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NRZN7V');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Coloque aqui seu javascript -->
+<!-- script type="text/javascript" src="caminho-e-nome-do-arquivo.js"></script -->
+
+</head>
+<body>
+    <header class="l-cabecalho-portal" role="banner" id="portal-header">
+        <ul aria-label="Acesso direto" class="acesso-direto">
+          <!-- Links para saltar diretamente para &#225;reas importantes da p&#225;gina accesskey 2 = conte&#250;do e 3 = navega&#231;&#227;o -->
+          <li>
+            <a class="acesso-direto__link" href="#main-content" accesskey="2">Ir ao conteúdo</a>
+          </li>
+          <li>
+            <a class="acesso-direto__link" href="#main-nav" accesskey="3">Ir à navegação principal</a>
+          </li>
+        </ul>
+
+        <!--[if lte IE 9]>
+          <p class="browserupgrade">
+            Voc&#234; est&#225; usando um navegador <strong>defasado</strong>. Por favor,
+            <a href="https://browsehappy.com/">atualize seu navegador</a> para
+            melhorar sua experi&#234;ncia e sua seguran&#231;a.
+          </p>
+        <![endif]-->
+
+        <div class="nav-top">
+          <div class="container nav-top--container">
+            <a href="https://www2.camara.leg.br" class="logo-camara" accesskey="1"><span class="sr-only">Página inicial</span></a>
+
+            <div class="nav-top__palacio"></div>
+
+            <div class="nav-top__menu-superior">
+              <ul aria-label="Ferramentas de apoio" class="links-apoio">
+                <li class="links-apoio__item links-apoio__item--vlibras">
+                  <a id="meu-botao-vlibras" href="javascript:void(0);">
+                    <span>
+                      <img src="https://www.camara.leg.br/tema/assets/images/ico-vlibras-branco.png" alt="Ativar VLibras" width="28px" height="30px" />
+                    </span>
+                  </a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--acessibilidade">
+                  <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--faleconosco">
+                  <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+                </li>
+              </ul>
+
+              <ul class="orgaos-parceiros" aria-label="Órgãos parceiros">
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--congresso">
+                  <a href="http://www.congressonacional.leg.br"><span>Congresso</span></a>
+                </li>
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--senado">
+                  <a href="http://www.senado.leg.br"><span>Senado</span></a>
+                </li>
+              </ul>
+
+              <div class="lista-idiomas">
+                <button class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                  <span class="botao-idioma-topo__sigla">PT</span>
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-right l-lista-idiomas" aria-label="Idioma">
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">English</span>
+                      <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                  </li>
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">Español</span>
+                      <span class="idioma-topo__sigla">ES</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="home-camara-menu">
+    <nav class="menu-global navbar navbar-expand-lg" role="navigation" aria-label="Navegação principal" id="menuglobal">
+      <div class="container menu-global--container">
+      
+
+        <a href="https://www.camara.leg.br" class="logo-camara" accesskey="1">
+          <span class="sr-only">Página inicial</span>
+        </a>
+
+      
+        
+        <!-- icone menu -->
+        <button class="menu-global--btnmenu navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarportal" aria-controls="navbarportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="menu-global--icon"></span>
+        </button>
+
+        <!-- icone busca -->
+        <button class="menu-global--btnsearch" type="button" data-toggle="collapse" data-target="#buscaportal" aria-controls="buscaportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="fa fa-search"></span>
+        </button>
+
+        <div class="navbar-collapse hidden-sm hidden-md hidden-xs" id="navbarportal">
+          <ul title="Navegação Principal" id="main-nav" class="navbar-nav">
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-temas nav-link dropdown-toggle" id="temas">Assuntos</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="temas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/agropecuaria">Agropecuária</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/cidades-e-transportes">Cidades e transportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/ciencia-tecnologia-e-comunicacoes">Ciência, tecnologia e comunicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/consumidor">Consumidor</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/direitos-humanos">Direitos humanos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/economia">Economia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/educacao-cultura-e-esportes">Educação, cultura e esportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/meio-ambiente-e-energia">Meio ambiente e energia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/politica-e-administracao-publica">Política e administração pública</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/relacoes-exteriores">Relações exteriores</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/saude">Saúde</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/seguranca">Segurança</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/trabalho-previdencia-e-assistencia">Trabalho, previdência e assistência</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-institucional nav-link dropdown-toggle" id="institucional">Institucional</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="institucional">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/agenda">Agenda</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/servicos-ao-cidadao">Serviços</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/estruturaadm/mesa/presidencia">Presidência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/biblioteca-e-publicacoes/">Biblioteca e publicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/escola-da-camara/">Escola da Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/papel-e-estrutura/">Papel e estrutura</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/historia-e-arquivo/">História e arquivo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/visiteacamara">Visite</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-deputados nav-link dropdown-toggle" id="deputados">Deputados</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="deputados">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/quem-sao">Quem são</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/liderancas-e-bancadas-partidarias">Lideranças e bancadas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/deputados/frentes-e-grupos-parlamentares">Frentes e grupos parlamentares</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-atvlegislativa nav-link dropdown-toggle" id="atvlegislativa">Atividade Legislativa</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="atvlegislativa">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/busca-portal/proposicoes/pesquisa-simplificada">Propostas legislativas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/plenario">Plenário</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comissoes">Comissões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/sessoesereunioes">Sessões e reuniões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/estudos-e-notas-tecnicas">Estudos legislativos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/orcamento-da-uniao">Orçamento da União</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/legislacao">Legislação</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/entenda-o-processo-legislativo/">Entenda o processo legislativo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/participe">Participe</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-comunicacao nav-link dropdown-toggle" id="comunicacao">Comunicação</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="comunicacao">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/noticias">Agência Câmara de Notícias</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/radio">Rádio Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/tv">TV Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/banco-imagens">Banco de Imagens</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assessoria-de-imprensa">Assessoria de Imprensa</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comprove">Comprove uma notícia</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-transprestcontas nav-link dropdown-toggle" id="transprestcontas">Transparência e prestação de contas</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="transprestcontas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/transparencia/">Transparência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/prestacao-de-contas">Prestação de contas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://dadosabertos.camara.leg.br/">Dados abertos</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+          </ul>
+          <div class="outras-opcoes-menu-usuario hidden-md hidden-lg">
+            <ul aria-label="Ferramentas de apoio" class="links-apoio links-apoio--menu-mobile">
+              <li class="links-apoio__item links-apoio__item--acessibilidade">
+                <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+              </li>
+              <li class="links-apoio__item links-apoio__item--faleconosco">
+                <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+              </li>
+            </ul>
+          </div>
+          <div class="lista-idiomas hidden-md hidden-lg">
+            <button id="botao-idioma-topo" class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                <span class="botao-idioma-topo__sigla">PT</span>
+            </button>
+        
+            <ul class="dropdown-menu-right l-lista-idiomas " aria-label="Idioma">
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">English</span>
+                        <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                </li>
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">Español</span>
+                        <span class="idioma-topo__sigla">ES</span>            
+                    </a>
+                </li>
+            </ul>
+        </div>
+        </div>
+
+
+        <div class="collapse box-search" id="buscaportal">
+          <form role="search" accesskey="4" class="box-search__busca form-inline" action="https://www.camara.leg.br/busca-geral">
+            <label for="termo" class="sr-only box-search__label">Pesquise no Portal da Câmara</label>
+            <input class="form-control box-search__campo" type="search" name="termo" id="termo" placeholder="Buscar" aria-label="Search" />
+          </form>
+        </div>
+      </div>
+    </nav>
+  </div>
+      </header>
+
+    <div class="breadcrumbs-marcacao">
+        <div class="container">
+            <nav aria-label="Onde estou">
+                <ol class="breadcrumb portal-breadcrumbs">
+                    <li class="breadcrumb-item"><a href="//www.camara.leg.br">Início</a></li>
+                    
+	<li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa'>Atividade Legislativa</a></li>
+    <li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa/legislacao'>Legislação</a></li>
+
+                    <li class="breadcrumb-item active" aria-current="page">Esta página</li>
+                </ol>
+            </nav>
+        </div>
+        
+        <div class="container-fluid p-0">
+            <div id="menu-secoes-internas" class="menu-secoes-internass">
+                <div id="portal-mainsection">
+                    <div class="l-identificacao-landing">
+                        <div class="container">
+                            <h1 class="titulo-landing">Legislação</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="marcacao-conteudo-portal" class="conteudo-portal container nopadding-right nopadding-left">
+        <div class="coluna-centro col-md-12">
+
+
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NRZN7V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div id="portal-column-content">
+	<div id="portal-content-wrapper">
+		<div class="documentContent">
+			<div id="content">
+	
+				<h2 class="documentFirstHeading">Legislação Informatizada - DECRETO-LEI Nº 9.521, DE 26 DE JULHO DE 1946 - Publicação Original</h2>
+
+			<div class="g-contexto-compartilhamento g-contexto-compartilhamento--extendido g-impressao">
+				<!-- Elemento propositalmente vazio, preenchido pelo JS de compartilhamento do portal -->
+			</div>
+				<div class="vejaTambem">
+			    	<p>Veja também:</p>
+			    	<ul>
+                                    <li>
+                                        <a href="decreto-lei-9521-26-julho-1946-417649-norma-pe.html">Dados da Norma</a>
+                                    </li>
+                                </ul>
+			    </div>	
+                                
+
+					<h1>DECRETO-LEI Nº 9.521, DE 26 DE JULHO DE 1946</h1>
+				
+				<div class="textoNorma">
+				
+						<p class="ementa">
+							Modifica os Decretos-leis ns. 4.648, de 02 de setembro de 1942, e 7.024, de 06 de novembro de 1944, regula o destino dos bens deixados por Henrique Lage, e dá outras providências.
+						</p>
+				
+						<div class="texto">
+							O Presidente da República. usando da atribuição que 
+lhe confere o artigo 180 da Constituição, decreta: 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 1º&nbsp;Os Decretos-leis ns. 4.648, 
+de 2 de Setembro de 1942, e 7.024, de 6 de Novembro de 1944, passam a vigorar 
+com as modificações constantes do presente Decreto-lei. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 2º&nbsp;São considerados de interêsse 
+para, economia e a defesa nacionais e ficam definitivamente incorporados ao 
+Patrimônio Nacional os seguintes bens e direitos: 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <BR>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>a)</I></TD>
+    <TD>acervo da Companhia, Nacional de Navegação Costeira; 
+</TD></TR></TABLE>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>b)</I></TD>
+    <TD>imóveis abaixo discriminados, cujo domínio pleno ou sòmente útil 
+      pertencia ao Espólio de Henrique Lage: 
+</TD></TR></TABLE><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I - as ilhas "Santa 
+Cruz", Cachimbau" e "Manuel João" - bem como as pedras "Bu" e da "Baleia", na 
+baía de Guanabara; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; II - as fazendas de "São 
+José", e "Tatu", "Colégio" e "Soarinha", situadas no Distrito de Santana, 
+Município e têrmo de Cachoeira, da Comarca de Nova Friburgo; e a fazenda "Santa 
+Maria ", situada parte no Distrito de Santana, do Município e têrmo de 
+Cachoeira, da Comarca de Nova Friburgo, e parte no Distrito de Rio Bonito, do 
+Municipio e Comarca do mesmo nome, tôdas no Estado do Rio de Janeiro; 
+<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; III - terrenos da "Vila Lage, no 4º Distrito, 
+do Municipio de São Gonçalo, no mesmo Estado; <BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+IV - Terrenos de marinha e acrescidos no 5º Distrito de Niterói. Marui Pequeno, 
+Estado do Rio de Janeiro ( Lotes ns 669, 674, 675, 676, 670, 684 e 2.034), 
+excetuada, a parte do termo ocupada pela Fábrica, Maruí e suas instalações; <BR>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>c)</I></TD>
+    <TD>as benfeitorias, móveis, semo-ventes e demais instalações existentes 
+      nesses imóveis, que já não pertençam ao acervo das emprêsas indicadas nas 
+      letras a, d, e e f; </TD></TR></TABLE>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>d)</I></TD>
+    <TD>acervo do Lloyd Nacional S. A.; </TD></TR></TABLE>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>e)</I></TD>
+    <TD>acervo da Companhia Serras de Navegação e Comércio: 
+</TD></TR></TABLE>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>f)</I></TD>
+    <TD>acervo da Sociedade Brasileira de Cabotagem Limitada: 
+</TD></TR></TABLE>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>g)</I></TD>
+    <TD>navio "Araponga" registrado em nome de Henrique Lage. 
+</TD></TR></TABLE><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 3º&nbsp;Ficam 
+definitivamente desincorporados do Patrimônio Nacional e serão entregues a quem 
+de direito. pela forma previsto nos artigos l9 e 20, todo o acervo das Emprêsas 
+no art. 1º do Decreto-lei nº 4.643, de 2 de Setembro de 1942 e os remanescentes 
+ao Espólio de Henrique Lage, um e outros não compreendidos no art. 2º dêste 
+Decreto-lei. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. 
+</I>Durante o prazo de cinco (5) anos a União concederá às empresas carboníferas 
+e salineiras, referidas no art. 1º do Decreto-lei nº 4.648, de 2 de Setembro de 
+1942, e que por fôrça do presente são desincorporadas do Patrimônio Nacional para 
+serem entregues a quem de direito, prioridade de praça nos navios ora 
+incorporados ao patrimônio Nacional, de modo a assegurar o transporte do carvão 
+e do sal produzidos pelas emprêsas acima referidas, nas condições de pagamento e 
+outras facilidades em vigor na data da publicação do presente Decreto-lei, e ao 
+melhor preço concedido, em cada oportunidade, ao transporte dêsses produtor. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 4º&nbsp;A União pagará pela 
+incorporação dos bens e direitos especificados no art. 2º uma indenização 
+correspondente ao justo valor que ditos bens e direitos tinham na data em que 
+entrou em Vìgor o Decreto-lei nº 4.648, de 2 de 8 Setembro de 1942, e o 
+respectivo "quantum'" será fixado pelo Juízo Arbitral a ser instituído de acôrdo 
+com o disposto no art. 12 do presente Decreto-lei. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 5º&nbsp;Do montante da indenização a 
+ser paga, nos têrmos do artigo anterior, serão deduzidos: 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <BR>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>a)</I></TD>
+    <TD>o débito à Fazenda Nacional das Empresas e do Espólio mencionados no 
+      art. 1º do Decreto-lei número 4.648, de 2 de Setembro de 1942; 
+  </TD></TR></TABLE>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>b)</I></TD>
+    <TD>o valor do passivo do Espólio e das aludidas Emprêsas assumido pela 
+      União Federal por fôrça do disposto no citado artigo. 
+</TD></TR></TABLE><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 6º&nbsp;No 
+débito das Emprêsas e do Espólio para com a Fazenda Nacional serão incluídos: 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <BR>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>a)</I></TD>
+    <TD>o valor do impôsto de transmissão causa-mortis devido à Prefeitura do 
+      Distrito Federal pela herdeira e legatários do Espólio, com dedução do 
+      relativo aos legados que forem pagos na forma do ar. 25; 
+</TD></TR></TABLE>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>b)</I></TD>
+    <TD>os adiantamentos feitos à mesma herdeira e legatários; 
+</TD></TR></TABLE>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>c)</I></TD>
+    <TD>as importâncias que venham a ser pagas por fôrça da opção prevista na 
+      art. 25 </TD></TR></TABLE><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 1º O 
+imposto devido pela transmissão, aos respectivos legatários e à herdeira das 
+Emprêsas, e dos remanescentes do Espólio competindo ao Juizo do inventário, 
+depois de julgado o cálculo, comunicar ao Juizo arbitral o respectivo valor, 
+para os devidos fins. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 2º Quanto aos 
+bens incorporados ao Patrimônio Nacional, nos têrmos do art. 2º deste 
+Decreto-lei, o imposto de transmissão só será cobrado de houver saldo a favor do 
+Espólio e será calculado sobre o valor líquido fixado pelo Juízo Arbitral. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 3º No cálculo de juros de mora ou 
+qualquer ônus, acasi devidos conjuntamente com o impôsto de transmissão. não 
+será computado o período compreendido entre 4 de Setembro de 1942 e a data em 
+que, de acôrdo com o disposto no art. 3º de tornar efetiva a entrega dos bens. 
+<BR><BR>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 7º&nbsp;O pagamento&nbsp;do passivo 
+assumido pela União e das importâncias prevista no art. 25 será feito em 
+apólices, na forma dos arts 5º e 3º do Decreto-lei ns. 7.024 de 6 de Novembro de 
+1944,ficando para esse dito efeito renovado o crédito especial aberto pelo art. 
+4º do mesmo Decreto-lei, cujo valor poderá ser aumentado de acôrdo com a decisão 
+do Juízo Arbitral. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 8º&nbsp;O Juízo 
+Arbitral apurará a diferença entre o valor dos bens incorporados nos têrmos dos 
+arts. 2º e 4º e as dividas referidas no art. 5º dêste Decreto-lei. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 1º Se o saldo fôr favoravel à União 
+esta cobrará o seu crédito mediante executivo fiscal contra quem de direito. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 2º Nos demais casos, o Tesouro Nacional 
+pagará, em apólices, as emprêsas excluídas ou ao espólio, o que a cada um fôr 
+devido. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 9º&nbsp;As importâncias que 
+couberem às Emprêsas e ao Espólio na distribuição do Fundo de Indenização criado 
+pelo Decreto-lei nº 4.166, de 11 de Março de 1942, a título de reparação pelos 
+navios propriedade dos mesmos que foram perdidos ou danificados em conseqüencia 
+da guerra, servirão de garantia ao pagamento do saldo a que alude o § 1º do 
+artigo 8º, caso se verifique a hipótese ali prevista, até que seja proferida a 
+sentença do juízo Arbitral. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo 
+único. </I>Se as importâncias acima aludidas não forem suficientes para garantir 
+o saldo verificado a favor da Fazenda Nacional, promoverá esta o competente 
+executivo fiscal para a cobrança da diferença, como previsto no § 2º do citado 
+art. 8º. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 10.&nbsp;No encontro de 
+contas, a que se refere o art. 8º, serão computadas as eventuais alterações 
+operadas no ativo patrimonial das Emprêsas excluídas e do Espólio, desde 4 de 
+Setembro de 1942 até a data em que se tornar efetiva a restituição ordenada pelo 
+art. 3º. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 1º Será levada a crédito da 
+parte desfalecida uma compensação correspondente ao valor do que houver sido 
+deduzido e a débito da parte beneficiada as importâncias relativas ao montante 
+do que houver sido acrescido aos respectivos patrimônios. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 2º As alterações a serem computadas não 
+abrangerão a simples valorização ou desvalorização dos bens que integram o ativo 
+patrimonial acima aludido. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 11.&nbsp;A 
+União Federal, as Emprêsas pelos titulares das respectivas ações, e o Espólio 
+pela sua herdeira e legatários, não poderão pleitear quaisquer indenizações ou 
+vantagens não especificadas no presente Decreto-lei, a que porventura se julguem 
+com direito em conseqüência da execução dos Decretos-leis ns. 4.648, de 2 de 
+Setembro de 1942, e 7.024, de 6 de Novembro de 1944. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 12.&nbsp;Fica instituído o Juízo 
+Arbitral para o fim especial de julgar, em única instância e sem recurso, as 
+impugnações oferecidas pelo Espólio de Henrique Lage, sua herdeira e legatários, 
+aos Decretos-leis ns. 4.648, de 2 de Setembro de 1942, e 7.024, de 6 de Novembro 
+de 1944, com as seguintes atribuições: <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I 
+- Decidir sobre: <BR>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>a)</I></TD>
+    <TD>as avaliações dos bens e direitos a que aludem os arts. 2º e 4º dêste 
+      Decreto-lei; </TD></TR></TABLE>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>b)</I></TD>
+    <TD>os débitos a que se referem os arts. 5º, letra a, e 6º, 
+</TD></TR></TABLE>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>c)</I></TD>
+    <TD>o levantamento do passivo das referidas Emprêsas e do Espólio, para os 
+      fins previstos no art. 5º letra b; </TD></TR></TABLE>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>d)</I></TD>
+    <TD>a apuração da diferença a que alude o art. 8º; </TD></TR></TABLE>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>e)</I></TD>
+    <TD>as alterações eventuais previstas no art. 10; </TD></TR></TABLE>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>f)</I></TD>
+    <TD>a demarcação da parte dos terrenos de marinha e acrescidos, excluída 
+      da incorporação, nos têrmos dos arts. 2º e 3º; </TD></TR></TABLE>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>g)</I></TD>
+    <TD>a administração, nos têrmos do art. 21, § 1º, das emprêsas excluídas; 
+    </TD></TR></TABLE>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>h)</I></TD>
+    <TD>os casos omissos e qualquer outro assunto de que dependa a boa e 
+      rápida execução do presente decreto-lei. 
+</TD></TR></TABLE><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; II - Arbitrar, se 
+necessário, o valor dos acréscimos e deduções a serem computados na forma do 
+art. 10. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 13.&nbsp;Para as avaliações 
+referidas no artigo anterior deverão ser tomadas em consideração: 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <BR>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>a)</I></TD>
+    <TD>o laudo da avaliação procedida em 16 de Outubro de 1941 e aprovada 
+      pela comissão nomeada pelo Ministro da Viação e Obras Públicas: 
+  </TD></TR></TABLE>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>b)</I></TD>
+    <TD>o laudo da avaliação procedida nos autos de inventário de Henrique 
+      Lage, no Juízo da 4ª Vara de Órfãos e Sucessões, desta Capital; 
+  </TD></TR></TABLE>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>c)</I></TD>
+    <TD>o laudo da avaliação procedida pela comissão nomeada pelo Ministro da 
+      Fazenda constante do processo P. R. 35.486-43. 
+</TD></TR></TABLE><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 14.&nbsp;O 
+Juízo Arbitral será constituído de três (3) membros, dos quais um de nomeação do 
+Ministro da Fazenda e outro indicado pela inventariante do Espólio de Henrique 
+Lage, mediante autorização do Juízo do inventário, após audiência dos demais 
+interessados. O terceiro será escolhido de comum acôrdo pelos dois primeiros, 
+dentre os Ministros de Supremo Tribunal Federal, em exercício ou aposentados. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 1º Dentro de quinze (15) dias, a contar 
+da publicação do presente Decreto-lei, as partes assinarão o respectivo têrmo de 
+compromisso perante o Ministro da Fazenda, sendo representados no processo a 
+União, pelo Procurador Geral da Fazenda Nacional e as Emprêsas e o Espólio pela 
+inventariante. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 2º Logo em seguida, 
+far-se-á a instalação do Juízo Arbitral e, nesse ato, serão escolhidos o 
+terceiro desempatador e substituto, duncionando como escrivão do processo o do 
+1º Ofício da 1ª Vara da Fazenda Pública. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 15.&nbsp;Os árbitors nomeados fixarão 
+os prazos para apresentação das reclamações por parte do Espólio de Henrique 
+Lage ou de qualquer interessado de acôrdo com o presente Decreto-lei, assim como 
+para contestação, réplica e tréplica, dilação probatória e alegações finais. 
+Determinarão também as perícias e mais diligências que entenderem necessárias, 
+proferindo a decisão final no prazo de três (3) meses a contar da data da 
+terminação da diligências que ordenarem. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 16.&nbsp;Da sentença dp Juízo 
+Arbitral nenhum recurso será admissível, constituindo decisão final e definitiva 
+que será executada independentemente de homologação. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 17.&nbsp;a remuneração dos membros do 
+Juízo Arbitral, bem como a do escrivão, serão fixadas pelo Ministro da Fazenda 
+de acôrdo com o representante legal do Espólio, e serão pagas em partes iguais 
+pela União e pelo Espólio juntamente com tôdas as despesas do processo. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 18.&nbsp;Os árbitros fixarão o valor 
+de cada ação ou cota de capital de cada uma das sociedades cujos bens foram 
+incorporados ao Patrimônio Nacional, e por êsse mesmo valor serão pagas as ações 
+ou cotas pertencentes a terceiros, caso a União Fedral queira adquirí-las, 
+ressalvado a êsses terceiros nessa hipótese, o direito de, pelos meios 
+regulares, reclamar contra essa avaliação. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 19.&nbsp;Os bens e direitos indicados 
+no art. 3º serão entregues no prazo de quinze (15) dias da publicação do 
+presente Decreto-lei, mediante a lavratura, em duas (2) vias, de um têrmo para 
+cada Emprêsa e para o Espólio, assinado pelo Superintendente da Organização Lage 
+e pelas pessoas designadas no art. 20, valendo a 1ª via como recibo para o 
+Superintendente e a 2ª como ordem de entrega em favor daquelas pessoas, 
+iniciando-se logo em seguida, com intervenção do Superintendente ou seu 
+representante, o levantamento do inventário e balanço de cada uma das Emprêsas. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 20.&nbsp;A entrega dos bens e 
+direitos a que aludem os art. 3º e 19 será feita: 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <BR>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>a)</I></TD>
+    <TD>quanto aos pertencentes a sociedade anônimas: - aos seus diretores ou 
+      administradores, nos têrmos dos respectivos estatutos, atendido o dispôsto 
+      no art. 21 e seus parágrafos; </TD></TR></TABLE>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>b)</I></TD>
+    <TD>quanto aos pertencentes a sociedades mercantís de outra natureza: - 
+      aos sócios a que competir a posse e administração dos bens de acôrdo com 
+      os respectivos contratos; </TD></TR></TABLE>
+<TABLE>
+  
+  <TR>
+    <TD width=20></TD>
+    <TD vAlign=UP align=right width=30><I>c)</I></TD>
+    <TD>quanto aos pertencentes ao Espólio: - à inventariante do Espólio, 
+      mediante o competente alvará, ou a quem fôr determinado pelo Juízo do 
+      inventário. </TD></TR></TABLE>
+<P><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 21.&nbsp;Ficam restabelecidas a 
+personalidade jurídica e a completa autonomia administrativa e financeira de 
+cada uma das emprêsas compreendidas no art. 3º do presente Decreto-lei. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. </I>As emprêsas 
+excluídas continuarão, até o julgamento da partilha das respectivas ações ou 
+cotas de capital, sob a administração das pessoas atualmente investidas dessas 
+funções ou passarão à de outras que o Juízo Arbitral, independentemente de 
+prévio assentimento dos interessados, venha a indicar, sem prejuízo da eleição, 
+pela assembléia geral dos acionistas de outros administradores e fiscais, 
+previstos nos estatutos. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 22.&nbsp;Os 
+livros de escrituração, arquivos e documentos das sociedades ou emprêsas 
+excluídas serão encerrados no ato da entrega dos bens, podendo prosseguir neles 
+ulteriormente a escrituração das mesmas emprêsas. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 23.&nbsp;Os diretores e empregados de 
+qualquer categoria, que servem arualmente nas emprêsas compreendidas no art. 2º 
+do presente Decreto-lei passarão à responsabilidade da União. A êsses 
+empregados, conforme tenham sido admitidos antes ou depois da incorporação, 
+aplicar-se-ão, nos têrmos do Decreto-lei número 8.249, de 29 de Novembro de 
+1945, respectivamente as normas da legislação trabalhista ou legislação sôbre 
+extranumerários. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 1º Os direitos e 
+empregados de qualquer categoria das emprêsas compreendidas no art. 3º do 
+presente Decreto-lei que hajam sido admitidos a partie de 4 de setembro de 1942, 
+passrão igualmente à responsabilidade da União e serão, como extranumerários, 
+aproveitados nas emprêsas incorporadas ao patrimônio nacional, se, no prazo de 
+sessenta (60) dias, não forem julgados em condições de serem mantidos a serviço 
+daquelas empresas. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 2º O dispôsto no 
+parágrafo anterior não se aplica aos administradores a que alude o § 1º do art. 
+21, durante o período nele fixado. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 3º A 
+deliberação a que primeira assembléia geral dos acionistas, se se tratar de 
+sociedade anônimas, e pelas pessoas mencionadas nas letras b e c do art. 20, nos 
+demais casos. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 24.&nbsp;O Ministro da 
+Fazenda baixará as instruções necessárias à execução dêste Decreto-lei e, na 
+devida oportunidade, solicitará a abertura dos créditos necessários aos 
+pagamentos que forem determinados pela sentença arbitral. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. </I>As emprêsas 
+incorporadas ao Patrimônio Nacional em virtude do art. 2º dêste Decreto-lei e de 
+cujas ações o Espólio é titular, serão desde logo administradas por pessoas 
+designadas pelo Ministro da Fazenda. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 
+25.&nbsp;Nos quinze (15) dias consecutivos à publicação do presente Decreto-lei, 
+cada um dos legatários de Henrique Lage poderá, mediante têrmo assinado na 
+Procuradoria Geral da Fazenda Pública, optar pelo recebimento de uma importância 
+correspondente ao valor de seus legados à base de cento e vinte milhões de 
+cruzeiros (Cr$ 120.000.000,00) para a totalidade dos legados, base essa que 
+vigorará apenas para o efeito dêste artigo. 
+<BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 1º Os pagamentos a que se refere o 
+presente artigo serão efetuados dentro dos quinze (15) dias consecutivos à 
+assinatura do têrmo de opção, em apólices da dívida pública interna da União 
+(art. 7º), pelo valor da cotação em bolsa no dia da opção. Dêsses pagamentos 
+serão deduzidos, no ato, os adiantamentos feitos aos legatários, não sendo 
+devido o impôsto de transmissão "causa-mortis" pelos legatários, aos quais fica 
+assegurado, em qualquer caso, o recebimento das importâncias independentemente 
+de qualquer ônus fiscal. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 2º Verificada 
+a hipótese prevista no § 1º do art. 8º, nenhuma responsabilidade terão os 
+legatários, que se hajam valido da opção estabelecida nêste artigo, pelo 
+pagamento do saldo acaso reconhecido em favor da União. Verificada a hipótese 
+prevista no § 2º do mesmo artigo, o saldo acaso apurado em favor do Espólio será 
+partilhado entre a herdeira e os legatários remanescentes, de acôrdo com o 
+testamento. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Art. 26.&nbsp;Salvo 
+impedimento legal, devidamente justificado, será julgada dentro de seis (6) 
+meses a partilha dos bens no inventário a que se procede pelo falecimento do 
+Henrique Lage. <BR><BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <I>Parágrafo único. 
+</I>Serão objeto de sôbre-partilha os bens sôbre cuja descrição ou avaliação 
+houver impugnação não decidida de plano no Juízo do inventário, bem como o saldo 
+acaso verificado, pelo Juízo Arbitral, em favor do Espólio, nos têrmos no § 2º 
+do art. 8º Art. 27. O presente Decreto-lei entrará em vigor na data da sua 
+publicação, revogadas as disposições em contrário. </P>
+<P>Rio de Janeiro, 26 de Julho de 1946; 125º da Independência e 58º da 
+República. </P>
+<P>EURICO G. DUTRA <BR>Gastão Vidigal <BR>Carlos Coimbra da Luz 
+<BR></P>
+
+						</div>
+					    
+				</div>
+				
+
+                                            <br>
+                                            <div class="rodapeTexto">
+                                                <div class="texto">
+                                                    Este texto não substitui o original publicado no Diário Oficial da União - Seção 1 de 27/07/1946
+                                                </div>
+                                            </div>
+
+					<br><br>
+					<div class="publicacoesTI">
+                                            <strong>Publicação:</strong>
+                                            <ul class="listaMarcada">
+                                                    <li>
+                                                        
+                                                        Diário Oficial da União - Seção 1
+                                                         - 27/7/1946, Página 10930 
+                                                        
+                                                        (Publicação Original)
+                                                        
+                                                    </li>
+                                            </ul>
+					</div>
+
+
+
+			</div> <!-- content // -->
+		</div> <!-- documentContent // -->
+	</div> <!-- portal-content-wrapper // -->
+</div> <!-- portal-column-content // --> 
+
+<!-- JS do portal-tema: necessário para o botão de compartilhamento -->
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/vendor-bundle.js"></script>
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/camara-bundle.js"></script>
+
+</div></div>
+<div class="js-mmenu-container">
+      
+
+      
+      
+
+      
+
+      <footer role="contentinfo" class="rodape-portal">
+        <!-- Coloque aqui o endere&#231;o e demais informa&#231;&#245;es de assinatura -->
+        <address class="rodape-portal-info">
+          <div class="container">
+            <div class="rodape-portal-info__nome">
+              <p>
+                <strong id="legislaturaRodape">57ª Legislatura - 4ª Sessão Legislativa Ordinária</strong>
+              </p>
+            </div>
+
+            <div class="l-rodape-info">
+              <div class="l-rodape-info__local rodape-portal-info__texto">
+                <span class="rodape-info">Câmara dos Deputados - Palácio do Congresso Nacional - Praça
+                  dos Três Poderes</span>
+                <span class="rodape-info">Brasília - DF - Brasil - CEP 70160-900</span>
+                <span class="rodape-info"><span class="rodape-info__destaque">CNPJ:</span>
+                  00.530.352/0001-59</span>
+              </div>
+
+              <div class="l-rodape-info__telefones rodape-portal-info__texto">
+                <ul class="list-unstyled" aria-label="Número para contato e horário de atendimento">
+                  <li>
+                    <span class="rodape-info__destaque">Disque-Câmara:</span>
+                    <a href="tel:0800-0-619-619">0800-0-619-619</a>, das 8h às
+                    20h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento por WhatsApp:</span>
+                    <a href="https://wa.me//556132160000?text">(61) 3216-0000</a>, das 8h às 19h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento presencial:</span>
+                    das 9h às 19h
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="acesso-provedor text-right">
+              <a title="Autenticar-se no site" href="/login_form">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </address>
+        <!-- Coloque aqui a lista de redes sociais da C&#226;mara -->
+        <div class="rodape-portal-links rodape-portal-links--redes-sociais">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Câmara nas redes sociais">
+              <li class="rodape-portal-links__item">
+                <a href="https://whatsapp.com/channel/0029Va2fexI3gvWgfMs6Fv31" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--whatsapp" aria-hidden="true"></span>
+                  <span class="sr-only">Whatsapp</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://t.me/CamaradosDeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--telegram" aria-hidden="true"></span>
+                  <span class="sr-only">Telegram</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.facebook.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--facebook" aria-hidden="true"></span>
+                  <span class="sr-only">Facebook</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://twitter.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--twitter" aria-hidden="true"></span>
+                  <span class="sr-only">X</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.youtube.com/channel/UC-ZkSRh-7UEuwXJQ9UMCFJA" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--youtube" aria-hidden="true"></span>
+                  <span class="sr-only">Youtube</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://tiktok.com/@camaradosdeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--tiktok" aria-hidden="true"></span>
+                  <span class="sr-only">Tiktok</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.instagram.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--instagram" aria-hidden="true"></span>
+                  <span class="sr-only">Instagram</span>
+                </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://www.threads.com/@camaradosdeputados" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--threads" aria-hidden="true"></span>
+                      <span class="sr-only">Threads</span>
+                  </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://bsky.app/profile/camara.leg.br" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--bluesky" aria-hidden="true"></span>
+                      <span class="sr-only">Bluesky</span>
+                  </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Coloque aqui a lista de links de apoio do rodap&#233; -->
+        <div class="rodape-portal-links rodape-portal-links--apoio">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Links de apoio">
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/sobre-o-portal" class="rodape-portal-links__link">Sobre o portal</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/termo-de-uso-e-politica-de-privacidade" class="rodape-portal-links__link">Termos de uso</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/aplicativos/" class="rodape-portal-links__link">Aplicativos</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.camara.leg.br/extranet" class="rodape-portal-links__link">Extranet</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+
+      <div class="barra-carregando" style="display: none">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Carregando</h5>
+            </div>
+            <div class="modal-body">
+              <p>Por favor, aguarde.</p>
+              <div class="progress">
+                <div class="progress-bar progress-bar-striped active" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="width: 100%">
+                  <span class="sr-only"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

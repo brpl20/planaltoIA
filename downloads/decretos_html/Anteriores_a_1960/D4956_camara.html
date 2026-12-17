@@ -1,0 +1,915 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-br" xml:lang="pt-br">
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="apple-itunes-app" content="app-id=1049343067" />
+    <meta name="google-play-app" content="app-id=br.leg.camara.infolegmovel" />
+    <script>
+      (function () {
+        let initialized = false;
+        let loading = false;
+
+        function ensureBody(callback) {
+          if (document.body) {
+            callback();
+          } else {
+            setTimeout(() => ensureBody(callback), 50);
+          }
+        }
+
+        function loadScript() {
+          if (loading || window.VLibras) return;
+          loading = true;
+
+          ensureBody(() => {
+            const s = document.createElement("script");
+            s.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+            s.onload = initVLibras;
+            document.body.appendChild(s);
+          });
+        }
+
+        function initVLibras() {
+          if (initialized || !window.VLibras) return;
+
+          ensureBody(() => {
+            if (!document.querySelector("[vw]")) {
+              const container = document.createElement("div");
+              container.innerHTML = `
+              <div vw class="enabled">
+                <div vw-access-button class="active"></div>
+                <div vw-plugin-wrapper>
+                  <div class="vw-plugin-top-wrapper"></div>
+                </div>
+              </div>
+            `;
+              document.body.appendChild(container);
+            }
+
+            (new window.VLibras.Widget(
+              "https://vlibras.gov.br/app",
+              "https://vlibras.gov.br/config/camara.json",
+            ),
+              $("body").append(
+                '<aside><div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div></aside>',
+              ));
+            initialized = true;
+
+            injectCSS();
+            if (!window.location.pathname.includes("/comissoes")) {
+              bindButton();
+            }
+          });
+        }
+
+        function injectCSS() {
+          if (document.getElementById("vlibras-style")) return;
+          const style = document.createElement("style");
+          style.id = "vlibras-style";
+          style.innerHTML = `
+          [vw-access-button] { display: none !important; }
+          div[vw] { z-index: 999999 !important; }
+        `;
+          document.head.appendChild(style);
+        }
+
+        function bindButton() {
+          const btn = document.getElementById("meu-botao-vlibras");
+          if (!btn) {
+            setTimeout(bindButton, 300);
+            return;
+          }
+
+          btn.onclick = function (e) {
+            e.preventDefault();
+            const original = document.querySelector("[vw-access-button]");
+            if (original) original.click();
+          };
+        }
+
+        // OBSERVA MUTA&#199;&#213;ES DO DOM (ESSENCIAL NO PLONE)
+        const observer = new MutationObserver(() => {
+          if (!document.querySelector("[vw]") && !initialized) {
+            loadScript();
+          }
+        });
+
+        observer.observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        });
+
+        window.addEventListener("load", loadScript);
+      })();
+    </script>
+
+    <title>Portal da Câmara dos Deputados</title>
+  <style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/member-cachekey-46bb2e0fc9968a457e63f356c0ff3900.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/portlets-cachekey-8a45f49b338591ae0c9c8a91f261dc78.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/deprecated-cachekey-32595b622b36f2eee9478f07796d4f67.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/resourceplone.app.discussion.stylesheetsdiscussion-cachekey-5b23f388acd88bdb65020b51a5a278fb.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/elements-cachekey-57e40a70bd8192a6f63782abff5c2748.css);</style><style type="text/css" media="all">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/ploneCustom-cachekey-7fb44e17264e070fccf4e31d9f2ada1c.css);</style><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/themecamara.leg.viradadigitalcsslibsbootstrap-datetimepicker.min-cachekey-ab2d257c1b49d2d194633e2ecb4564a2.css" /><link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" /><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/++theme++camara.leg.viradadigital/css/all.min.css" /><link rel="apple-touch-icon" sizes="180x180" href="https://www.camara.leg.br/tema/apple-touch-icon.png" /><link rel="icon" type="image/png" sizes="32x32" href="https://www.camara.leg.br/tema/favicon-32x32.png" /><link rel="icon" type="image/png" sizes="16x16" href="https://www.camara.leg.br/tema/favicon-16x16.png" /><link rel="manifest" href="https://www.camara.leg.br/tema/site.webmanifest" /><link rel="mask-icon" href="https://www.camara.leg.br/tema/safari-pinned-tab.svg" color="#009e49" /><link rel="search" href="http://www2.camara.leg.br/busca-geral" title="Buscar neste site" /><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/resourceplone.app.jquery-cachekey-3fa72abea58e1799bd3b0bc237335d45.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/styleswitcher-cachekey-9178d2d1bc80488214ac8d40a46c7bdf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/impressaoIframes-cachekey-7de901cf3c737563606c12fa53b7a321.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/GoogleAnalyticsTracker.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/kss-bbb-cachekey-df10a37e7aa4176c3b122c2e3b0ee128.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/inline_validation-cachekey-35d4d75a94cdb17b403a636871dd92cb.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsbootstrap.min-cachekey-c15df71e2ec454087fe4c4eab0ce9d3e.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment.min-cachekey-860514b918ea422f7e82fa48125015c4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment-pt-br-cachekey-0aafba4fb000126f1ed0f6701186de00.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsbootstrap-datetimepicker.min-cachekey-fac2884b384d9c99236b26d0746facc4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsjquery.maskedinput.min-cachekey-e2f8b2523378532cc132594675b6dc6f.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsacoes-tema-cachekey-a0084cf69f1785571a18f6a58a4986ac.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljscorrecoes-bootstrap-tema-cachekey-bd4c19550531506aa59d8b0aa7e8d6c5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitalvendorjquery.mmenu.all-cachekey-f0e297313e30d6b2b2c2588ef23b5ef2.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsvd_correcoes-cachekey-52a3614631388ad9e07bf35264bc73d5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsmmenu-correcoes-cachekey-8e45cc1e451978774afbfe2f5f1e95cf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsselecao-idioma-cachekey-998dbb210e1353a5d7f94011740ee16c.js"></script><meta name="msapplication-TileColor" content="#00a300" /><meta name="msapplication-TileImage" content="https://www.camara.leg.br/tema/mstile-144x144.png" /><meta name="theme-color" content="#009e49" /><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" /><link rel="canonical" href="" /><script type="text/javascript">
+          $("link[rel='canonical']").attr("href", window.location.href);
+        </script>
+
+
+
+
+
+
+
+<title>DECRETO Nº 4.956, DE 9 DE SETEMBRO DE 1903 - Publicação Original - Portal Câmara dos Deputados</title>
+
+<meta name="description" content="Publicação de Decreto: Approva o regulamento de consolidação e modificação do processo sobre as desapropriações por necessidade ou utilidade publica. " />
+
+<!-- CSS do portal-tema: necessário para o botão de compartilhamento -->
+<link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" />
+
+<!-- Coloque aqui sua referência ao CSS local -->
+<link rel="stylesheet" type="text/css" href="../../../_css/legislacao-v1.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NRZN7V');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Coloque aqui seu javascript -->
+<!-- script type="text/javascript" src="caminho-e-nome-do-arquivo.js"></script -->
+
+</head>
+<body>
+    <header class="l-cabecalho-portal" role="banner" id="portal-header">
+        <ul aria-label="Acesso direto" class="acesso-direto">
+          <!-- Links para saltar diretamente para &#225;reas importantes da p&#225;gina accesskey 2 = conte&#250;do e 3 = navega&#231;&#227;o -->
+          <li>
+            <a class="acesso-direto__link" href="#main-content" accesskey="2">Ir ao conteúdo</a>
+          </li>
+          <li>
+            <a class="acesso-direto__link" href="#main-nav" accesskey="3">Ir à navegação principal</a>
+          </li>
+        </ul>
+
+        <!--[if lte IE 9]>
+          <p class="browserupgrade">
+            Voc&#234; est&#225; usando um navegador <strong>defasado</strong>. Por favor,
+            <a href="https://browsehappy.com/">atualize seu navegador</a> para
+            melhorar sua experi&#234;ncia e sua seguran&#231;a.
+          </p>
+        <![endif]-->
+
+        <div class="nav-top">
+          <div class="container nav-top--container">
+            <a href="https://www2.camara.leg.br" class="logo-camara" accesskey="1"><span class="sr-only">Página inicial</span></a>
+
+            <div class="nav-top__palacio"></div>
+
+            <div class="nav-top__menu-superior">
+              <ul aria-label="Ferramentas de apoio" class="links-apoio">
+                <li class="links-apoio__item links-apoio__item--vlibras">
+                  <a id="meu-botao-vlibras" href="javascript:void(0);">
+                    <span>
+                      <img src="https://www.camara.leg.br/tema/assets/images/ico-vlibras-branco.png" alt="Ativar VLibras" width="28px" height="30px" />
+                    </span>
+                  </a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--acessibilidade">
+                  <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--faleconosco">
+                  <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+                </li>
+              </ul>
+
+              <ul class="orgaos-parceiros" aria-label="Órgãos parceiros">
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--congresso">
+                  <a href="http://www.congressonacional.leg.br"><span>Congresso</span></a>
+                </li>
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--senado">
+                  <a href="http://www.senado.leg.br"><span>Senado</span></a>
+                </li>
+              </ul>
+
+              <div class="lista-idiomas">
+                <button class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                  <span class="botao-idioma-topo__sigla">PT</span>
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-right l-lista-idiomas" aria-label="Idioma">
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">English</span>
+                      <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                  </li>
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">Español</span>
+                      <span class="idioma-topo__sigla">ES</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="home-camara-menu">
+    <nav class="menu-global navbar navbar-expand-lg" role="navigation" aria-label="Navegação principal" id="menuglobal">
+      <div class="container menu-global--container">
+      
+
+        <a href="https://www.camara.leg.br" class="logo-camara" accesskey="1">
+          <span class="sr-only">Página inicial</span>
+        </a>
+
+      
+        
+        <!-- icone menu -->
+        <button class="menu-global--btnmenu navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarportal" aria-controls="navbarportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="menu-global--icon"></span>
+        </button>
+
+        <!-- icone busca -->
+        <button class="menu-global--btnsearch" type="button" data-toggle="collapse" data-target="#buscaportal" aria-controls="buscaportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="fa fa-search"></span>
+        </button>
+
+        <div class="navbar-collapse hidden-sm hidden-md hidden-xs" id="navbarportal">
+          <ul title="Navegação Principal" id="main-nav" class="navbar-nav">
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-temas nav-link dropdown-toggle" id="temas">Assuntos</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="temas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/agropecuaria">Agropecuária</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/cidades-e-transportes">Cidades e transportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/ciencia-tecnologia-e-comunicacoes">Ciência, tecnologia e comunicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/consumidor">Consumidor</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/direitos-humanos">Direitos humanos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/economia">Economia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/educacao-cultura-e-esportes">Educação, cultura e esportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/meio-ambiente-e-energia">Meio ambiente e energia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/politica-e-administracao-publica">Política e administração pública</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/relacoes-exteriores">Relações exteriores</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/saude">Saúde</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/seguranca">Segurança</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/trabalho-previdencia-e-assistencia">Trabalho, previdência e assistência</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-institucional nav-link dropdown-toggle" id="institucional">Institucional</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="institucional">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/agenda">Agenda</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/servicos-ao-cidadao">Serviços</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/estruturaadm/mesa/presidencia">Presidência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/biblioteca-e-publicacoes/">Biblioteca e publicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/escola-da-camara/">Escola da Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/papel-e-estrutura/">Papel e estrutura</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/historia-e-arquivo/">História e arquivo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/visiteacamara">Visite</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-deputados nav-link dropdown-toggle" id="deputados">Deputados</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="deputados">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/quem-sao">Quem são</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/liderancas-e-bancadas-partidarias">Lideranças e bancadas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/deputados/frentes-e-grupos-parlamentares">Frentes e grupos parlamentares</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-atvlegislativa nav-link dropdown-toggle" id="atvlegislativa">Atividade Legislativa</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="atvlegislativa">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/busca-portal/proposicoes/pesquisa-simplificada">Propostas legislativas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/plenario">Plenário</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comissoes">Comissões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/sessoesereunioes">Sessões e reuniões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/estudos-e-notas-tecnicas">Estudos legislativos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/orcamento-da-uniao">Orçamento da União</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/legislacao">Legislação</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/entenda-o-processo-legislativo/">Entenda o processo legislativo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/participe">Participe</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-comunicacao nav-link dropdown-toggle" id="comunicacao">Comunicação</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="comunicacao">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/noticias">Agência Câmara de Notícias</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/radio">Rádio Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/tv">TV Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/banco-imagens">Banco de Imagens</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assessoria-de-imprensa">Assessoria de Imprensa</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comprove">Comprove uma notícia</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-transprestcontas nav-link dropdown-toggle" id="transprestcontas">Transparência e prestação de contas</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="transprestcontas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/transparencia/">Transparência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/prestacao-de-contas">Prestação de contas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://dadosabertos.camara.leg.br/">Dados abertos</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+          </ul>
+          <div class="outras-opcoes-menu-usuario hidden-md hidden-lg">
+            <ul aria-label="Ferramentas de apoio" class="links-apoio links-apoio--menu-mobile">
+              <li class="links-apoio__item links-apoio__item--acessibilidade">
+                <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+              </li>
+              <li class="links-apoio__item links-apoio__item--faleconosco">
+                <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+              </li>
+            </ul>
+          </div>
+          <div class="lista-idiomas hidden-md hidden-lg">
+            <button id="botao-idioma-topo" class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                <span class="botao-idioma-topo__sigla">PT</span>
+            </button>
+        
+            <ul class="dropdown-menu-right l-lista-idiomas " aria-label="Idioma">
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">English</span>
+                        <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                </li>
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">Español</span>
+                        <span class="idioma-topo__sigla">ES</span>            
+                    </a>
+                </li>
+            </ul>
+        </div>
+        </div>
+
+
+        <div class="collapse box-search" id="buscaportal">
+          <form role="search" accesskey="4" class="box-search__busca form-inline" action="https://www.camara.leg.br/busca-geral">
+            <label for="termo" class="sr-only box-search__label">Pesquise no Portal da Câmara</label>
+            <input class="form-control box-search__campo" type="search" name="termo" id="termo" placeholder="Buscar" aria-label="Search" />
+          </form>
+        </div>
+      </div>
+    </nav>
+  </div>
+      </header>
+
+    <div class="breadcrumbs-marcacao">
+        <div class="container">
+            <nav aria-label="Onde estou">
+                <ol class="breadcrumb portal-breadcrumbs">
+                    <li class="breadcrumb-item"><a href="//www.camara.leg.br">Início</a></li>
+                    
+	<li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa'>Atividade Legislativa</a></li>
+    <li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa/legislacao'>Legislação</a></li>
+
+                    <li class="breadcrumb-item active" aria-current="page">Esta página</li>
+                </ol>
+            </nav>
+        </div>
+        
+        <div class="container-fluid p-0">
+            <div id="menu-secoes-internas" class="menu-secoes-internass">
+                <div id="portal-mainsection">
+                    <div class="l-identificacao-landing">
+                        <div class="container">
+                            <h1 class="titulo-landing">Legislação</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="marcacao-conteudo-portal" class="conteudo-portal container nopadding-right nopadding-left">
+        <div class="coluna-centro col-md-12">
+
+
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NRZN7V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div id="portal-column-content">
+	<div id="portal-content-wrapper">
+		<div class="documentContent">
+			<div id="content">
+	
+				<h2 class="documentFirstHeading">Legislação Informatizada - DECRETO Nº 4.956, DE 9 DE SETEMBRO DE 1903 - Publicação Original</h2>
+
+			<div class="g-contexto-compartilhamento g-contexto-compartilhamento--extendido g-impressao">
+				<!-- Elemento propositalmente vazio, preenchido pelo JS de compartilhamento do portal -->
+			</div>
+				<div class="vejaTambem">
+			    	<p>Veja também:</p>
+			    	<ul>
+                                    <li>
+                                        <a href="decreto-4956-9-setembro-1903-516635-norma-pe.html">Dados da Norma</a>
+                                    </li>
+                                </ul>
+			    </div>	
+                                
+
+					<h1>DECRETO Nº 4.956, DE 9 DE SETEMBRO DE 1903</h1>
+				
+				<div class="textoNorma">
+				
+						<p class="ementa">
+							Approva o regulamento de consolidação e modificação do processo sobre as desapropriações por necessidade ou utilidade publica. <BR>
+						</p>
+				
+						<div class="texto">
+							<META name=GENERATOR content="Microsoft DHTML Editing Control">
+<DIV align=justify>
+<P><FONT face=ti>O Presidente da Republica dos Estados Unidos do Brazil: </FONT>
+<P>&nbsp;&nbsp;&nbsp;&nbsp; <FONT face=ti>Usando da autorização conferida pelo art. 2º do decreto n. 1021 de 26 de agosto deste anno, resolve approvar o regulamento que com este baixa, assignado pelo Ministro de Estado da Justiça e Negocios Interiores, de consolidação e modificação processo sobre as desapropriações por necessidade ou utilidade publica para todas as obras da União e do Districto Federal. </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>Rio de Janeiro, 9 de setembro de 1903, 15º da Republica. </FONT></P>
+<P><FONT face=ti>FRANCISCO DE PAULA RODRIGUES ALVES. <BR></FONT><FONT face=ti>J. J. Seabra. </FONT></P></DIV>
+<DIV align=center>
+<P><FONT face=ti>REGULAMENTO A QUE SE REFERE O DECRETO N. 4.956 DESTA DATA </FONT></P></DIV>
+<DIV align=center>
+<P><FONT face=ti>TITULO I </FONT></P></DIV>
+<DIV align=center>
+<P><FONT face=ti><I>DISPOSIÇÕES GERAES</I> </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 1º A desapropriação só póde ter logar por necessidade ou utilidade publica, legalmente verificada, como excepção unica á plenitude do direito de propriedade, na fórma do art. 72 § 17 da Constituição Federal. </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 2º A desapropriação por necessidade publica verifica-se nos seguintes casos (lei de 9 de setembro de 1826, art. 1º; dec. n. 353 de 12 de julho de 1845, art. 35): </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; 1º Defesa do Estado; </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; 2º Segurança publica; </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; 3 º Soccorro publico em tempo de fome, ou outra extraordinaria calamidade; </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; 4º Salubridade publica. </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 3º A desapropriação por utilidade publica verifica-se nos seguintes casos (dec. n. 353 de 1845, Art.&nbsp;1º): </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; 1º Construcção de edificios e estabelecimentos publicos de qualquer natureza que sejam; </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; 2º Fundação de povoações, hospitaes e casas de caridade, ou de instrucção; </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; 3º Aberturas, alargamentos, ou prolongamentos de estradas, ruas, praças e canaes; </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; 4º Construcção de pontes, fontes, aqueductos, portos, diques, raes, pastagens, e de quaesquer estabelecimentos destinados á commodidade ou servidão publica; </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; 5º Construcções, ou obras destinadas á decoração, ou salubridade publica. </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 4º A verificação dos casos de necessidade publica, a que se destinar a propriedade particular, será feita á requerimento do procurador da Republica perante o juiz seccional do domicilio do proprietario, com audiencia deste (lei de 1826, art. 3º). </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 5º A verificação dos casos de utilidade publica terá logar por acto do Congresso, ou do Presidente da Republica, quanto ás obras da competencia da União, por ella executadas, ou por emprezarios, ou companhia, a quem fôr incumbida a sua execução. E por acto do Conselho, ou do Prefeito do Districto Federal, em relação ás obras de utilidade publica do Municipio, por elle projectadas e executadas administrativamente, ou por contracto (dec. n. 353 de 1845, arts. 2º e 11 e § 1º; dec. leg. n. 1021 de 26 de agosto de 1903, art. 1º). </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 6º Quando fôr determinada, por lei ou decreto, qualquer obra das indicadas no art. 3º, comprehendendo no todo, ou em parte, predios e terrenos particulares, que devam ser cedidos ou desapropriados, será levantado por engenheiros o plano da obra e as plantas dos predios e terrenos comprehendidos, declarando-se os nomes das pessoas a quem pertencerem (dec. n. 353 de 1845, art. 2º). </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 7º Os proprietarios dos predios e terrenos, sujeitos á desapropriação, não poderão impedir que esses terrenos ou predios sejam examinados e percorridos pelos engenheiros encarregados do levantamento dos sobreditos planos e plantas. </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Os emprezarios ou companhias e seus engenheiros poderão recorrer ás autoridades administrativas ou policiaes, no caso de recusa dos proprietarios; salvo a estes o direito de serem indemnisados do valor de quaesquer bemfeitorias, que tenham sido destruidas ou damnificadas por esses exames (dec. n. 1664 de 1855, art. 14). </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 8º Approvados os planos e plantas das obras por decreto do Presidente da Republica, ou do Prefeito (art. 5º), entender-se-hão desapropriados em favor da União, ou do Districto Federal, ou respectivos concessionarios, todos os predios e terrenos nelles comprehendidos, total ou parcialmente, que necessarios forem para a sua execução (dec. n. 353 de 1845, art. 9º; dec. n. 1664 de 1855, art. 2º). </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 9º A transmissão da propriedade, legalmente verificada a desapropriação, tornar-se-ha effectiva pela indemnisação do seu valor, fixado, na falta de accordo, por arbitramento, nos termos e pela forma dos arts. 31 a 35 (dec. n. 353 de 1845, arts. 11, 30 e 32; dec. n. 1664 de 1855, arts. 3º, e 9º). </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 10. Nenhuma autoridade judiciaria, ou administrativa, poderá, admittir reclamação ou contestação contra a desapropriação resultante da approvação dos planos e plantas por decreto (dec. n. 353 de 1855, art. 2º). </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 11. A reivindicação, resolução e quaesquer outras acções reaes, não poderão sobrestar o pronunciamento da desapropriação, nem impedir o effeito da transferencia da propriedade, livre e desembargada de todos os encargos judiciaes e extrajudiciaes; salvo aos reclamantes allegarem e disputarem seus direitos sobre o preço, que fôr consignado em deposito, como indemnisação, e nelle ficarão subrogados todos os onus, hypothecas e lides pendentes, quer a desapropriação se opere por sentença judicial, quer por convenção amigavel (dec. n. 353 de 1845, art. 31; dec. n. 1664 de 1855, art. 7º; dec. n. 370 de 1890, arts. 137 § 6º e 226 § 6º; dec. n. 1021 de 1903, art. 2º § 8º). </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 12. Os terrenos ou predios, que houverem de ser desapropriados, sómente em parte, si ficarem reduzidos a menos de metade de sua extensão, ou privados das serventias necessarias para uso o gozo dos não comprehendidos na desapropriação, ou ficarem muito desmerecidos da seu valor pela privação de obras e bemfeitorias importantes, serão desapropriados e indemnisados no seu todo, si assim requererem os seus proprietarios (dec. n. 353 de 1845, art. 25; de n. 1664 de 1855, art. 12 n. 2. </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 13. Si a desapropriação tiver por fim a abertura de novas ruas, aos proprietarios, que acceitarem a indemnisação por accordo, será facultada a acquisição dos terrenos disponiveis nas novas vias de communicação pelo preço minimo que fixar o Governo, independente de concurrencia (dec. n. 1021 de 1903, art. 2 § 5). </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 14. Si por qualquer motivo não forem levadas a effeito as obras, para as quaes for decretada a desapropriação, é permittido ao proprietario rehaver o seu immovel, restituindo a importancia recebida, e indemnisando as bemfeitorias que por ventura tenham sido feitas e augmentado seu valor locativo (dec. n. 1021 de 1903, art. 2 § 4 ). </FONT></P></DIV>
+<DIV align=center>
+<P><FONT face=ti>TITULO II </FONT></P></DIV>
+<DIV align=center>
+<P><FONT face=ti><I>DA FORMA JUDICIAL DAS DESAPROPRIAÇÕES</I> </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 15. A forma judicial da desapropriação não tem outro fim sinão regular e estatuir sobre as indemnisações e prévio pagamento, ou deposito, da quantia ou quantias fixadas para o effeito da emissão da posse em favor do desapropriante, ou emprezario das obras. </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 16. Na falta de accordo com os proprietarios, os procuradores seccionaes, os agentes, ou representantes que nomear o Poder Executivo, pelo Ministerio a que pertencer as obras, quando da competencia da União, promoverão a desapropriação, pela fórma determinada no art. 18, perante o juiz seccional do Estado, em que forem situados os immoveis. </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Será promovido o processo pelos procuradores da Fazenda Municipal, ou agentes que nomear o Prefeito, na desapropriação para as obras da competencia do Districto Federal (dec. n. 353 de 1845, art. 10; dec. n. 1021 de 1903, art. 2º § 6º). </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 17. Os emprezarios, ou companhias, incumbidos da execução das obras, promoverão as desapropriações, usando dos mesmos direitos dos procuradores da Republica e Fazenda, Municipal (dec. n. 353 de 1845, art. 34; dec. n. 1664 de 1845, art. 3º ). </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 18. O requerimento para se instaurar o processo deverá ser instruido com os seguintes documentos (dec. n. 1664 de 1855, art. 4º): </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; I. cópia do decreto que approvou o plãno das obras; </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; II. cópia da planta especial do predio ou terreno, authenticada pela repartição competente, no tocante á sua exactidão e comprehensão do dito predio ou terreno no plano approvado; </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; III. certidão ao imposto predial, lançado no anno anterior ao do decreto da desapropriação, si se tratar de immovel urbano; </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; IV. a declaração da quantia ou quantias que se offerece por indemnisação ao proprietario e demais interessados. </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 19. Os proprietarios e interessados, que residirem no fôro da situação do immovel serão citados pessoalmente, e si residirem fóra, ou estiverem ausentes, serão notificados por editos, com o prazo de 30 dias, para na primeira audiencia, que se seguir á citação, louvarem-se e verem louvar-se em arbitradores que procedam á avaliação do immovel, sendo que não queiram acceitar a quantia ou quantias offerecidas para essa indemnisação. Devendo, outrosim, declarar os nomes dos inquilinos ou rendeiros e possuidores de bemfeitorias que possam ser prejudicados pela desapropriação, e apresentar cópia authentica dos contractos que com elles tiverem, pena de ficarem obrigados as indemnisações nos ditos interessados (dec. n. 353 de 1845, art. 12). </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 20. Nas desapropriações em que forem comprehendidos bens de orphãos, ou pessoas a elles equiparados, seus tutores e curadores serão autorisados por simples despacho dos juizes competentes a acceitar as offertas, achando-as uteis a seus tutellados ou curatellados (dec. de 1845, art. 15; dec. de 1855, art. 6º). </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Art. 21. Decorrido o termo do edital, e accusadas as citações em andiencia, si comparecerem os proprietarios, interessados, ou seus legitimos representantes, e acceitarem as offertas, ou annuirem os procuradores ou agentes da desapropriação ás exigencias por elles feitas, o juiz mandará tomar por termo o accôrdo e o homologará por sentença. </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; § 1º Si recusarem, ou não comparecerem, proceder-se-ha, na mesma audiencia á louvação dos arbitradores, engenheiros, ou peritos, nomeados um pelo proprietario ou seu bastante procurador, outro pelo agente ou representante do Governo Federal ou Municipal, e o terceiro pelo juiz. </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 2º Nos casos de revelia, o juiz nomeará os arbitradores que competeria ao proprietario nomear. </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 3º No caso de concorrerem co-proprietarios e outros interessados na indemnisação, si não accordarem todos sobre a escolha do arbitrador, a sorte decidirá dentre os que por elles forem indicados (dec. n. 353 de 1845, art. 14, alin.). </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 22. Os arbitradores, louvados ou nomeados, não poderão recusar o encargo, salvo sendo empregados publicos, ou tendo algum impedimento legal (dec. n. 1664 de 1855, art. 10). </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 23. São impedidos para a nomeação ou louvação: </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; 1º Os inimigos capitaes, amigos intimos, e os parentes consanguineos ou affins até o 2º gráo, contado segundo o direito canonico; </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; 2º Os interessados nas obras, ou prejudicados pela desapropriação. </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 24. Resolvido e incidente da louvação, o juiz designará dia e hora para o arbitramento no logar da situação do immovel, notificando o escrivão aos interessados na diligencia. </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 25. No dia, logar e hora, designados, comparecendo os arbitradores, ou substituidos os que faltarem, pela mesma forma do art. 21, prestarão compromisso de bem e fielmente cumprirem o dever; e reunindo-se sob a presidencia do juiz, este lhes apresentará: </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; 1º, as plantas dos immoveis sujeitos á desapropriação, e os documentos offerecidos pelas partes em seu favor; </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; 2º, as offertas e exigencias para as indemnisações. </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 26. As partes, ou seus procuradores, poderão apresentar resumidamente suas observações. </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 27. A discussão será publica, não podendo continuar além do dia designado para a diligencia; e logo que encerrada pelo juiz, os arbitradores se retirarão á sala particular e o que resolverem por maioria de votos, depois de reduzido a escripto pelo 3º e por todos assignado, será immediatamente entregue ao juiz, que homologará o laudo por sentença, condemnando nas custas a parte vencida (dec. n. 353 de 1845, art. 28; dec. n. 1664 de 1855, art. 9): </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 1º Si as indemnisações não excederem ás offertas, ou ás exigencias, serão condemnados aquelles que as tiverem recusado; </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 2º Si a indemnisação fôr superior á offerta e inferior á exigencia, as custas se dividirão em proporção; </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 3º Os proprietarios, qualquer que seja a somma da indemnisação, serão sempre condemnados nas custas, quando não declararem acceitar as offertas e as quantias que pretendem. </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 28. No caso de desaccordo dos arbitradores das partes, o 3º nomeado pelo juiz fixará o quantum da indemnisação entre os valores maximo e minimo por elles propostos. </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 29. Da sentença que homologar o arbitramento poderá ser interposta appellação para o Supremo Tribunal Federal, ou para a Camara Civil da Côrte de Appellação, conforme a jurisdicção onde tiver sido intentado o processo (art. 16). </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; A appellação terá o só effeito devolutivo, e apenas poderá ser provida para annullar-se o processo por falta de formalidades essenciaes. </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 30. O processo estabelecido nos artigos antecedentes será applicado á desapropriação de aguas, liquidando se o valor da indemnisação pela fórma determinada no art. 37. </FONT></P></DIV>
+<DIV align=center>
+<P><FONT face=ti>TITULO III </FONT></P></DIV>
+<DIV align=center>
+<P><FONT face=ti><I>DAS INDEMNISAÇÕES E FORMA DA AVALIAÇÃO</I> </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 31. No arbitramento das indemnisações serão observadas as seguintes regras: </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 1º Os arbitradores fixarão indemnisações distinctas em favor de cada uma das partes que as reclamarem sobre titulos differentes (dec. n. 353 de 1845, art. 23; dec. n. 1664 de 1855, art. 12 n. 3). </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Nos casos de usufructo, porém, será fixada uma só indemnisação, em attenção ao valor total da propriedade, e sobre a quantia fixada, o usufructuario e o proprietario exercerão seus direitos. </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; O usufructuario, que não fôr pae ou mãe do proprietario, poderá ser obrigado a prestar fiança. </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; §&nbsp;2º O quantum das indemnisações não será inferior ás offertas dos promotores, representantes, ou agentes da desapropriação, nem superior ás exigencias dos proprietarios e interessados (dec. n. 353 de 1845, art. 24; dec. n. 1664 de 1855, art. 12 § 1º). </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 3º As contestações, duvidas e litigios sobre o direito e qualidade dos reclamantes (art. 11) não obstarão a fixação das indemnisações, ordenando o juiz o respectivo deposito para ser levantado por quem de direito. </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 4º Nas desapropriações dos predios e terrenos sómente em parte (art. 12), os arbitradores avaliarão no seu todo, fixando separadamente a indemnisação da parte comprehendida. </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 5º Si a propriedade estiver sujeita ao imposto predial, o quantum da indemnisação não será inferior a dez, nem superior a quinze vezes o valor locativo, deduzida previamente a importancia do imposto, e tendo por base esse mesmo imposto, lançado no anno anterior ao decreto de desapropriação (dec. n. 1021 de 1903, art. 2º). </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 6º Nos predios occupados pelos donos, ou pessoas pobres, e estalagens, o valor locativo será computado sem o desconto da porcentagem declarada no art. 12 n. 1 e § 2º do dec. n. 7051 de 1878, e arts. 13 n. 1 e § 2º, e 4º § 4º do dec. munic. n. 432 de 1903. </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 7º Si a propriedade não estiver sujeita ao imposto predial, o valor da indemnisação será verificado e calculado sobre a base do aluguel do ultimo anno (dec. n. 1021 de 1903, art. 2º § 1º). </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 8º Si a propriedade tiver sido reconstruida em data posterior ao lançamento para o ultimo anno, o quantum da indemnisação será fixado sobre a base do valor locativo dos immoveis em situação e condições analogas. </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 9º Si a propriedade estiver em ruinas, ou tiver sido condemnada, os arbitradores, estimando a importancia das obras necessarias á precisa reparação, ou reconstrucção, poderão fixar um valor minimo inferior ao determinado no § 5º. </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 32. Para a fixação do maximo e minimo das indemnisações, os arbitradores attenderão ao valor da propriedade, sua situação, estado de conservação e segurança, preço da sua acquisição e interesse que della tira o proprietario; e nos casos do art. 12 ao valor em que ficar o resto da propriedade por causa da obra nova, ao damno que provier da desapropriação, e quaesquer outras circumstancias que influam no preço. </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 1º Na indemnisação do valor de terrenos baldios, os arbitradores attenderão ás suas condições e aptidões culturaes, e tudo quanto possa influir e concorrer para o augmento de seu valor. </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 2º As construcções, porém, plantações e quaesquer bemfeitorias feitas na propriedade, posteriormente ao decreto approvando o plano das obras, não serão attendidas pelos arbitradores (dec. de 1845, art. 26). </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 33. Nos casos de propriedade sujeita a aforamento, ou emprazamento perpetuo: </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; I. O valor do dominio directo, ou do senhorio, será calculado sobre a importancia de vinte fóros e um laudemio; </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; II. O do dominio util, foreiro ou emphyteutico, será calculado sobre o valor do predio livre, deduzido o do dominio directo; e o dos sub-emphyteuticos, será esse mesmo valor, deduzidas vinte pensões sub-emphyteuticas e equivalentes ao dominio do emphyteuta principal. </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 34. Si a propriedade estiver sujeita á locação ou arrendamento temporario, aos locatarios, que tiverem reconstruido o predio, ou feito bemfeitorias uteis ou necessarias, anteriormente á data da lei e que augmentem o valor locativo, o Governo poderá entrar em accordo, pagando-lhes o que for reconhecidamente justo (dec. n. 1021 de 1903, art. 2 § 7). </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Na falta de acoordo, a importancia provada das sobreditas obras, ou bemfeitorias, será rateada pelo numero de annos da locação, deduzidas as quotas dos annos decorridos. </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 35. A indemnisação aos locatarios, e bem assim a dos foreiros, nos casos do n. 11 do art. 32, não serão computadas na parte que competir ao proprietario. </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 36. Quando no predio houver grandes installações, como de machinismos em funccionamento, o Governo poderá indemnisar ou fazer á sua custa a despeza de desmonte e transporte dessas installações, ou auxiliar, apenas, com uma parte razoavel os gastos de transporte (dec. de 1903, art. 2 § 9º). </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 37. O valor da indemnisação, nos casos da desapropriação de aguas, será o que corresponder ao volume ou força motora de que effectivamente utilisar-se o proprietario, ao tempo da desapropriação (lei n. 3396, de 24 de novembro de 1888, art. 21 n. 11). </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 1º A indemnisação não excederá á exigencia do proprietario, nem será inferior: </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; a) á offerta previamente approvada pelo Governo; </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; b) á 6 % do valor da propriedade, constante de inventario, ou contracto de acquisição, revestido das formalidades legaes, e na falta de inventario ou contracto, do valor que estimarem os arbitradores (lei n. 3396 de 1888, art. 21 n. 11). </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 2º Quando o abastecimento exigir construcções em terrenos proximos ou adjacentes aos mananciaes, serão fixadas indemnisações aos que para esse fim forem desapropriados, segundo as regras do art. 31 (lei n. 3396 de 1888, art. 22). </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 3º Possuindo o proprietario estabelecimento que fique prejudicado com a desapropriação, por não permittir o interesse publico, que, na forma do paragrapho seguinte, lhe seja fornecida quantidade de agua sufficiente para a respectiva exploração, será tambem desapropriado o mesmo estabelecimento, regulando-se a indemnisação pelo disposto no mencionado art. 31 (lei n. 3396 de 1888, art. 23). </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 4º Além da indemnisação, é garantida ao proprietario a quantidade de agua necessaria ao consumo domestico, fazendo-se para esse fim as convenientes derivações (lei n. 3396 de 1888, art. 24). </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 38. Resolvida a indemnisação pela acceitação da offerta, accordo, ou sentença, e recebida pelo proprietario a sua importancia, ou depositada nos casos do art. 11, o juiz mandará passar mandado de immissão de posse, operando-se por elle a transferencia do dominio da propriedade. </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 39. A desapropriação é isenta do imposto de transmissão de propriedade, e o respectivo processo dos sellos fixo e proporcional (dec. de 1845, art. 33) e da taxa judiciaria. </FONT></P></DIV>
+<DIV align=center>
+<P><FONT face=ti>TITULO IV </FONT></P></DIV>
+<DIV align=center>
+<P><FONT face=ti><I>DISPOSIÇÕES ESPECIAES</I> </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 40. Nos casos de perigo imminente, como de guerra, ou commoção, cessarão todas as formalidades e poder-se-ha tomar posse de uso, quanto baste, reservados os direitos dos proprietarios e interessados para serem deduzidos em tempo opportuno (lei de 1825, art. 8º). </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 41. A disposição do artigo anterior é applicavel aos casos em que houver sido expressamente declarada a urgencia da desapropriação, para o effeito da posse dos immoveis indispensaveis á immediata execução das obras (dec. de 1903, art. 2º § 3º). </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 1º Para a expedição do mandado, porém, quando não houver accordo sobre a indemnização e prévio pagamento do preço, será depositado o valor maximo, que competir por direito aos proprietarios e interessados (arts. 19, 31 § 1º, 33 e 34), sobre a base do imposto predial, ou do aluguel, por estimativa dos arbitradores. </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 2º Feito o deposito, poderá ser levantado o minimo, e se proseguirá no processo do arbitramento para a liquidação definitiva das indemnisações, pela fórma dos artigos antecedentes. </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 42. Poderão ser occupados temporariamente os terrenos não edificados, de imprescindivel necessidade para a installação dos serviços e trabalhos preparatorios da execução das obras, e extracção de materiaes destinados ás mesmas obras (dec. de 1903, art. 3º). </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 1º A occupação provisoria, como um arrendamento forçado, será requerida e concedida mediante preço certo pelo tempo da sua duração, e responsabilidade das damnos e prejuizos por ella causados, estimados por convenção amigavel, ou por arbitramento, nos termos e pela fórma dos arts. 18 e 21. </FONT>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; § 2º Fixadas as indemnisações, e depositada a que houver sido convencionada, ou arbitrada, como garantia provisoria da responsabilidade eventual do damno, expedir-se-ha o respectivo mandado, que servirá de titulo ao occupante, até que, terminadas as obras, se proceda ao arbitramento para a definitiva indemnisação dos damnos e interesses pelo facto da occupação e dos que forem devidos pelas deteriorações e prejuizos por ella verificados. </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>&nbsp;&nbsp;&nbsp;&nbsp; Art. 43. Continuam em vigor as disposições da lei de 9 de setembro de 1826 e decs. ns. 353 de 1845, e 1664 de 1855, não expressamente declaradas no presente regulamento, que não houverem sido revogadas pelo dec. n. 1021 de 26 de agosto de 1903. </FONT></P></DIV>
+<DIV align=justify>
+<P><FONT face=ti>Rio, 9 de setembro de 1903.&nbsp; J. J. Seabra. </FONT></P></DIV>
+						</div>
+					    
+				</div>
+				
+
+                                            <br>
+                                            <div class="rodapeTexto">
+                                                <div class="texto">
+                                                    Este texto não substitui o original publicado no Diário Oficial da União - Seção 1 de 10/09/1903
+                                                </div>
+                                            </div>
+
+					<br><br>
+					<div class="publicacoesTI">
+                                            <strong>Publicação:</strong>
+                                            <ul class="listaMarcada">
+                                                    <li>
+                                                        
+                                                        Diário Oficial da União - Seção 1
+                                                         - 10/9/1903, Página 4119 
+                                                        
+                                                        (Publicação Original)
+                                                        
+                                                    </li>
+                                            </ul>
+					</div>
+
+
+
+			</div> <!-- content // -->
+		</div> <!-- documentContent // -->
+	</div> <!-- portal-content-wrapper // -->
+</div> <!-- portal-column-content // --> 
+
+<!-- JS do portal-tema: necessário para o botão de compartilhamento -->
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/vendor-bundle.js"></script>
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/camara-bundle.js"></script>
+
+</div></div>
+<div class="js-mmenu-container">
+      
+
+      
+      
+
+      
+
+      <footer role="contentinfo" class="rodape-portal">
+        <!-- Coloque aqui o endere&#231;o e demais informa&#231;&#245;es de assinatura -->
+        <address class="rodape-portal-info">
+          <div class="container">
+            <div class="rodape-portal-info__nome">
+              <p>
+                <strong id="legislaturaRodape">57ª Legislatura - 4ª Sessão Legislativa Ordinária</strong>
+              </p>
+            </div>
+
+            <div class="l-rodape-info">
+              <div class="l-rodape-info__local rodape-portal-info__texto">
+                <span class="rodape-info">Câmara dos Deputados - Palácio do Congresso Nacional - Praça
+                  dos Três Poderes</span>
+                <span class="rodape-info">Brasília - DF - Brasil - CEP 70160-900</span>
+                <span class="rodape-info"><span class="rodape-info__destaque">CNPJ:</span>
+                  00.530.352/0001-59</span>
+              </div>
+
+              <div class="l-rodape-info__telefones rodape-portal-info__texto">
+                <ul class="list-unstyled" aria-label="Número para contato e horário de atendimento">
+                  <li>
+                    <span class="rodape-info__destaque">Disque-Câmara:</span>
+                    <a href="tel:0800-0-619-619">0800-0-619-619</a>, das 8h às
+                    20h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento por WhatsApp:</span>
+                    <a href="https://wa.me//556132160000?text">(61) 3216-0000</a>, das 8h às 19h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento presencial:</span>
+                    das 9h às 19h
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="acesso-provedor text-right">
+              <a title="Autenticar-se no site" href="/login_form">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </address>
+        <!-- Coloque aqui a lista de redes sociais da C&#226;mara -->
+        <div class="rodape-portal-links rodape-portal-links--redes-sociais">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Câmara nas redes sociais">
+              <li class="rodape-portal-links__item">
+                <a href="https://whatsapp.com/channel/0029Va2fexI3gvWgfMs6Fv31" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--whatsapp" aria-hidden="true"></span>
+                  <span class="sr-only">Whatsapp</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://t.me/CamaradosDeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--telegram" aria-hidden="true"></span>
+                  <span class="sr-only">Telegram</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.facebook.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--facebook" aria-hidden="true"></span>
+                  <span class="sr-only">Facebook</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://twitter.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--twitter" aria-hidden="true"></span>
+                  <span class="sr-only">X</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.youtube.com/channel/UC-ZkSRh-7UEuwXJQ9UMCFJA" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--youtube" aria-hidden="true"></span>
+                  <span class="sr-only">Youtube</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://tiktok.com/@camaradosdeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--tiktok" aria-hidden="true"></span>
+                  <span class="sr-only">Tiktok</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.instagram.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--instagram" aria-hidden="true"></span>
+                  <span class="sr-only">Instagram</span>
+                </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://www.threads.com/@camaradosdeputados" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--threads" aria-hidden="true"></span>
+                      <span class="sr-only">Threads</span>
+                  </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://bsky.app/profile/camara.leg.br" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--bluesky" aria-hidden="true"></span>
+                      <span class="sr-only">Bluesky</span>
+                  </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Coloque aqui a lista de links de apoio do rodap&#233; -->
+        <div class="rodape-portal-links rodape-portal-links--apoio">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Links de apoio">
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/sobre-o-portal" class="rodape-portal-links__link">Sobre o portal</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/termo-de-uso-e-politica-de-privacidade" class="rodape-portal-links__link">Termos de uso</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/aplicativos/" class="rodape-portal-links__link">Aplicativos</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.camara.leg.br/extranet" class="rodape-portal-links__link">Extranet</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+
+      <div class="barra-carregando" style="display: none">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Carregando</h5>
+            </div>
+            <div class="modal-body">
+              <p>Por favor, aguarde.</p>
+              <div class="progress">
+                <div class="progress-bar progress-bar-striped active" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="width: 100%">
+                  <span class="sr-only"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

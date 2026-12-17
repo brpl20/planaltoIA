@@ -1,0 +1,1309 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-br" xml:lang="pt-br">
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="apple-itunes-app" content="app-id=1049343067" />
+    <meta name="google-play-app" content="app-id=br.leg.camara.infolegmovel" />
+    <script>
+      (function () {
+        let initialized = false;
+        let loading = false;
+
+        function ensureBody(callback) {
+          if (document.body) {
+            callback();
+          } else {
+            setTimeout(() => ensureBody(callback), 50);
+          }
+        }
+
+        function loadScript() {
+          if (loading || window.VLibras) return;
+          loading = true;
+
+          ensureBody(() => {
+            const s = document.createElement("script");
+            s.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+            s.onload = initVLibras;
+            document.body.appendChild(s);
+          });
+        }
+
+        function initVLibras() {
+          if (initialized || !window.VLibras) return;
+
+          ensureBody(() => {
+            if (!document.querySelector("[vw]")) {
+              const container = document.createElement("div");
+              container.innerHTML = `
+              <div vw class="enabled">
+                <div vw-access-button class="active"></div>
+                <div vw-plugin-wrapper>
+                  <div class="vw-plugin-top-wrapper"></div>
+                </div>
+              </div>
+            `;
+              document.body.appendChild(container);
+            }
+
+            (new window.VLibras.Widget(
+              "https://vlibras.gov.br/app",
+              "https://vlibras.gov.br/config/camara.json",
+            ),
+              $("body").append(
+                '<aside><div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div></aside>',
+              ));
+            initialized = true;
+
+            injectCSS();
+            if (!window.location.pathname.includes("/comissoes")) {
+              bindButton();
+            }
+          });
+        }
+
+        function injectCSS() {
+          if (document.getElementById("vlibras-style")) return;
+          const style = document.createElement("style");
+          style.id = "vlibras-style";
+          style.innerHTML = `
+          [vw-access-button] { display: none !important; }
+          div[vw] { z-index: 999999 !important; }
+        `;
+          document.head.appendChild(style);
+        }
+
+        function bindButton() {
+          const btn = document.getElementById("meu-botao-vlibras");
+          if (!btn) {
+            setTimeout(bindButton, 300);
+            return;
+          }
+
+          btn.onclick = function (e) {
+            e.preventDefault();
+            const original = document.querySelector("[vw-access-button]");
+            if (original) original.click();
+          };
+        }
+
+        // OBSERVA MUTA&#199;&#213;ES DO DOM (ESSENCIAL NO PLONE)
+        const observer = new MutationObserver(() => {
+          if (!document.querySelector("[vw]") && !initialized) {
+            loadScript();
+          }
+        });
+
+        observer.observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        });
+
+        window.addEventListener("load", loadScript);
+      })();
+    </script>
+
+    <title>Portal da Câmara dos Deputados</title>
+  <style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/member-cachekey-46bb2e0fc9968a457e63f356c0ff3900.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/portlets-cachekey-8a45f49b338591ae0c9c8a91f261dc78.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/deprecated-cachekey-32595b622b36f2eee9478f07796d4f67.css);</style><style type="text/css" media="screen">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/resourceplone.app.discussion.stylesheetsdiscussion-cachekey-5b23f388acd88bdb65020b51a5a278fb.css);</style><style type="text/css">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/elements-cachekey-57e40a70bd8192a6f63782abff5c2748.css);</style><style type="text/css" media="all">@import url(https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/ploneCustom-cachekey-7fb44e17264e070fccf4e31d9f2ada1c.css);</style><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/themecamara.leg.viradadigitalcsslibsbootstrap-datetimepicker.min-cachekey-ab2d257c1b49d2d194633e2ecb4564a2.css" /><link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" /><link rel="stylesheet" type="text/css" href="https://www2.camara.leg.br/portal_css/camara_leg_viradadigital/++theme++camara.leg.viradadigital/css/all.min.css" /><link rel="apple-touch-icon" sizes="180x180" href="https://www.camara.leg.br/tema/apple-touch-icon.png" /><link rel="icon" type="image/png" sizes="32x32" href="https://www.camara.leg.br/tema/favicon-32x32.png" /><link rel="icon" type="image/png" sizes="16x16" href="https://www.camara.leg.br/tema/favicon-16x16.png" /><link rel="manifest" href="https://www.camara.leg.br/tema/site.webmanifest" /><link rel="mask-icon" href="https://www.camara.leg.br/tema/safari-pinned-tab.svg" color="#009e49" /><link rel="search" href="http://www2.camara.leg.br/busca-geral" title="Buscar neste site" /><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/resourceplone.app.jquery-cachekey-3fa72abea58e1799bd3b0bc237335d45.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/styleswitcher-cachekey-9178d2d1bc80488214ac8d40a46c7bdf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/impressaoIframes-cachekey-7de901cf3c737563606c12fa53b7a321.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/GoogleAnalyticsTracker.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/kss-bbb-cachekey-df10a37e7aa4176c3b122c2e3b0ee128.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/inline_validation-cachekey-35d4d75a94cdb17b403a636871dd92cb.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsbootstrap.min-cachekey-c15df71e2ec454087fe4c4eab0ce9d3e.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment.min-cachekey-860514b918ea422f7e82fa48125015c4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsmoment-pt-br-cachekey-0aafba4fb000126f1ed0f6701186de00.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsbootstrap-datetimepicker.min-cachekey-fac2884b384d9c99236b26d0746facc4.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljslibsjquery.maskedinput.min-cachekey-e2f8b2523378532cc132594675b6dc6f.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljsacoes-tema-cachekey-a0084cf69f1785571a18f6a58a4986ac.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitaljscorrecoes-bootstrap-tema-cachekey-bd4c19550531506aa59d8b0aa7e8d6c5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitalvendorjquery.mmenu.all-cachekey-f0e297313e30d6b2b2c2588ef23b5ef2.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsvd_correcoes-cachekey-52a3614631388ad9e07bf35264bc73d5.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsmmenu-correcoes-cachekey-8e45cc1e451978774afbfe2f5f1e95cf.js"></script><script type="text/javascript" src="https://www2.camara.leg.br/portal_javascripts/camara_leg_viradadigital/themecamara.leg.viradadigitalviradadigitaljsselecao-idioma-cachekey-998dbb210e1353a5d7f94011740ee16c.js"></script><meta name="msapplication-TileColor" content="#00a300" /><meta name="msapplication-TileImage" content="https://www.camara.leg.br/tema/mstile-144x144.png" /><meta name="theme-color" content="#009e49" /><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" /><link rel="canonical" href="" /><script type="text/javascript">
+          $("link[rel='canonical']").attr("href", window.location.href);
+        </script>
+
+
+
+
+
+
+
+<title>DECRETO Nº 79.388, DE 14 DE MARÇO DE 1977 - Publicação Original - Portal Câmara dos Deputados</title>
+
+<meta name="description" content="Publicação de Decreto: Promulga a Convenção sobre Substâncias Psicotrópicas. " />
+
+<!-- CSS do portal-tema: necessário para o botão de compartilhamento -->
+<link rel="stylesheet" type="text/css" href="https://www.camara.leg.br/tema/global/camara-custom.css" />
+
+<!-- Coloque aqui sua referência ao CSS local -->
+<link rel="stylesheet" type="text/css" href="../../../_css/legislacao-v1.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T3NRZN7V');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Coloque aqui seu javascript -->
+<!-- script type="text/javascript" src="caminho-e-nome-do-arquivo.js"></script -->
+
+</head>
+<body>
+    <header class="l-cabecalho-portal" role="banner" id="portal-header">
+        <ul aria-label="Acesso direto" class="acesso-direto">
+          <!-- Links para saltar diretamente para &#225;reas importantes da p&#225;gina accesskey 2 = conte&#250;do e 3 = navega&#231;&#227;o -->
+          <li>
+            <a class="acesso-direto__link" href="#main-content" accesskey="2">Ir ao conteúdo</a>
+          </li>
+          <li>
+            <a class="acesso-direto__link" href="#main-nav" accesskey="3">Ir à navegação principal</a>
+          </li>
+        </ul>
+
+        <!--[if lte IE 9]>
+          <p class="browserupgrade">
+            Voc&#234; est&#225; usando um navegador <strong>defasado</strong>. Por favor,
+            <a href="https://browsehappy.com/">atualize seu navegador</a> para
+            melhorar sua experi&#234;ncia e sua seguran&#231;a.
+          </p>
+        <![endif]-->
+
+        <div class="nav-top">
+          <div class="container nav-top--container">
+            <a href="https://www2.camara.leg.br" class="logo-camara" accesskey="1"><span class="sr-only">Página inicial</span></a>
+
+            <div class="nav-top__palacio"></div>
+
+            <div class="nav-top__menu-superior">
+              <ul aria-label="Ferramentas de apoio" class="links-apoio">
+                <li class="links-apoio__item links-apoio__item--vlibras">
+                  <a id="meu-botao-vlibras" href="javascript:void(0);">
+                    <span>
+                      <img src="https://www.camara.leg.br/tema/assets/images/ico-vlibras-branco.png" alt="Ativar VLibras" width="28px" height="30px" />
+                    </span>
+                  </a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--acessibilidade">
+                  <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+                </li>
+                <li class="links-apoio__item links-apoio__item--faleconosco">
+                  <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+                </li>
+              </ul>
+
+              <ul class="orgaos-parceiros" aria-label="Órgãos parceiros">
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--congresso">
+                  <a href="http://www.congressonacional.leg.br"><span>Congresso</span></a>
+                </li>
+                <li class="orgaos-parceiros__item orgaos-parceiros__item--senado">
+                  <a href="http://www.senado.leg.br"><span>Senado</span></a>
+                </li>
+              </ul>
+
+              <div class="lista-idiomas">
+                <button class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                  <span class="botao-idioma-topo__sigla">PT</span>
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-right l-lista-idiomas" aria-label="Idioma">
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">English</span>
+                      <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                  </li>
+                  <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                      <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                      <span class="idioma-topo__nome">Español</span>
+                      <span class="idioma-topo__sigla">ES</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="home-camara-menu">
+    <nav class="menu-global navbar navbar-expand-lg" role="navigation" aria-label="Navegação principal" id="menuglobal">
+      <div class="container menu-global--container">
+      
+
+        <a href="https://www.camara.leg.br" class="logo-camara" accesskey="1">
+          <span class="sr-only">Página inicial</span>
+        </a>
+
+      
+        
+        <!-- icone menu -->
+        <button class="menu-global--btnmenu navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarportal" aria-controls="navbarportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="menu-global--icon"></span>
+        </button>
+
+        <!-- icone busca -->
+        <button class="menu-global--btnsearch" type="button" data-toggle="collapse" data-target="#buscaportal" aria-controls="buscaportal" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="fa fa-search"></span>
+        </button>
+
+        <div class="navbar-collapse hidden-sm hidden-md hidden-xs" id="navbarportal">
+          <ul title="Navegação Principal" id="main-nav" class="navbar-nav">
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-temas nav-link dropdown-toggle" id="temas">Assuntos</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="temas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/agropecuaria">Agropecuária</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/cidades-e-transportes">Cidades e transportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/ciencia-tecnologia-e-comunicacoes">Ciência, tecnologia e comunicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/consumidor">Consumidor</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/direitos-humanos">Direitos humanos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/economia">Economia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/educacao-cultura-e-esportes">Educação, cultura e esportes</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/meio-ambiente-e-energia">Meio ambiente e energia</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/politica-e-administracao-publica">Política e administração pública</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/relacoes-exteriores">Relações exteriores</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/saude">Saúde</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/seguranca">Segurança</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assuntos/trabalho-previdencia-e-assistencia">Trabalho, previdência e assistência</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-institucional nav-link dropdown-toggle" id="institucional">Institucional</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="institucional">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/agenda">Agenda</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/servicos-ao-cidadao">Serviços</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/estruturaadm/mesa/presidencia">Presidência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/biblioteca-e-publicacoes/">Biblioteca e publicações</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/escola-da-camara/">Escola da Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/papel-e-estrutura/">Papel e estrutura</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/historia-e-arquivo/">História e arquivo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/a-camara/visiteacamara">Visite</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-deputados nav-link dropdown-toggle" id="deputados">Deputados</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="deputados">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/quem-sao">Quem são</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/deputados/liderancas-e-bancadas-partidarias">Lideranças e bancadas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/deputados/frentes-e-grupos-parlamentares">Frentes e grupos parlamentares</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-atvlegislativa nav-link dropdown-toggle" id="atvlegislativa">Atividade Legislativa</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="atvlegislativa">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/busca-portal/proposicoes/pesquisa-simplificada">Propostas legislativas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/plenario">Plenário</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comissoes">Comissões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/sessoesereunioes">Sessões e reuniões</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/estudos-e-notas-tecnicas">Estudos legislativos</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/orcamento-da-uniao">Orçamento da União</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/legislacao">Legislação</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/entenda-o-processo-legislativo/">Entenda o processo legislativo</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/atividade-legislativa/participe">Participe</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-comunicacao nav-link dropdown-toggle" id="comunicacao">Comunicação</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="comunicacao">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/noticias">Agência Câmara de Notícias</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/radio">Rádio Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/tv">TV Câmara</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/banco-imagens">Banco de Imagens</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/assessoria-de-imprensa">Assessoria de Imprensa</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/comprove">Comprove uma notícia</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+            
+              
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="menu-global__item-transprestcontas nav-link dropdown-toggle" id="transprestcontas">Transparência e prestação de contas</a>
+
+                  
+                    <ul class="dropdown-menu" aria-labelledby="transprestcontas">
+                      <li class="dropdown-item">
+                        <a href="https://www.camara.leg.br/transparencia/">Transparência</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://www2.camara.leg.br/transparencia/prestacao-de-contas">Prestação de contas</a>
+                      </li>
+                      <li class="dropdown-item">
+                        <a href="https://dadosabertos.camara.leg.br/">Dados abertos</a>
+                      </li>
+                    </ul>
+                  
+                </li>
+              
+            
+          </ul>
+          <div class="outras-opcoes-menu-usuario hidden-md hidden-lg">
+            <ul aria-label="Ferramentas de apoio" class="links-apoio links-apoio--menu-mobile">
+              <li class="links-apoio__item links-apoio__item--acessibilidade">
+                <a href="https://www2.camara.leg.br/acessibilidade/recursos-de-acessibilidade" accesskey="0">Acessibilidade</a>
+              </li>
+              <li class="links-apoio__item links-apoio__item--faleconosco">
+                <a href="https://www.camara.leg.br/fale-conosco" accesskey="9">Fale Conosco</a>
+              </li>
+            </ul>
+          </div>
+          <div class="lista-idiomas hidden-md hidden-lg">
+            <button id="botao-idioma-topo" class="botao-idioma-topo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-offset="4,0">
+                <span class="botao-idioma-topo__sigla">PT</span>
+            </button>
+        
+            <ul class="dropdown-menu-right l-lista-idiomas " aria-label="Idioma">
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/english" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--ingles" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">English</span>
+                        <span class="idioma-topo__sigla">EN</span>
+                    </a>
+                </li>
+                <li class="l-lista-idiomas__item">
+                    <a href="https://www2.camara.leg.br/espanol" class="idioma-topo">
+                        <span class="idioma-topo__bandeira idioma-topo__bandeira--espanhol" aria-hidden="true"></span>
+                        <span class="idioma-topo__nome">Español</span>
+                        <span class="idioma-topo__sigla">ES</span>            
+                    </a>
+                </li>
+            </ul>
+        </div>
+        </div>
+
+
+        <div class="collapse box-search" id="buscaportal">
+          <form role="search" accesskey="4" class="box-search__busca form-inline" action="https://www.camara.leg.br/busca-geral">
+            <label for="termo" class="sr-only box-search__label">Pesquise no Portal da Câmara</label>
+            <input class="form-control box-search__campo" type="search" name="termo" id="termo" placeholder="Buscar" aria-label="Search" />
+          </form>
+        </div>
+      </div>
+    </nav>
+  </div>
+      </header>
+
+    <div class="breadcrumbs-marcacao">
+        <div class="container">
+            <nav aria-label="Onde estou">
+                <ol class="breadcrumb portal-breadcrumbs">
+                    <li class="breadcrumb-item"><a href="//www.camara.leg.br">Início</a></li>
+                    
+	<li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa'>Atividade Legislativa</a></li>
+    <li class='breadcrumb-item'><a href='http://www2.camara.gov.br/atividade-legislativa/legislacao'>Legislação</a></li>
+
+                    <li class="breadcrumb-item active" aria-current="page">Esta página</li>
+                </ol>
+            </nav>
+        </div>
+        
+        <div class="container-fluid p-0">
+            <div id="menu-secoes-internas" class="menu-secoes-internass">
+                <div id="portal-mainsection">
+                    <div class="l-identificacao-landing">
+                        <div class="container">
+                            <h1 class="titulo-landing">Legislação</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="marcacao-conteudo-portal" class="conteudo-portal container nopadding-right nopadding-left">
+        <div class="coluna-centro col-md-12">
+
+
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3NRZN7V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div id="portal-column-content">
+	<div id="portal-content-wrapper">
+		<div class="documentContent">
+			<div id="content">
+	
+				<h2 class="documentFirstHeading">Legislação Informatizada - DECRETO Nº 79.388, DE 14 DE MARÇO DE 1977 - Publicação Original</h2>
+
+			<div class="g-contexto-compartilhamento g-contexto-compartilhamento--extendido g-impressao">
+				<!-- Elemento propositalmente vazio, preenchido pelo JS de compartilhamento do portal -->
+			</div>
+				<div class="vejaTambem">
+			    	<p>Veja também:</p>
+			    	<ul>
+                                            <li>  	
+                                                <a href="decreto-79388-14-marco-1977-428455-retificacao-24245-pe.html">Retificação</a>
+                                            </li>
+                                    <li>
+                                        <a href="decreto-79388-14-marco-1977-428455-norma-pe.html">Dados da Norma</a>
+                                    </li>
+                                </ul>
+			    </div>	
+                                
+
+					<h1>DECRETO Nº 79.388, DE 14 DE MARÇO DE 1977</h1>
+				
+				<div class="textoNorma">
+				
+						<p class="ementa">
+							Promulga a Convenção sobre Substâncias Psicotrópicas. 
+						</p>
+				
+						<div class="texto">
+							<P>O PRESIDENTE DA REPÚBLICA </P>
+<P>&nbsp;&nbsp;&nbsp;&nbsp; Havendo o Congresso Nacional aprovado, pelo Decreto Legislativo nº 90, de 5 de dezembro de 1972, a Convenção sobre Substâncias Psicotrópicas, assinada em Viena, a 21 de fevereiro de 1971; </P>
+<P>&nbsp;&nbsp;&nbsp;&nbsp; Havendo o instrumento brasileiro de ratificação sido depositado junto ao Secretário-Geral da Organização das Nações Unidas, a 14 de fevereiro de 1973, com reservas aos parágrafos 1 e 2 do artigo 19 e ao artigo 31;&nbsp; </P>
+<P>&nbsp;&nbsp;&nbsp;&nbsp; E havendo a referida Convenção, de conformidade com seu artigo 26,&nbsp;parágrafo 1º, entrado em vigor, inclusive para o Brasil, a 16 de agosto de 1976; </P>
+<P>DECRETA: </P>
+<P>&nbsp;&nbsp;&nbsp;&nbsp; Que a Convenção, apenas por cópia ao presente Decreto, seja executada e cumprida tão inteiramente como nela se contém. </P>
+<P>Brasília, 14 de março de 1977; 156º da Independência e 89º da República. </P>
+<P>ERNESTO GEISEL <BR>Antônio Francisco Azeredo da Silveira <BR></P>
+<P align=center><B><U>CONVENÇÃO SOBRE SUBSTÂNCIAS PSICOTRÓPICAS</U> </B></P>
+<P align=center><EM>Preâmbulo&nbsp;</EM></P>
+<P align=left>As Partes, </P>
+<P align=left>Preocupadas com a saúde e o bem-estar da humanidade; </P>
+<P align=left>Observando, com preocupação, os problemas sociais e de saúde-pública que resultam do abuso de certas substâncias psicotrópicas; </P>
+<P align=left>Determinadas a prevenir e combater o abuso de tais substâncias psicotrópicas; </P>
+<P align=left>Determinadas a prevenir e combater o abuso de tais substâncias e o tráfico ilícito a que dão ensejo; </P>
+<P align=left>Considerando que&nbsp;medidas rigorosas são necessárias para restringir o uso de tais substâncias aos fins legítimos; </P>
+<P align=left>Reconhecendo que o uso de substâncias psicotrópicas para fins médicos e científicos é indispensável, e que a disponibilidade daquelas para esses fins não deve ser indevidamente restringida; </P>
+<P align=left>Acreditando que medidas eficazes contra o abuso de tais substâncias requerem coordenação e ação universal; </P>
+<P align=left>Reconhecendo a competência das Nações Unidas no campo do controle de substâncias psicotrópicas e desejosos de que os órgãos internacionais interessados se situem dentro do âmbito daquela Organização; </P>
+<P align=left>Reconhecendo a necessidade de uma convenção internacional para a consecução de tais objetivos, </P>
+<P align=left>Convieram no seguinte: </P>
+<P align=center>ARTIGO 1º <BR><I>Expressões Empregadas </I></P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; Exceto quando for expressamente indicado de maneira diversa, ou quando de outra forma o contexto o exigir, as expressões seguintes terão o significado que lhes é dado abaixo: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) "Conselho" significa o Conselho Econômico e Social das Nações Unidas. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) "Comissão" significa a Comissão de Entorpecentes do Conselho. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; c) "Órgão" significa o Órgão Internacional para Controle de Entorpecentes previsto na Convenção Única sobre Entorpecentes de 1961. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; d) "Secretário-Geral" significa o Secretário-Geral das Nações Unidas. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; e) "Substância psicotrópica" significa qualquer substância, natural ou sintética, ou qualquer material natural relacionado nas listas I, II, III ou IV. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; f) "Preparado" significa: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (I) qualquer solução ou mistura, em qualquer estado físico, que contenha uma ou mais substâncias psicotrópicas; ou </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (II) uma ou mais substâncias psicotrópicas em doses. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; g) "Lista I" , "Lista II", "Lista III" e "Lista IV" significam as listas de substâncias psicotrópicas correspondentemente numeradas, anexas à presente Convenção, alteradas em conformidade com o artigo 2º. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; h) "Exportação" e "Importação" significam, em suas respectivas conotações, a transferência física de uma substância psicotrópica de um Estado para outro Estado. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; i) "Fabricação" significa todos os processos pelos quais se possam obter substâncias psicotrópicas, e inclui tanto refinação como transformação de substâncias psicotrópicas em outras substâncias psicotrópicas. Essa expressão também inclui a feitura de preparados que não sejam aqueles aviados, mediante receita médica, em farmácias. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; j) "Tráfico ilícito" significa a fabricação ou o tráfico de substâncias psicotrópicas efetuados em infração às disposições da presente Convenção. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; k) "Região" significa qualquer parte de um Estado, a qual, em conformidade com o artigo 28, é tratada como uma entidade separada para os fins da presente Convenção. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; l) "Instalações" significam edifícios ou partes de edifícios, inclusive áreas adjacentes aos mesmos. </P>
+<P align=center>ARTIGO 2º <BR>Âmbito do Controle de Substâncias </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. Se uma Parte ou a Organização Mundial da Saúde forem informadas sobre uma substância que ainda não esteja sob controle internacional e tal informação parecer indicar, em sua opinião, a necessidade de incluir a substância em apreço em qualquer das Listas da presente Convenção, notificará o fato ao Secretário-Geral, fornecendo-lhe informações que fundamentem a notificação. Aplica-se, também, o procedimento acima quando uma Parte ou a Organização Mundial da Saúde dispuser de informações que justifiquem a transferência de uma substância de uma Lista para outra, ou a retirada de uma substância das Listas. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. O Secretário-Geral deverá transmitir tal notificação, bem como qualquer informação que considere relevante, às Partes, à Comissão e, quando a notificação for feita por uma Parte, à Organização Mundial da Saúde. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. Se a informação transmitida juntamente com a notificação indicar a conveniência da inclusão da substância na Lista I ou na Lista II em conformidade com o parágrafo 4, as Partes deverão examinar, à luz de toda a informação que lhes for disponível, a possibilidade da aplicação provisória à substância, de todas as medidas de controle aplicáveis às substâncias incluídas na Lista I ou na Lista II, conforme o caso. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 4. Se a Organização Mundial da Saúde concluir: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) que a substância tem a capacidade de produzir </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (i) (1) um estado de dependência; e </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (2) estímulo ou depressão do sistema nervoso central, provocando alucinações ou perturbações das funções motoras, ou do raciocínio, ou do comportamento, ou da percepção ou do estado de ânimo, ou </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (ii) abusos e efeito nocivo semelhantes aos de uma substância constante das Listas I, II, III ou IV, e </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) que existam provas suficientes de que está ocorrendo ou é provável que venha a ocorrer, abuso de substância de forma a constituir-se um problema de saúde pública ou social, que justifique sua colocação sob controle internacional, a Organização Mundial da Saúde deverá enviar à Comissão uma apreciação da substância, inclusive até que ponto vai o abuso, ou possivelmente irá, o nível de gravidade dos problemas sociais e de saúde pública e o grau de utilidade médico-terapêutica da substância, juntamente com recomendações de medidas de controle, se necessárias, que seriam indicadas à luz de sua apreciação. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 5. A Comissão, levando em conta a comunicação da Organização Mundial da Saúde cuja apreciação será imperativa quanto aos aspectos médicos e científicos, e tendo em mente os fatores econômicos, sociais, legais, administrativos e outros que julgar relevantes, poderá acrescentar a substância às Listas I, II, III ou IV. A Comissão poderá solicitar mais informações junto à Organização Mundial da Saúde, ou a qualquer outra fonte adequada. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 6. Se uma notificação, nos termos do parágrafo 1, se relacionar com uma substância já incluída em uma das Listas, a Organização Mundial da Saúde deverá comunicar à Comissão suas novas conclusões, qualquer nova apreciação da substância que tenha feito em conformidade com o parágrafo 4, e qualquer nova recomendação de medidas de controle que julgar apropriadas à luz daquela apreciação. A Comissão, levando em conta a notificação da Organização Mundial da Saúde, feita nos termos do parágrafo 5, e tendo em mente os fatores mencionados naquele parágrafo, poderá decidir transferir a substância de uma Lista para outra, ou retirá-la das Listas. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 7. Qualquer decisão da Comissão tomada em conformidade com este artigo deverá ser comunicada pelo Secretário-Geral a todos os Estados membros das Nações Unidas, aos Estados não membros Partes na presente Convenção, à Organização Mundial da Saúde e ao Órgão. Tais decisões entrarão em vigor para cada Parte 180 dias após a data da referida comunicação, exceto para qualquer Parte que, dentro daquele período, a respeito de uma decisão que acrescente uma substância a uma Lista, tenha transmitido ao Secretário-Geral uma notificação, por escrito, de que, em vista de circunstâncias excepcionais, não está em condições de dar cumprimento, com relação àquela substância, a todas as disposições da presente Convenção aplicáveis a substâncias incluídas naquela Lista. Tal notificação deverá apresentar as razões para essa ação excepcional. A despeito de sua notificação, cada Parte deverá aplicar, no mínimo, as medidas de controle relacionadas abaixo: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) uma Parte que tenha feito tal notificação, com respeito a uma substância anteriormente não controlada, introduzida na Lista I, deverá levar em conta, tanto quanto possível, as medidas especiais de controle enumeradas no artigo 6º e, com relação àquela substância, deverá: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (i) exigir licenças para a fabricação, comércio e distribuição conforme o disposto no artigo 8º para as substâncias incluídas na Lista II; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (ii) exigir receitas médicas para o fornecimento ou aviamento, em conformidade com o disposto no artigo 9º, das substâncias incluídas na Lista II; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (iii) cumprir as obrigações relacionadas com a exportação e importação previstas no artigo 12, exceto em relação a outra Parte que tenha feito tal notificação quanto à substância em apreço; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (iv) cumprir com as obrigações previstas no artigo 13 quanto a substâncias incluídas na Lista II com respeito à proibição e às restrições de exportação e importação; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (v) fornecer relatórios estatísticos ao Órgão, em conformidade com o parágrafo 4 (a) de artigo 16; e </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (vi) tomar medidas em conformidade com o artigo 22 para a repressão de atos que infrinjam as leis ou regulamentos adotados em cumprimento às obrigações acima. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) uma Parte que haja feito tal notificação em relação a uma substância anteriormente não controlada, incluída na Lista II, deverá, com respeito àquela substância: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (i) exigir licenças para a fabricação, comércio e distribuição, em conformidade com o artigo 8º; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (ii)&nbsp;exigir receitas médicas para o fornecimento ou aviamento, em conformidade com o artigo 9º;&nbsp;</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (iii) cumprir as obrigações relacionadas com exportação e importação previstas no artigo 12, exceto em relação a outra Parte que tenha feito tal notificação quanto à substância em apreço;&nbsp;&nbsp;</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (iv) cumprir com as obrigações do artigo 13 relativamente à proibição e restrições da importação e exportação; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (v) fornecer relatórios estatísticos ao Órgão, em conformidade com os parágrafos 4 (a), (c) e (d) do artigo 16; e </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (vi) tomar medidas, em conformidade com o artigo 22, para a repressão de atos que infrinjam as leis ou regulamentos adotados em cumprimento às obrigações acima. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; c) Uma Parte que haja feito tal notificação com relação a uma substância, anteriormente não controlada, incluída na Lista III, deverá, com respeito àquela substância: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (i) exigir licenças para a fabricação, comércio e distribuição, em conformidade com o artigo 8º; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (ii) exigir receitas médicas para o fornecimento e aviamento, em conformidade com o artigo 9º; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (iii) cumprir as obrigações relacionadas com exportação previstas no artigo 12, exceto com relação a outra Parte que tenha feito tal notificação quanto à substância em apreço; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (iv) cumprir com as obrigações do artigo 13 com relação a proibições e restrições da importação e exportação; e </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (v) tomar medidas, em conformidade com o artigo 22, para a repressão de atos que infrinjam as leis ou regulamentos adotados em cumprimento às obrigações acima. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; d) Uma Parte que haja feito tal notificação em relação a uma substância anteriormente não controlada, incluída na Lista IV, deverá, com respeito àquela substância: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (i) exigir licenças para a fabricação, comércio e distribuição, em conformidade com o artigo 8º; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (ii) cumprir com as obrigações do artigo 13 relativamente à proibição ou restrições de exportação e importação; e </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (iii) tomar medidas, em conformidade com o artigo 22, para a repressão dos atos que infrinjam as leis ou regulamentos adotados em obediência às obrigações acima. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; e) Uma Parte que haja feito tal notificação em relação a uma substância transferida para uma Lista que preveja controle e obrigações mais severos, deverá aplicar, no mínimo, todas as disposições da presente Convenção aplicáveis à Lista da qual ela foi transferida. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 8. a) As decisões da Comissão tomadas nos termos deste artigo estarão sujeitas à revisão pelo Conselho mediante solicitação de qualquer Parte que seja registrada dentro de 180 dias a contar do recebimento da notificação da decisão. O pedido de revisão deverá ser enviado ao Secretário-Geral juntamente com todas as informações relevantes sobre as quais se baseie o pedido de revisão. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) O Secretário-Geral transmitirá cópias do pedido de revisão e as informações relevantes à Comissão, à Organização Mundial da Saúde e a todas as Partes, convidando-as a emitirem pareceres dentro de noventa dias. Todos os pareceres serão submetidos&nbsp;à consideração do Conselho. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; c) O Conselho poderá confirmar, alterar ou revogar a decisão da Comissão. A decisão do Conselho será notificada a todos os Estados membros das Nações Unidas, a Estados não membros Partes na presente Convenção, à Comissão, à Organização Mundial da Saúde e ao Órgão. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; d) Enquanto se aguardar a revisão, a decisão original do Conselho, respeitado o parágrafo 7º, permanecerá em vigor. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 9. As Partes deverão envidar seus maiores esforços para aplicar as possíveis medidas de controle às substâncias que, não estando cobertas pela presente Convenção, possam ser usadas na fabricação ilícita de substâncias psicotrópicas. </P>
+<P align=center>ARTIGO 3º <BR>Disposições Especiais Relativas ao Controle de Preparados </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. Excetuando-se o disposto nos seguintes parágrafos deste artigo, um preparado está sujeito às mesmas medidas de controle que a substância psicotrópica nele contida, e, se ele contiver mais de uma substância, às medidas aplicáveis à substância cujo controle for mais severo. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. Se um preparado contiver uma substância psicotrópica diferente das contidas na Lista I e tiver uma composição tal que o risco indevido é nulo ou insignificante, e a substância não puder ser recuperada por meios facilmente aplicáveis numa quantidade que se preste a uso indevido, de modo que tal preparado não dê lugar a um problema sanitário e social, o preparado poderá ficar isento de alguma das medidas de fiscalização prevista nesta Convenção conforme o disposto no parágrafo 3. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. Se uma Parte chegar a uma conclusão com relação a um preparado, conforme o que diz o parágrafo precedente, poderá decidir isentar tal preparado, no país ou em uma de suas regiões, de toda e qualquer medida de controle prevista na presente Convenção, exceto as exigências de: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) artigo 8º (licenças), no que se aplica à fabricação; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) artigo 11 (registros), no que diz respeito a preparados isentos; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; c) artigo 13 (proibição e restrições de exportação e importação); </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; d) artigo 15 (inspeção), no que diz respeito à fabricação; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; e) artigo 16 (relatórios a serem fornecidos pelas Partes), no que diz respeito a preparados isentos; e </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; f) artigo 22 (disposições penais), na medida necessária para a repressão de atos que infrinjam as leis ou regulamentos adotados em cumprimento às obrigações acima. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; Uma Parte deverá notificar o Secretário-Geral de qualquer decisão nesse sentido, o nome e a composição do preparado isento, e as medidas de controle das quais ele é isento. O Secretário-Geral transmitirá a notificação às outras Partes, à Organização Mundial da Saúde e ao Órgão. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 4. Se uma Parte ou a Organização Mundial da Saúde receber informações sobre um preparado isento nos termos do parágrafo 3, que, em sua opinião, justifiquem a supressão total ou parcial de tal isenção, notificará o Secretário-Geral e fornecer-lhe-á as informações que apoiam sua notificação. O Secretário-Geral deverá transmitir tal notificação, e qualquer informação que considere relevante, às Partes, à Comissão, e, quando a notificação for feita por uma Parte, a Organização Mundial da Saúde deverá enviar à Comissão uma apreciação do preparado em relação aos assuntos especificados no parágrafo 2, juntamente com uma recomendação das medidas de controle, se as houver, das quais o preparado deixará de ser isento. A Comissão, levando em conta a comunicação da Organização Mundial da Saúde, cuja apreciação será imperativa quanto a aspectos médicos e científicos, e tendo em mente fatores econômicos, sociais, legais, administrativos e outros que considere relevantes, poderá decidir anular a isenção do preparado de alguma ou de todas as medidas de controle. Qualquer decisão da Comissão tomada nos termos deste parágrafo deverá ser comunicada pelo Secretário-Geral a todos os Estados membros das Nações Unidas, aos Estados não membros Partes na presente Convenção, à Organização Mundial da Saúde e ao Órgão. Todas as Partes deverão tomar providências com o fim de suprimir a isenção de medidas de controle ou outras em causa, dentro de 180 dias a contar da data da comunicação do Secretário-Geral. </P>
+<P align=center>ARTIGO 4º <BR>Outras Disposições Especiais Relativas ao Âmbito do Controle </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; Com respeito às substâncias psicotrópicas diferentes das incluídas na Lista I, as Partes poderão permitir: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) o transporte, por viajantes internacionais, de pequenas quantidades para uso pessoal; cada Parte terá o direito, entretanto, de averiguar se esses preparados foram legalmente obtidos; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) o uso de tais substâncias na indústria para a fabricação de substâncias ou produtos não psicotrópicos, sujeitos à aplicação das medidas de controle exigidas pela presente Convenção, até o momento em que tais substâncias psicotrópicas atinjam uma condição que impossibilite na prática o abuso ou a recuperação; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; c) o uso de tais substâncias sujeitas à aplicação das medidas de controle exigidas pela presente Convenção, para a captura de animais, por pessoas especificamente autorizadas pelas autoridades competentes a utilizar tais substâncias para aquele fim. </P>
+<P align=center>ARTIGO 5º <BR>Limitação do Uso a Fins Médicos e Científicos </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. Cada Parte deverá limitar o uso das substâncias incluídas na Lista I, em conformidade com o disposto no artigo 7º. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. Cada Parte deverá, excetuando-se as disposições do artigo 4º, limitar, por meio das medidas que considerar apropriadas, a fabricação, exportação, importação, a distribuição, o comércio, o armazenamento, o uso e a posse de substâncias incluídas nas Listas II, III e IV, a fins médicos e científicos. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. É desejável que as Partes não permitam a posse de substâncias incluídas nas Listas II, III e IV, exceto sob autoridade legal. </P>
+<P align=center>ARTIGO 6º <BR>Administração Especial </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; É desejável que, para os fins de aplicar as disposições da presente Convenção, cada Parte estabeleça e mantenha uma administração especial, a qual poderá, com vantagem, ser a mesma administração especial instituída em cumprimento às disposições de convenções para controle de entorpecentes, ou com ela trabalhar em estreita cooperação. </P>
+<P align=center>ARTIGO 7º <BR>Disposições Especiais sobre substâncias Incluídas na Lista I </P>
+<P>&nbsp;&nbsp;&nbsp;&nbsp; Com respeito às substâncias incluídas na Lista I, as Partes deverão: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) proibir todo o uso, exceto para fins científicos e para fins médicos muito limitados, por pessoa devidamente autorizada, em estabelecimentos médicos ou científicos que estejam diretamente sob o controle de seus Governos ou hajam sido por eles especificamente aprovados; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) exigir que a fabricação, comércio, distribuição e posse sejam realizados sob licença especial ou mediante autorização prévia; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; c) providenciar estreita fiscalização das atividades e atos mencionados nas alíneas <I>a</I> e <I>b</I>;</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; d) restringir o suprimento a pessoa devidamente autorizada à quantidade exigida para o objetivo autorizado; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; e) exigir das pessoas que exerçam funções médicas ou científicas que mantenham registros relativos à aquisição das substâncias e aos pormenores de sua utilização, devendo tais registros serem conservados por, pelo menos, dois anos após a última utilização registrada; e </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; f) proibir a exportação e importação, exceto quando o exportador e importador forem, ambos, autoridades ou repartições competentes do país ou região importadora ou exportadora, respectivamente, ou outras pessoas ou empresas que sejam especificamente autorizadas pelas autoridades competentes de seu país ou região para tal fim. As exigências do parágrafo 1 do artigo 12 para as autorizações de exportação e importação de substâncias incluídas na Lista II também se aplicam às substâncias incluídas na Lista I. </P>
+<P align=center>ARTIGO 8º <BR>Licenças</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. As Partes deverão exigir que a fabricação, comércio (inclusive exportação e importação) e distribuição das substâncias incluídas nas Listas II, III e IV sejam realizadas sob licença ou outra medida de controle semelhante. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. As Partes deverão: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) fiscalizar todas as pessoas e empresas devidamente autorizadas que efetuem a fabricação, cómercio (inclusive exportação e importação) ou distribuição de substâncias mencionadas no parágrafo 1; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) controlar, através de licença ou de outra medida de controle semelhante, os estabelecimentos e instalações onde tal fabricação, comércio ou distribuição se façam; e </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; c) providenciar para que sejam tomadas medidas de segurança com relação a tais estabelecimentos e instalações a fim de impedir o furto ou outro desvio dos estoques. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. As disposições dos parágrafos 1 e 2 deste artigo relacionadas com licenciamento ou outras medidas de controle semelhantes não se aplicam, necessariamente, a pessoas devidamente autorizadas para exercer funções teraupêuticas ou científicas, e enquanto os estejam exercendo. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 4. As Partes deverão exigir que todas as pessoas que obtiverem licenças em conformidade com a presente Convenção ou que estejam autorizadas nos termos do parágrafo 1 deste artigo, ou da alínea <I>b</I> do artigo 7, sejam adequadamente qualificadas para a efetiva e fiel execução das disposições das leis e regulamentos que forem adotados em cumprimento à presente Convenção. </P>
+<P align=center>ARTIGO 9º <BR>Receitas</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. As Partes deverão exigir que as substâncias incluídas nas Listas II, III e IV só sejam fornecidas ou preparadas para uso individual mediante receita médica, exceto quando os indivíduos possam legalmente obter, utilizar, fornecer ou aviar tais substâncias no exercício de funções teraupêuticas ou científicas devidamente autorizadas. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. As Partes devem tomar medidas para assegurar que as receitas para as substâncias incluídas nas Listas II, III e IV só sejam concedidas com base em sólida experiência médica, e sujeitas a regulamentos, especialmente no que diz respeito ao número de vezes que poderão ser renovadas e a seu prazo de validade, de forma a proteger a saúde e o bem-estar públicos. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. Apesar das disposições do parágrafo 1, uma Parte poderá, se, em sua opinião, as circunstâncias locais o exigirem, e sob tais condições, inclusive a de manter os registros, que possa estabelecer, autorizar farmacêuticos licenciados ou outros distribuidores a varejo licenciados, designados pelas autoridades responsáveis pela saúde pública, em seu país ou em parte dele, em casos excepcionais a fornecer pequenas quantidades de acordo com seu critério e sem exigência de receita para uso com finalidade médica, dentro de limites a serem estabelecidos pelas Partes, de substâncias incluídas nas Listas III e IV. </P>
+<P align=center>ARTIGO 10 <BR>Avisos nas Embalagens e Publicidade </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. Cada Parte deve exigir, levando em conta quaisquer regulamentos ou recomendações pertinentes da Organização Mundial da Saúde, o cumprimento de tais instruções para utilização, inclusive cautelas e avisos, a serem apostos sobre as etiquetas, quando isso for praticável, ou, em qualquer caso, na bula que acompanha os pacotes para a distribuição a varejo de substâncias psicotrópicas, que sejam necessárias, em sua opinião, para a segurança do usuário. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. Cada Parte deve, respeitadas suas disposições constitucionais, proibir a publicidade de tais substâncias para o público em geral. </P>
+<P align=center>ARTIGO 11 <BR>Registros</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. As Partes devem exigir, com relação às substâncias incluídas na Lista I, que os fabricantes e outras pessoas autorizadas nos termos do artigo 7 a comerciar com tais substâncias e distribuí-las, mantenham registros que, na forma estabelecida por cada Parte, apresentem especificação das quantidades fabricadas, as quantidades mantidas em estoque e, para cada compra e venda, especificação da quantidade, data, fornecedor e recebedor. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. As Partes devem exigir, com relação às substâncias incluídas nas Listas II e III, que os fabricantes, distribuidores atacadistas, exportadores e importadores mantenham registros, na forma estabelecida por cada Parte, que apresentem especificação das quantidades fabricadas e, para cada compra e venda, especificação da quantidade, data, fornecedor e recebedor. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. As Partes devem exigir, com relação às substâncias incluídas na Lista II, que distribuidores a varejo, instituições médico-hospitalares e instituições científicas mantenham registros, na forma estabelecida por cada Parte, que apresentem especificações para cada compra e venda da quantidade, data, fornecedor e recebedor. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 4. As Partes deverão assegurar, pelos meios apropriados, e levando em conta as práticas comerciais e profissionais de seu país, que as informações sobre compra e venda de substâncias incluídas na Lista III por distribuidores a varejo, instituições médico-hospitalares e instituições científicas, estejam disponíveis para pronta utilização. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 5. As Partes devem exigir, com relação às substâncias incluídas na Lista IV, que os fabricantes, exportadores e importadores mantenham registros que, na forma estabelecida por cada Parte, apresentem as quantidades fabricadas, exportadas e importadas. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 6. As Partes devem exigir dos fabricantes de preparados isentos, nos termos do parágrafo 3 do artigo 3, que mantenham registros das quantidades de cada substância psicotrópica utilizada na fabricação de um preparado isento, e de natureza, quantidade total e fornecimento inicial do preparado isento fabricado a partir dela. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 7. As Partes devem assegurar que os registros e informações mencionados neste artigo, e que são exigidos para os fins de elaboração de relatórios nos termos do artigo 16, sejam conservados durante, pelo menos dois anos. </P>
+<P align=center>ARTIGO 12 <BR>Disposições Relativas ao Comércio Internacional </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. a) Toda Parte que permita a exportação ou importação de substâncias incluídas na Lista I e II deve exigir uma autorização em separado de importação ou exportação em formulário a ser estabelecido pela Comissão, que deverá ser obtido para cada uma de tais exportações e importações, quer consistam de uma ou mais substâncias. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) Tal autorização deve especificar a designação vulgar internacional (INN), ou, na falta de tal, a designação da substância na Lista, a quantidade a ser exportada ou importada, a forma farmacêutica, o nome e endereço do exportador e do importador e o prazo dentro do qual a exportação ou importação deve ser efetuada. Se a substância for exportada ou importada na forma de um preparado, o nome do preparado, se houver, deve ser fornecido adicionalmente. A autorização de exportação deve também especificar o número e a data da autorização de importação e a autoridade por quem foi expedida. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; c) Antes de expedir uma autorização de exportação, as Partes devem exigir uma autorização de importação, expedida pela autoridade competente do país ou região importadores e que certifique ter sido aprovada a importação da substância nela mencionada, e tal autorização deve ser apresentada pela pessoa ou estabelecimento que requeira a autorização de exportação. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; d) Uma cópia da autorização de exportação deve acompanhar cada consignação, e o Governo que expeça a autorização de exportação deve enviar uma cópia ao Governo do país ou região importadores. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; e) O Governo do país ou região importadores, quando a importação houver sido efetuada, deve restituir a autorização de exportação, com um endosso que ateste a quantidade realmente importada, ao Governo do país ou região exportadores. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. a) As Partes devem exigir que, para cada exportação de substâncias incluídas na Lista III, os exportadores façam uma declaração, em três vias, em formulário a ser estabelecido pela Comissão, contendo as seguintes informações: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (i) o nome e endereço do exportador e do importador; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (ii) a designação vulgar internacional (INN), ou, na falta desta, a designação da substância na Lista; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (iii) a quantidade e forma farmacêutica em que for exportada&nbsp;a substância, e, se o for sob forma de preparado, o nome do preparado, se houver; e </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (iv) a data da expedição. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) Os exportadores devem fornecer às autoridades competentes de seu país ou região, duas vias da declaração. Devem juntar a terceira via à sua consignação. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; c) Uma Parte, de cujo território uma substância incluída na Lista III tenha sido exportada, deve, logo que possível, mas não depois de noventa dias da data de expedição, enviar às autoridades competentes do país ou região importadores, em sobrecarta registrada, com a exigência de acusação de recebimento, uma via de declaração recebida do exportador. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; d) As Partes podem exigir que, no momento em que receber a consignação, o importador envie às autoridades competentes de seu país ou região, a cópia que acompanha a consignação devidamente endossada e a data do recebimento. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. Com relação às substâncias incluídas nas Listas I e II aplicam-se as seguintes disposições adicionais: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) As Partes exercerão sobre os portos livres e zonas francas a mesma fiscalização e controle que exercem em outras partes de seu território, mas ficam com faculdade de exercer medidas mais drásticas. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) Serão proibidas as exportações de consignações para uma caixa postal, ou para um banco na conta de uma pessoa diferente da designada na autorização de exportação. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; c) Serão proibidas as exportações para armazéns alfandegados, de consignações de substâncias incluídas na Lista. Serão proibidas, também, as exportações de consignações de substâncias incluídas na Lista II, para um armazém alfandegado, a menos que o Governo do país importador ateste, na autorização de importação exigida pela pessoa ou estabelecimento que requeira a autorização de exportação, que aprovou a importação para fins de ser depositada em um armazém alfandegado. Em tal caso, a autorização de exportação deve atestar que a consignação foi exportada para aquele fim. Cada retirada do armazém alfandegado deve exigir uma permissão das autoridades que têm jurisdição sobre o armazém alfandegado e, no caso de uma destinação no exterior, deve ser tratada como se fosse uma nova exportação dentro do significado da presente Convenção. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; d) As consignações que entrem no território de uma Parte, ou dele saiam, sem estarem acompanhadas por uma autorização de exportação, devem ser apreendidas pelas autoridades competentes. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; e) Uma Parte não deve permitir que quaisquer substâncias consignadas a outro país passem através de seu território, quer seja ou não removida do veículo no qual é transportada, a menos que uma via da autorização de exportação para consignação seja exibida às autoridades da Parte em questão. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; f) As autoridades competentes de qualquer país ou região através dos quais uma consignação de substância tiver permissão de passar, devem tomar todas as providências para evitar o desvio da consignação para uma destinação diferente da que foi designada na via da autorização de exportação que a acompanha, a menos que o Governo do país ou região, através dos quais a consignação está passando, autorize o desvio. O Governo do país ou região de trânsito deve tratar qualquer desvio solicitado como se o desvio fosse exportação do país ou região de trânsito para o país ou região da nova destinação. Se o desvio for autorizado, as disposições do paragráfo 1 ( <I>e</I> ) serão também aplicadas entre o país ou região de trânsito e o país ou região que, originalmente, exportou a consignação. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; g) Nenhuma consignação de substância, enquanto esteja em trânsito ou sendo armazenada em um armazém alfandegado, poderá ser submetida a qualquer processo que venha a alterar a natureza da substância em questão. A embalagem não pode ser alterada sem a autorização das autoridades competentes. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; h) As disposições das alíneas ( <I>e</I> ) a ( <I>g</I> ) relativas à passagem de substâncias através do território de uma Parte não serão aplicadas quando a consignação em questão for transportada por aeronave que não aterrisse no país ou região de trânsito. Se a aeronave aterissar nesse país ou região, essas disposições serão aplicadas na medida exigida pelas circunstâncias. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; i) As disposições deste parágrafo não prejudicam as disposições de qualquer acordo internacional que limite o controle que pode ser exercido por qualquer das Partes sobre tais substâncias em trânsito. </P>
+<P align=center>ARTIGO 13 <BR>Proibição e Restrições à Exportação e Importação </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. Uma Parte pode notificar todas as outras Partes, através do Secretário-Geral, de que proibirá a importação para seu país, ou para uma de suas regiões, de uma ou mais substâncias incluídas nas Listas II, III ou IV, especificadas em sua notificação. Tal notificação deverá especificar o nome da substância, conforme designada nas Listas II, III ou IV. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. Se uma Parte tiver sido notificada de uma proibição nos termos do parágrafo 1, deve tomar medidas para assegurar-se de que nenhuma das substâncias especificadas na notificação seja exportada para o país, ou qualquer região, da Parte que fez a notificação. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. Não obstante as disposições do parágrafo anterior, uma Parte que tenha feito uma notificação nos termos do parágrafo 1 pode autorizar, em cada caso, por meio de uma licença especial de importação, a importação de quantidades especificadas das substâncias em questão ou de preparados que contenham tais substâncias. A autoridade que expede a licença no país importador deverá enviar duas vias da licença especial de importação, indicando o nome e endereço do importador e do exportador, à autoridade competente do país ou região exportadores, a qual poderá então autorizar o exportador a proceder ao embarque. Uma via da licença especial de importação, devidamente endossada pela autoridade competente do país ou região exportadores, deve acompanhar o carregamento. </P>
+<P align=center>ARTIGO 14</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; Disposições Especiais sobre o Transporte de Substâncias Psicotrópicas em Estojos de Primeiros Socorros de Navios e Aeronaves ou outros Meios de Transporte Coletivo no Tráfego Internacional </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. O transporte internacional de substâncias psicotrópicas incluídas nas Listas II, III e IV por navios, aeronaves e outros meios de transporte coletivo, tais como trens e ônibus internacionais, nas quantidades limitadas que possam ser necessárias em sua viagem para fins de primeiros socorros ou casos de emergência, não será considerado como exportação, importação, ou passagem através de um país, de acordo com a presente Convenção. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. Medidas de salvaguarda apropriadas devem ser tomadas pelo país de registro a fim de impedir o uso inapropriado das substâncias mencionadas no parágrafo 1, ou seu desvio para fins ilícitos. A Comissão, em consulta com as organizações internacionais adequadas, deve recomendar tais salvaguardas. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. As substâncias transportadas por navios, aeronaves, ou outras formas de transporte internacional coletivo, tais como trens e ônibus internacionais, em conformidade com o parágrafo 1, serão sujeitas às leis, regulamentos, permissão e licenças do país de registro, sem prejuízo dos direitos das autoridades locais competentes de levarem a efeito revistas, inspeções e outras medidas de controle a bordo desses veículos. O emprego de tais substâncias no caso de emergência não será considerado uma violação das exigências do parágrafo 1 do artigo 9º. </P>
+<P align=center>ARTIGO 15 <BR>Inspeção</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; As Partes devem manter um sistema de inspeção dos fabricantes, exportadores, importadores&nbsp;e distribuidores atacadistas e varejistas de substâncias psicotrópicas, bem como das instituições médicas e científicas que fazem uso de tais substâncias. Devem tomar providências para que se realizem inspeções, tão freqüentemente quanto considerarem necessário, das instalações, estoques e registros. </P>
+<P align=center>ARTIGO 16 <BR>Relatórios a Serem Fornecidos pelas Partes </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. As Partes devem fornecer ao Secretário-Geral as informações que a Comissão possa exigir como necessárias ao cumprimento de suas funções e, em particular, um relatório anual relativo à execução da presente Convenção em seu território, que inclua informações sobre: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) modificações importantes em suas leis e regulamentos relativas a substâncias psicotrópicas; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) ocorrências significativas quanto ao abuso e tráfico ilícito de substâncias psicotrópicas no interior de seu território; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. As Partes devem também comunicar ao Secretário-Geral os nomes e endereços das autoridades governamentais mencionadas na alínea (f) do artigo 7, no artigo 12 e no parágrafo 3 do artigo 13. Tais informações deverão ser comunicadas às Partes pelo Secretário-Geral. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. As Partes devem fornecer ao Secretário-Geral, o mais breve possível após a ocorrência, um relatório sobre qualquer caso de tráfico ilícito de substâncias psicotrópicas, ou de apreensão de drogas objeto de tráfico ilícito, que considerem importante devido: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) a manifestações de novas tendências; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) à quantidade em questão; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; c) a novos dados quanto à fonte onde são obtidas as substâncias psicotrópicas; ou </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; d) aos métodos empregados pelos traficantes ilícitos. Serão distribuídas cópias do relatório, em conformidade com a alínea (b) do artigo 21. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 4. As Partes devem fornecer ao Órgão relatórios estatísticos anuais em conformidade com os formulários preparados pelo Órgão: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) com relação a cada substância incluída nas Listas I e II, sobre as quantidades fabricadas, exportadas e importadas por cada país ou região, bem como sobre os estoques mantidos pelos fabricantes; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) com relação a cada substância incluída nas Listas III e IV, sobre as quantidades fabricadas, bem como sobre as quantidades totais exportadas e importadas; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; c) com relação a cada substância incluída nas Listas II e III, sobre as quantidades utilizadas na fabricação de preparados isentos; e </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; d) com relação a cada substância que não é incluída na Lista I, sobre as quantidades utilizadas para fins industriais em conformidade com a alínea (b) do artigo 4. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; As quantidades fabricadas a que fazem menção as alíneas (a) e (b) deste parágrafo não incluem as quantidades de preparados fabricados. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 5. A Parte deve fornecer ao Órgão, a seu pedido, informações estatísticas suplementares relativas a períodos futuros sobre as quantidades de qualquer substância em particular, incluída nas Listas III ou IV, exportada para ou importada de cada país ou região. Essa Parte pode exigir que o Órgão trate, confidencialmente, tanto o pedido que formular, quanto as informações fornecidas nos termos deste parágrafo. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 6. As Partes devem fornecer as informações mencionadas nos parágrafos nos parágrafos 1 e 4, na forma e nas datas que a Comissão ou o Órgão especificarem. </P>
+<P align=center>ARTIGO 17 <BR>Funções da Comissão </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. A Comissão poderá considerar todos os assuntos relativos aos fins da presente Convenção e à implementação de suas disposições, e pode fazer recomendações a esse respeito. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. As decisões da Comissão previstas nos artigos 2º e 3º serão tomadas por uma maioria de dois terços dos membros da Comissão. </P>
+<P align=center>ARTIGO 18 <BR>Relatório do Órgão </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. O Órgão deve preparar relatórios anuais sobre seu trabalho contendo uma análise das informações estatísticas em seu poder e, nos casos apropriados, um arrazoado das explicações dadas ou solicitadas por qualquer Governo, se as houver, juntamente com quaisquer observações ou recomendações que o Órgão desejar fazer. O Órgão pode fazer relatórios adicionais que julgar necessários. Os relatórios devem ser submetidos ao Conselho através da Comissão, a qual pode fazer os comentários que julgar convenientes. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. Os relatórios do Órgão serão transmitidos às Partes e subseqüentemente publicados pelo Secretário-Geral. As Partes devem permitir sua distribuição irrestrita. </P>
+<P align=center>ARTIGO 19 </P>
+<P>&nbsp;&nbsp;&nbsp;&nbsp; Medidas a Serem Tomadas pelo Órgão a fim de Assegurar a Execução das Disposições da Convenção</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. a) Se, com base no exame das informações apresentadas pelos Governos ao Órgão, ou das informações transmitidas pelos órgãos das Nações Unidas, o Órgão tiver razões para acreditar que os propósitos da presente Convenção estão seriamente ameaçados em virtude do não cumprimento, por parte de um país ou região, das disposições da presente Convenção, o Órgão terá direito de pedir explicações ao Governo do país ou região em apreço. Respeitado o direito do Órgão de chamar a atenção das Partes, do Conselho ou da Comissão para o assunto mencionado na alínea (c) abaixo, deve ele tratar confidencialmente um pedido de informação ou explicação dada por um Governo nos termos desta alínea. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) Depois de haver agido em conformidade com a alínea (a), o Órgão, se estiver convencido de que é necessários fazê-lo, poderá convidar o Governo em apreço a adotar as medidas corretivas que, dadas as circunstâncias, parecerem necessárias à execução das disposições da presente Convenção. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; c) Se o Órgão julgar que o Governo em apreço não deu explicações satisfatórias quando convidado a fazê-lo, em conformidade com a alínea (a), ou não adotou quaisquer medidas corretivas quando convidado a fazê-lo, em conformidade com a alínea (b), poderá chamar a atenção das Partes, do Conselho e da Comissão para o assunto. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. O Órgão, quando chamar a atenção das Partes, do Conselho e da Comissão para um assunto, em conformidade com o parágrafo 1 (c) deste artigo, poderá, se julgar que tal procedimento é necessário, recomendar às Partes que suspendam sua exportação, importação, ou ambas, de uma substância psicotrópica em particular, com respeito ao país ou região em apreço, seja por um período determinado, ou até que o Órgão julgue satisfatória a situação no país ou região. O Estado em questão poderá submeter o assunto ao Conselho. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. O Órgão terá o direito de publicar um relatório sobre qualquer assunto tratado em conformidade com as disposições deste artigo e comunicá-lo ao Conselho, o qual deverá transmiti-lo às Partes. Se o Órgão publicar em tal relatório uma decisão tomada nos termos deste artigo ou qualquer informação a ele relacionada, deverá também publicar, no mesmo relatório, a opinião do Governo interessado, se este assim o solicitar. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 4. Se, em qualquer caso, a decisão do Órgão não for unânime, a opinião da minoria deve ser apresentada. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 5. Qualquer Estado será convidado a se fazer representar em uma reunião do Órgão na qual se deva tratar, nos termos deste artigo, de uma questão que seja diretamente de seu interesse. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 6. As decisões do Órgão nos termos deste artigo serão tomadas por uma maioria de dois terços do número total do Órgão. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 7. Aplicar-se-ão, também, as disposições dos parágrafos acima se o Órgão tiver razões para acreditar que os propósitos da presente Convenção estão seriamente ameaçados em virtude de uma decisão tomada por uma das Partes nos termos do parágrafo 7 do artigo 2º. </P>
+<P align=center>ARTIGO 20 <BR>Medidas Contra o Abuso de Substâncias Psicotrópicas </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. As Partes tomarão todas as medidas viáveis para impedir o abuso de substâncias psicotrópicas e para a pronta identificação, tratamento, pós-tratamento, educação, reabilitação e reintegração social das pessoas envolvidas, e deverão coordenar seus esforços para tais fins. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. As Partes promoverão, tanto quanto possível, o treinamento de pessoal destinado ao tratamento, pós-tratamento, reabilitação e reintegração social de dependentes de substâncias psicotrópicas. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. As Partes darão assistência às pessoas cujo trabalho exige uma compreensão dos problemas oriundos do abuso de substâncias psicotrópicas e de sua prevenção, e promoverão, também, a compreensão de tais problemas entre o público em geral, se houver risco de que o abuso de tal substância venha a ser generalizado. </P>
+<P align=center>ARTIGO 21 <BR>Ação Contra Tráfico Ilícito </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; Com o devido respeito aos seus sistemas constitucionais, legais e administrativos, as Partes deverão: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) tomar medidas no âmbito nacional para a coordenação das atividades preventivas e repressivas contra o tráfico ilícito; para esse fim poderão designar, proveitosamente, uma repartição adequada responsável pela coordenação; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) prestar assistência mútua na campanha contra o tráfico ilícito de substâncias psicotrópicas e, em particular, transmitir imediatamente, por via diplomática ou através das autoridades competentes designadas pelas Partes com tal propósito, às outras Partes diretamente interessadas, uma cópia de qualquer relatório dirigido ao Secretário-Geral nos termos do artigo 16 em conexão com a descoberta de um caso de tráfico ilícito ou de uma apreensão; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; c) cooperar estreitamente entre si, e com as organizações internacionais competentes das quais sejam membros, com vistas a manter uma campanha coordenada contra o tráfico ilícito; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; d) assegurar que a cooperação internacional entre as repartições competentes seja conduzida de maneira dinâmica; e </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; e) assegurar que, quando documentos forem expedidos internacionalmente para fins de processos judiciais, a expedição seja feita de maneira rápida às entidades designadas pelas Partes; tais requisitos não afetam o direito das Partes de exigirem que os documentos legais lhes sejam enviados por via diplomática. </P>
+<P align=center>ARTIGO 22 <BR>Disposições Penais </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. a) Ressalvadas suas limitações constitucionais, cada Parte tratará como delito punível qualquer ato contrário a uma lei ou regulamento adotado em cumprimento às obrigações oriundas da presente Convenção, quando cometido intencionalmente, e cuidará que delitos graves sejam passíveis de sanção adequada, particularmente de prisão ou outra penalidade privativa de liberdade. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) Não obstante a alínea precedente, quando dependentes de substâncias psicotrópicas houverem cometido tais delitos, as Partes poderão tomar providências para que, como uma alternativa à condenação ou pena ou como complemento à pena, tais dependentes sejam submetidos a medidas de tratamento, pós-tratamento, educação, reabilitação e reintegração social, em conformidade com o parágrafo 1 do artigo 20. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. Ressalvadas as limitações constitucionais da Parte, seu sistema legal e suas leis internas: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) (i) se uma série de ações entre si relacionadas, as quais constituem delito nos termos do parágrafo 1, houver sido cometida em diversos países, cada uma delas será tratada como um delito distinto; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (ii) a participação intencional, a conspiração ou as tentativas de cometer tais delitos, bem como atos preparatórios e operações financeiras relacionadas com os delitos mencionados neste artigo, serão puníveis em conformidade com o disposto no parágrafo 1; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (iii) setenças condenatórias estrangeiras por tais delitos serão levadas em consideração a fim de se determinar a reincidência; e </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; (iv) os delitos sérios mencionados até agora, cometidos quer por nacionais, quer por estrangeiros, serão processados pela Parte em cujo território o delito cometido, ou pela Parte em cujo território se encontra o delinqüente, se a extradição, em conformidade com as leis da Parte à qual se faz o pedido, não for aceitável, e se o delinqüente não tiver sido ainda processado e a sentença não houver sido emitida. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) É desejável que os delitos mencionados nos parágrafos 1 e 2 (a) (ii) sejam incluídos como crimes passíveis de extradição em qualquer tratado de extradição que tenha sido ou venha a ser concluído entre quaisquer das Partes, e, com relação às Partes que não condicionarem a extradição a um tratado ou a reciprocidade, sejam reconhecidos como crimes passíveis de extradição, desde que a extradição seja concedida em conformidade com a lei da Parte à qual seja feito o pedido, e que esta Parte tenha o direito de recusar-se a efetuar a prisão ou a conceder a extradição nos casos em que as autoridades competentes não considerarem o delito suficientemente grave. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. Qualquer substância psicotrópica, ou outra substância,&nbsp;e qualquer equipamento utilizado ou destinado a ser utilizado na prática de qualquer dos delitos mencionados nos parágrafos 1 e 2, será sujeito a apreensão e confisco. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 4. As disposições deste artigo ficarão sujeitas às disposições do direito interno da Parte interessada, em questão de jurisdição. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 5. Nada do disposto neste artigo afetará o princípio de que os delitos aqui mencionados serão definidos, processados e punidos em conformidade com o direito interno da Parte. </P>
+<P align=center>ARTIGO 23 <BR>Aplicação de Medidas de Controle mais Severas do que as Exigidas pela Presente Convenção </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; Uma Parte poderá adotar medidas de controle mais estritas ou mais severas do que as previstas na presente Convenção se, em sua opinião, tais medidas forem convenientes ou necessárias à proteção da saúde e bem-estar públicos. </P>
+<P align=center>ARTIGO 24 <BR>Despesas de Órgãos Internacionais Decorrentes da Implementação das Disposições da Presente Convenção </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; As despesas da Comissão e do Órgão no desempenho de suas respectivas funções nos termos da presente Convenção serão sustentadas pelas Nações Unidas na forma que a Assembléia Geral decidir. As Partes que não forem membros das Nações Unidas contribuirão para tais despesas com as quantias que a Assembléia Geral julgar eqüitativas e estabelecer, periodicamente, após consulta com os Governos dessas Partes. </P>
+<P align=center>ARTIGO 25 <BR>Procedimento de Admissão, Assinatura, Ratificação e Adesão </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. Os membros das Nações Unidas, os Estados que não sejam membros das Nações Unidas, mas que o sejam de uma das agências especializadas das Nações Unidas ou da Agência Internacional de Energia Atômica, ou as Partes no Estatuto da Corte Internacional de Justiça, bem como qualquer outro&nbsp;Estado convidado pelo Conselho, podem tornar-se Partes na presente Convenção: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) assinando-a; ou </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) ratificando-a, após havê-las assinado sob reserva de ratificação; ou </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; c) a ela aderindo. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. A Convenção ficará aberta à assinatura até 1º de janeiro de 1972, inclusive. Após essa data, ficará aberta à adesão. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. Os instrumentos de ratificação ou adesão serão depositados junto ao Secretário-Geral. </P>
+<P align=center>ARTIGO 26 <BR>Entrada em vigor </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. A presente Convenção entrará em vigor no nonagésimo dia após quarenta dos Estados mencionados no parágrafo 1 do artigo 25 haverem assinado a mesma sem reserva de ratificação ou haverem depositado seus instrumentos de ratificação ou adesão. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. Para qualquer outro Estado que assine sem reserva de ratificação, ou deposite um instrumento de ratificação ou adesão após a última assinatura ou depósito mencionados no parágrafo anterior, a Convenção entrará em vigor no nonagésimo dia após a data de sua assinatura ou do depósito de seu instrumento de ratificação ou adesão. </P>
+<P align=center>ARTIGO 27 <BR>Aplicação Territorial </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; A Convenção aplicar-se-á a todos os territórios não metropolitanos por cujas relações internacionais qualquer Parte for responsável, exceto quando o consentimento prévio de um território nessas condições for exigido pela Constituição da Parte ou do território em apreço, ou o costume assim o exigir. Nesse caso, a Parte se esforçará para conseguir do território o consentimento necessário o mais breve possível, e, quando o consentimento for obtido, notificará o Secretário-Geral. Aplicar-se-á a Convenção ao território ou territórios designados em tal notificação a partir da data de seu recebimento pelo Secretário-Geral. Nos casos em que o consentimento prévio do território não metropolitano não for exigido, a Parte interessada designará, no momento da assinatura, ratificação ou adesão, o território ou territórios não metropolitanos aos quais se aplicará a presente Convenção. </P>
+<P align=center>ARTIGO 28 <BR>Regiões para os fins da presente Convenção </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. Qualquer Parte poderá notificar o Secretário-Geral de que, para os fins da presente Convenção, seu território estará dividido em duas ou mais regiões ou de que duas ou mais de suas regiões serão fundidas em uma só. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. Duas ou mais Partes poderão notificar o Secretário-Geral de que, como resultado de uma união aduaneira entre elas, tais Partes constituirão uma região para os fins da presente Convenção. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. Qualquer notificação nos termos dos parágrafos 1 ou 2 terá efeito em 1º de janeiro do ano seguinte àquele durante o qual for feita a notificação. </P>
+<P align=center>ARTIGO 29 <BR>Denúncia</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. Expirado o prazo de dois anos a partir da data da entrada em vigor da presente Convenção, qualquer Parte poderá, em seu próprio nome ou em nome de um território pelo qual seja internacionalmente responsável, e que houver retirado seu consentimento dado em conformidade com o artigo 27, denunciar a presente Convenção por meio de um instrumento escrito que será depositado junto ao Secretário-Geral. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. A denúncia, se recebida pelo Secretário-Geral em, ou até,&nbsp;1º de julho de qualquer ano, terá efeito a 1º de janeiro do ano seguinte, e se recebida após 1º de julho, terá efeito como se houvesse sido recebida em ou antes de 1º de julho do ano subseqüente. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. Dar-se-á a extinção da presente Convenção se, em conseqüência de denúncias feitas em conformidade com os parágrafos 1 e 2, as condições para sua entrada em vigor, conforme o disposto no parágrafo 1 do artigo 26, cessarem de existir. </P>
+<P align=center>ARTIGO 30 <BR>Emendas</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. Qualquer Parte poderá propor uma emenda à presente Convenção. O texto de qualquer emenda assim proposta, bem como as razões que a justifiquem, serão transmitidas ao Secretário-Geral, o qual o transmitirá às Partes e ao Conselho. O Conselho poderá decidir: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) ou que uma conferência deverá ser convocada em conformidade com o parágrafo 4 do artigo 62 da Carta das Nações Unidas, a fim de considerar a emenda proposta; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) ou que as Partes deverão ser consultadas sobre se aceitam a emenda proposta e também convidadas a submeter ao Conselho quaisquer comentários sobre a proposta. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. Se uma emenda proposta, circulada nos termos do parágrafo (1) (b), não tiver sido rejeitada por nenhuma Parte dentro do prazo de dezoito meses após haver sido circulada, entrará, conseqüentemente, em vigor. Se entretanto, uma emenda proposta for rejeitada por qualquer das Partes, o Conselho poderá decidir, à luz dos comentários recebidos das Partes, se uma conferência deverá ou não ser convocada a fim de considerar tal emenda. </P>
+<P align=center>ARTIGO 31 <BR>Controvérsias</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. Se, entre duas ou mais Partes, surgir uma controvérsia relativa à interpretação ou aplicação da presente Convenção, as referidas Partes deverão estabelecer consultas conjuntas a fim de solucioná-la através de negociação, investigação, mediação, conciliação, arbitramento, recurso a organismos regionais, processo judicial ou outro meio pacífico de sua escolha. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. Qualquer controvérsia que não puder ser solucionada da maneira prevista será submetida à decisão da Corte Internacional de Justiça, mediante solicitação de qualquer das Partes na controvérsia. </P>
+<P align=center>ARTIGO 32 <BR>Reservas</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 1. Não serão permitidas reservas além das feitas em conformidade com os parágrafos 2, 3 e 4 deste artigo. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 2. Qualquer Estado poderá, no momento da assinatura, ratificação ou adesão, formular reservas com respeito às seguintes disposições da presente Convenção: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) artigo 19, parágrafos 1 e 2; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) artigo 27; e </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; c) artigo 31. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 3. O Estado que quiser tornar-se Parte, mas desejar ser autorizado a formular reservas outras que não as feitas em conformidade com os parágrafos 2 e 4, poderá informar o Secretário-Geral de sua intenção. A menos que, dentro de um prazo de doze meses a partir da data da comunicação da reserva pelo Secretário-Geral, essa reserva tenha dado origem a objeção por Parte de um terço dos Estados que assinaram a presente Convenção sem reserva de ratificação, que o ratificaram ou a ela aderiram, antes de expirado o mencionado prazo, será a mesma reserva permitida, ficando entendido, entretanto, que os Estados que a ela fizerem objeção não estarão obrigados a assumir, para com o Estado que a formulou, nenhuma das obrigações legais emanadas da presente Convenção que sejam afetadas pela referida reserva. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 4. O Estado em cujo território cresçam plantas silvestres que contenham substâncias psicotrópicas dentre as incluídas na Lista I, e que são tradicionalmente utilizadas por pequenos grupos, nitidamente caracterizados, em rituais mágicos ou religiosos, poderão, no momento da assinatura, ratificação ou adesão, formular reservas em relação a tais plantas, com respeito às disposições do artigo 7º, exceto quanto às disposições relativas ao comércio internacional. </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; 5. O Estado que tenha formulado reservas poderá, a qualquer momento, mediante notificação por escrito ao Secretário-Geral, retificar todas as suas reservas ou Parte delas. </P>
+<P align=center>ARTIGO 33 <BR>Notificações</P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; O Secretário-Geral notificará todos os Estados mencionados no parágrafo 1 do artigo 25: </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; a) de todas as assinaturas, ratificações e adesões, em conformidade com o artigo 25; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; b) da data na qual a presente Convenção entrar em vigor, em conformidade com o artigo 26; </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; c) das denúncias, em conformidade com o artigo 29; e </P>
+<P align=left>&nbsp;&nbsp;&nbsp;&nbsp; d) das declarações e notificações, nos termos dos artigos 27, 28, 30 e 32. </P>
+<P align=left>Em testemunho do que, os abaixo assinados, devidamente autorizados, assinam a presente Convenção em nome de seus respectivos Governos. </P>
+<P align=left>Feita em Viena, neste vigésimo primeiro dia do mês de fevereiro de mil novecentos e setenta e um, em um único exemplar nos idiomas chinês, espanhol, francês, inglês e russo, todos os textos fazendo igualmente fé. A Convenção será depositada junto ao Secretário-Geral das Nações Unidas, o qual enviará cópias certificadas conformes a todos os membros das Nações Unidas e outros Estados mencionados no parágrafo 1 do artigo 25. </P><B></B>
+<P align=center><B>LISTAS DE SUBSTÂNCIAS PSICOTRÓPICAS, COMPLEMENTARES À CONVENÇÃO </B></P>
+<P align=center>Listas de Substâncias nas Relações </P>
+<P align=center>Lista de Substâncias na Relação I </P>
+<DIV align=left>
+<TABLE>
+<TBODY>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=center>Denominações sem registro internacional </P></TD>
+<TD vAlign=top>
+<P align=center>Outras marcas sem registro ou nomes comuns </P></TD>
+<TD vAlign=top>
+<P align=center>Denominação química </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>1</P></TD>
+<TD vAlign=top>
+<P align=center>- DET </P></TD>
+<TD vAlign=top>
+<P align=left>N, N - dietiltriptamina </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>2</P></TD>
+<TD vAlign=top>
+<P align=center>- DMHP </P></TD>
+<TD vAlign=top>
+<P align=left>3 - (1, 2 - dimetilheptil) - 1-hidroxi - 7, 8, 9, 10 tetrahidro - 6, 6, 9 - trimetil - 6H - dibenzo (b, 9) pirano. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>3</P></TD>
+<TD vAlign=top>
+<P align=center>- DMT </P></TD>
+<TD vAlign=top>
+<P align=left>N, N - dimetiltriptamina </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>4 (+)-LISERGIDA </P></TD>
+<TD vAlign=top>
+<P align=center>- LSD, LSD-25 </P></TD>
+<TD vAlign=top>
+<P align=left>(+) - N, N - dietillisergamida (dietilamida do ácido d - lisérgico). </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>5</P></TD>
+<TD vAlign=top>
+<P align=center>- MESCALINA </P></TD>
+<TD vAlign=top>
+<P align=left>3, 4, 5 - trimetoxifenetil - amina. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>6</P></TD>
+<TD vAlign=top>
+<P align=center>- PARAHEXIL </P></TD>
+<TD vAlign=top>
+<P align=left>3-hexil - 1 hidroxil - 7, 8, 9, 10 - tetrahidro - 6, 6, 9 - trimetil - 6H - dibenzo (b, d) pirano. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>7</P></TD>
+<TD vAlign=top>
+<P align=center>- PSILOCINA, Psilotsin </P></TD>
+<TD vAlign=top>
+<P align=left>3 - (2 - dimetilaminoetil) - 4-hidroxiindol. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>8 PSCILOCIBINA </P></TD>
+<TD vAlign=top></TD>
+<TD vAlign=top>
+<P align=left>Dihidroxi - 3 - (2 - dimetilaminoetil) indol - 4 yl - fosfato. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>9<BR></P></TD>
+<TD vAlign=top>
+<P align=center>STP, DOM </P></TD>
+<TD vAlign=top>
+<P align=left>2 - amino - 1 - (2, 5 - dimetoxi - 4-metil) fenil propano. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>10</P></TD>
+<TD vAlign=top>
+<P align=center>Tetrahidrocannabinois</P>
+<P align=center>Todos os isômeros </P></TD>
+<TD vAlign=top>
+<P align=left>1-hidroxil - 3-pentil - 6a.-7, 10, 10 <SUP>a</SUP> tetrahidro - 6, 6, 9 - trimetil - 6H-dibenzo (b, d) pirano. </P></TD></TR></TBODY></TABLE></DIV>
+<P align=left>Os nomes impressos em letras maiúsculas na coluna à esquerda são os nomes não registrados internacionalmente (INN). Com uma exceção, (+) - Lisergida - outros nomes não registrados ou comuns são dados somente onde o INN ainda não foi proposto. </P>
+<P align=center>Lista de Substâncias na Relação II </P>
+<DIV align=left>
+<TABLE>
+<TBODY>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>Denominações sem registro internacional </P></TD>
+<TD vAlign=top>
+<P align=center>Outras marcas sem registro ou nomes comuns </P></TD>
+<TD vAlign=top>
+<P align=left>Denominação química </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>1 ANFETAMINA </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>(+) - 2-amino - 1-fenilpropano. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>2 DEXANFETAMINA </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>(+) - 2-amino - 1-fenilpronilpropano. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>3 METANFETAMINA </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>(+) - 2-metilamino - 1-fenilpropano. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>4 METILFENIDATO </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>Éster metílico do ácido 2-fenil - 2 - (2-piperidil) acético. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>5 FENCICLIDINA </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>1 - (1-fenilciclohexil) piperidina. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>6 FENMETRAZINA </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>3-metil - 2-fenilmorfolino. </P></TD></TR></TBODY></TABLE></DIV>
+<P align=center>Lista de Substâncias na Relação III </P>
+<DIV align=left>
+<TABLE>
+<TBODY>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>Denominações sem registro internacional </P></TD>
+<TD vAlign=top>
+<P align=center>Outras marcas sem registro ou nomes comuns </P></TD>
+<TD vAlign=top>
+<P align=left>Denominação química </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>1 AMOBARBITAL </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>Ácido 5-etil - 5 - (3-metilbutil) barbitúrico. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>2 CICLOBARBITAL </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>Ácido 5- (-ciclohexeno - 1-yl) - 5-etilbarbitúrico. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>3 GLUTETIMIDA </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>2-etil - 2-metilamino - 1-fenilpropano. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>4 PENTOBARBITAL </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>Ácido 5-etil - 5-(1-metilbutil) barbitúrico. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>5 SECOBARBITAL </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>Ácido 5-allil - 5-(1-metilbutil) barbitúrico. </P></TD></TR></TBODY></TABLE></DIV>
+<P align=center>Lista de Substâncias na Relação IV </P>
+<DIV align=left>
+<TABLE>
+<TBODY>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>Denominações sem registro internacional </P></TD>
+<TD vAlign=top>
+<P align=center>Outras marcas sem registro ou nomes comuns </P></TD>
+<TD vAlign=top>
+<P align=left>Denominação química </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>1 ANFEPRAMONA </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>2 - (dietilamino) propiofenona. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>2 BARBITAL </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>Ácido 5,5-dietilbarbitúrico. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>3</P></TD>
+<TD vAlign=top>
+<P align=center>ETCLOROVINOL</P></TD>
+<TD vAlign=top>
+<P align=left>Etil - 2-cloroviniletinilcarbinol. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>4 ETINAMATO </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>1-etinilcicloxanol - carbamato. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>5 MEPROBAMATO </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>2-metil - 2-propil - 1,3-propanodiol dicarbamato. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>6 METAQUALONA </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>2-metil - 3-o-tolil - 4 (3H) - quinazolinona. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>7 METILFENO-BARBITAL </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>Ácido 5-etil - 1metil - 5-fenil barbitúrico. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>8 METIPRILON </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>3, 3-dietil - 5-metil - 2,4-piperidina - diona. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>9 FENOBARBITAL </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>Ácido 5-etil - 5-fenil - barbitúrico. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>10 PIPRADROL </P></TD>
+<TD vAlign=top>
+<P align=center>-</P></TD>
+<TD vAlign=top>
+<P align=left>1, 1-difenil -1-1 -(2-piperidil) metanol. </P></TD></TR>
+<TR vAlign=top>
+<TD vAlign=top>
+<P align=left>11</P></TD>
+<TD vAlign=top>
+<P align=center>SPA </P></TD>
+<TD vAlign=top>
+<P align=left>(-) - 1- dimetilamino - 1, 2-difeniletano. </P></TD></TR></TBODY></TABLE></DIV>
+						</div>
+					    
+				</div>
+				
+
+                                            <br>
+                                            <div class="rodapeTexto">
+                                                <div class="texto">
+                                                    Este texto não substitui o original publicado no Diário Oficial da União - Seção 1 de 23/03/1977
+                                                </div>
+                                            </div>
+
+					<br><br>
+					<div class="publicacoesTI">
+                                            <strong>Publicação:</strong>
+                                            <ul class="listaMarcada">
+                                                    <li>
+                                                        
+                                                        Diário Oficial da União - Seção 1
+                                                         - 23/3/1977, Página 3347 
+                                                        
+                                                        (Publicação Original)
+                                                        
+                                                    </li>
+                                                    <li>
+                                                        
+                                                        Coleção de Leis do Brasil
+                                                         - 1977, Página 288 
+                                                        Vol. 2          
+                                                        (Publicação Original)
+                                                        
+                                                    </li>
+                                            </ul>
+					</div>
+
+
+
+			</div> <!-- content // -->
+		</div> <!-- documentContent // -->
+	</div> <!-- portal-content-wrapper // -->
+</div> <!-- portal-column-content // --> 
+
+<!-- JS do portal-tema: necessário para o botão de compartilhamento -->
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/vendor-bundle.js"></script>
+<script type="text/javascript" src="https://www.camara.leg.br/tema/global/camara-bundle.js"></script>
+
+</div></div>
+<div class="js-mmenu-container">
+      
+
+      
+      
+
+      
+
+      <footer role="contentinfo" class="rodape-portal">
+        <!-- Coloque aqui o endere&#231;o e demais informa&#231;&#245;es de assinatura -->
+        <address class="rodape-portal-info">
+          <div class="container">
+            <div class="rodape-portal-info__nome">
+              <p>
+                <strong id="legislaturaRodape">57ª Legislatura - 4ª Sessão Legislativa Ordinária</strong>
+              </p>
+            </div>
+
+            <div class="l-rodape-info">
+              <div class="l-rodape-info__local rodape-portal-info__texto">
+                <span class="rodape-info">Câmara dos Deputados - Palácio do Congresso Nacional - Praça
+                  dos Três Poderes</span>
+                <span class="rodape-info">Brasília - DF - Brasil - CEP 70160-900</span>
+                <span class="rodape-info"><span class="rodape-info__destaque">CNPJ:</span>
+                  00.530.352/0001-59</span>
+              </div>
+
+              <div class="l-rodape-info__telefones rodape-portal-info__texto">
+                <ul class="list-unstyled" aria-label="Número para contato e horário de atendimento">
+                  <li>
+                    <span class="rodape-info__destaque">Disque-Câmara:</span>
+                    <a href="tel:0800-0-619-619">0800-0-619-619</a>, das 8h às
+                    20h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento por WhatsApp:</span>
+                    <a href="https://wa.me//556132160000?text">(61) 3216-0000</a>, das 8h às 19h
+                  </li>
+                  <li>
+                    <span class="rodape-info__destaque">Atendimento presencial:</span>
+                    das 9h às 19h
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="acesso-provedor text-right">
+              <a title="Autenticar-se no site" href="/login_form">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </address>
+        <!-- Coloque aqui a lista de redes sociais da C&#226;mara -->
+        <div class="rodape-portal-links rodape-portal-links--redes-sociais">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Câmara nas redes sociais">
+              <li class="rodape-portal-links__item">
+                <a href="https://whatsapp.com/channel/0029Va2fexI3gvWgfMs6Fv31" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--whatsapp" aria-hidden="true"></span>
+                  <span class="sr-only">Whatsapp</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://t.me/CamaradosDeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--telegram" aria-hidden="true"></span>
+                  <span class="sr-only">Telegram</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.facebook.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--facebook" aria-hidden="true"></span>
+                  <span class="sr-only">Facebook</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://twitter.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--twitter" aria-hidden="true"></span>
+                  <span class="sr-only">X</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.youtube.com/channel/UC-ZkSRh-7UEuwXJQ9UMCFJA" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--youtube" aria-hidden="true"></span>
+                  <span class="sr-only">Youtube</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://tiktok.com/@camaradosdeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--tiktok" aria-hidden="true"></span>
+                  <span class="sr-only">Tiktok</span>
+                </a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.instagram.com/camaradeputados" class="rodape-portal-links__link">
+                  <span class="g-social-icon-outline g-social-icon-outline--instagram" aria-hidden="true"></span>
+                  <span class="sr-only">Instagram</span>
+                </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://www.threads.com/@camaradosdeputados" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--threads" aria-hidden="true"></span>
+                      <span class="sr-only">Threads</span>
+                  </a>
+              </li>
+              <li class="rodape-portal-links__item">
+                  <a href="https://bsky.app/profile/camara.leg.br" class="rodape-portal-links__link">
+                      <span class="g-social-icon-outline g-social-icon-outline--bluesky" aria-hidden="true"></span>
+                      <span class="sr-only">Bluesky</span>
+                  </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Coloque aqui a lista de links de apoio do rodap&#233; -->
+        <div class="rodape-portal-links rodape-portal-links--apoio">
+          <div class="container">
+            <ul class="rodape-portal-links__lista" aria-label="Links de apoio">
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/sobre-o-portal" class="rodape-portal-links__link">Sobre o portal</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/termo-de-uso-e-politica-de-privacidade" class="rodape-portal-links__link">Termos de uso</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www2.camara.leg.br/aplicativos/" class="rodape-portal-links__link">Aplicativos</a>
+              </li>
+
+              <li class="rodape-portal-links__item">
+                <a href="https://www.camara.leg.br/extranet" class="rodape-portal-links__link">Extranet</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+
+      <div class="barra-carregando" style="display: none">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Carregando</h5>
+            </div>
+            <div class="modal-body">
+              <p>Por favor, aguarde.</p>
+              <div class="progress">
+                <div class="progress-bar progress-bar-striped active" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="width: 100%">
+                  <span class="sr-only"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
